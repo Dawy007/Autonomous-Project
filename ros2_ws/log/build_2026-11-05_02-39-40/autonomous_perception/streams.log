@@ -1,0 +1,30 @@
+[0.550s] Invoking command in '/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/src/autonomous_perception': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_perception/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/autonomous_perception build --build-base /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/build install --record /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/install.log --install-scripts $base/lib/autonomous_perception --single-version-externally-managed install_data
+[0.764s] running egg_info
+[0.777s] writing ../../build/autonomous_perception/autonomous_perception.egg-info/PKG-INFO
+[0.778s] writing dependency_links to ../../build/autonomous_perception/autonomous_perception.egg-info/dependency_links.txt
+[0.778s] writing entry points to ../../build/autonomous_perception/autonomous_perception.egg-info/entry_points.txt
+[0.778s] writing requirements to ../../build/autonomous_perception/autonomous_perception.egg-info/requires.txt
+[0.778s] writing top-level names to ../../build/autonomous_perception/autonomous_perception.egg-info/top_level.txt
+[0.807s] reading manifest file '../../build/autonomous_perception/autonomous_perception.egg-info/SOURCES.txt'
+[0.808s] writing manifest file '../../build/autonomous_perception/autonomous_perception.egg-info/SOURCES.txt'
+[0.808s] running build
+[0.808s] running build_py
+[0.808s] copying autonomous_perception/camera_viewer.py -> /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/build/lib/autonomous_perception
+[0.809s] copying autonomous_perception/backup.py -> /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/build/lib/autonomous_perception
+[0.809s] copying autonomous_perception/__init__.py -> /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/build/lib/autonomous_perception
+[0.809s] copying autonomous_perception/lane_preprocessing.py -> /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/build/lib/autonomous_perception
+[0.809s] running install
+[0.813s] running install_lib
+[0.826s] copying /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/build/lib/autonomous_perception/lane_preprocessing.py -> /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_perception/lib/python3.12/site-packages/autonomous_perception
+[0.827s] byte-compiling /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_perception/lib/python3.12/site-packages/autonomous_perception/lane_preprocessing.py to lane_preprocessing.cpython-312.pyc
+[0.833s] running install_data
+[0.833s] copying resource/autonomous_perception -> /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_perception/share/ament_index/resource_index/packages
+[0.833s] copying package.xml -> /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_perception/share/autonomous_perception
+[0.833s] running install_egg_info
+[0.848s] removing '/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_perception/lib/python3.12/site-packages/autonomous_perception-0.0.0-py3.12.egg-info' (and everything under it)
+[0.849s] Copying ../../build/autonomous_perception/autonomous_perception.egg-info to /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_perception/lib/python3.12/site-packages/autonomous_perception-0.0.0-py3.12.egg-info
+[0.849s] running install_scripts
+[0.931s] Installing camera_viewer script to /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_perception/lib/autonomous_perception
+[0.931s] Installing lane_preprocessing script to /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_perception/lib/autonomous_perception
+[0.932s] writing list of installed files to '/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/install.log'
+[0.951s] Invoked command in '/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/src/autonomous_perception' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_perception/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/autonomous_perception build --build-base /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/build install --record /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/install.log --install-scripts $base/lib/autonomous_perception --single-version-externally-managed install_data

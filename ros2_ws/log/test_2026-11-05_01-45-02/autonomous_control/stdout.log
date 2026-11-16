@@ -1,0 +1,1591 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+cachedir: /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_control/.pytest_cache
+rootdir: /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/src/autonomous_control
+plugins: ament-pep257-0.17.5, ament-flake8-0.17.5, ament-lint-0.17.5, launch-testing-3.4.12, launch-testing-ros-0.26.13, ament-xmllint-0.17.5, ament-copyright-0.17.5, cov-4.1.0, None-None, mock-3.12.0, colcon-core-0.21.3, timeout-2.2.0, rerunfailures-12.0
+collected 3 items
+
+test/test_copyright.py s                                                 [ 33%]
+test/test_flake8.py F                                                    [ 66%]
+test/test_pep257.py F                                                    [100%]
+
+=================================== FAILURES ===================================
+_________________________________ test_flake8 __________________________________
+test/test_flake8.py:23: in test_flake8
+    assert rc == 0, \
+E   AssertionError: Found 287 code style errors / warnings:
+E     ./autonomous_control/lane_manager.py:40:1: I100 Import statements are in the wrong order. 'from nav_msgs.msg import Path' should be before 'from rclpy.node import Node'
+E     ./autonomous_control/lane_manager.py:41:1: I100 Import statements are in the wrong order. 'from geometry_msgs.msg import PoseStamped, Quaternion' should be before 'from nav_msgs.msg import Path'
+E     ./autonomous_control/lane_manager.py:54:20: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:55:19: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:56:23: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:57:20: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:58:22: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:59:22: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:62:26: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:65:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:65:51: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:66:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:66:52: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:67:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:67:50: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:69:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:69:36: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:72:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:72:35: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:74:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:74:52: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:76:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:76:37: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:80:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:81:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:82:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:83:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:84:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:85:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:86:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:86:50: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:87:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:88:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:89:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:91:9: E731 do not assign a lambda expression, use a def
+E     ./autonomous_control/lane_manager.py:93:40: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:94:41: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:95:39: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:97:44: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:98:43: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:99:41: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:100:45: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:103:23: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:106:17: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:109:17: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:111:43: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:112:50: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:113:39: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:115:17: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:118:24: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:121:24: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:132:29: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:180:30: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:184:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:185:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:188:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:189:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:300:16: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:300:62: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:322:25: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:328:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:329:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:358:21: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:359:21: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:632:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:633:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:671:17: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:706:21: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:707:21: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:712:21: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:713:21: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:718:21: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:719:21: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:728:21: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:729:21: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:734:21: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:744:21: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:745:21: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:750:21: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:751:21: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:760:21: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:761:21: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:766:21: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:786:21: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:787:21: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:806:21: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:807:21: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:832:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:832:55: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/lane_manager.py:854:16: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/leatherback_teleop_pygame.py:21:1: F401 'sys' imported but unused
+E     ./autonomous_control/leatherback_teleop_pygame.py:22:1: I201 Missing newline between import groups. 'import pygame' is identified as Third Party and 'import sys' is identified as Stdlib.
+E     ./autonomous_control/leatherback_teleop_pygame.py:26:1: I100 Import statements are in the wrong order. 'from ackermann_msgs.msg import AckermannDriveStamped' should be before 'from rclpy.node import Node'
+E     ./autonomous_control/leatherback_teleop_pygame.py:30:1: CNL100 Class definition does not have a new line.
+E     ./autonomous_control/leatherback_teleop_pygame.py:31:26: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/leatherback_teleop_pygame.py:33:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/leatherback_teleop_pygame.py:33:51: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/leatherback_teleop_pygame.py:36:36: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/leatherback_teleop_pygame.py:41:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/leatherback_teleop_pygame.py:42:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/leatherback_teleop_pygame.py:43:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/leatherback_teleop_pygame.py:45:53: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/leatherback_teleop_pygame.py:47:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/leatherback_teleop_pygame.py:49:49: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/leatherback_teleop_pygame.py:52:30: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/leatherback_teleop_pygame.py:65:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/leatherback_teleop_pygame.py:66:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/leatherback_teleop_pygame.py:98:31: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/leatherback_teleop_pygame.py:115:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/leatherback_teleop_pygame.py:160:33: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/leatherback_teleop_pygame.py:163:22: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/leatherback_teleop_pygame.py:163:61: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/leatherback_teleop_pygame.py:168:17: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/leatherback_teleop_pygame.py:173:17: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/leatherback_teleop_pygame.py:181:30: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/leatherback_teleop_pygame.py:184:30: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/leatherback_teleop_pygame.py:187:30: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/leatherback_teleop_pygame.py:196:17: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/leatherback_teleop_pygame.py:197:17: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/leatherback_teleop_pygame.py:198:17: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/leatherback_teleop_pygame.py:199:17: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/leatherback_teleop_pygame.py:220:16: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/obstacle_detector.py:6:1: I101 Imported names are in the wrong order. Should be Bool, Float32
+E     ./autonomous_control/path_converter.py:5:1: F401 'numpy as np' imported but unused
+E     ./autonomous_control/path_converter.py:9:1: I100 Import statements are in the wrong order. 'from cv_bridge import CvBridge' should be before 'from rclpy.node import Node'
+E     ./autonomous_control/path_converter.py:12:1: I100 Import statements are in the wrong order. 'from sensor_msgs.msg import Image' should be before 'from std_msgs.msg import Float32MultiArray'
+E     ./autonomous_control/path_converter.py:13:1: I100 Import statements are in the wrong order. 'from nav_msgs.msg import Path' should be before 'from sensor_msgs.msg import Image'
+E     ./autonomous_control/path_converter.py:14:1: I100 Import statements are in the wrong order. 'from geometry_msgs.msg import PoseStamped' should be before 'from nav_msgs.msg import Path'
+E     ./autonomous_control/path_converter.py:18:1: D205 1 blank line required between summary line and description
+E     ./autonomous_control/path_converter.py:18:1: D400 First line should end with a period
+E     ./autonomous_control/path_converter.py:347:1: D205 1 blank line required between summary line and description
+E     ./autonomous_control/path_converter.py:347:1: D400 First line should end with a period
+E     ./autonomous_control/path_generator.py:8:1: I100 Import statements are in the wrong order. 'from cv_bridge import CvBridge' should be before 'from rclpy.node import Node'
+E     ./autonomous_control/path_generator.py:131:1: D205 1 blank line required between summary line and description
+E     ./autonomous_control/pure_Pursuit.py:33:1: I100 Import statements are in the wrong order. 'from nav_msgs.msg import Path' should be before 'from rclpy.node import Node'
+E     ./autonomous_control/pure_Pursuit.py:34:1: I100 Import statements are in the wrong order. 'from geometry_msgs.msg import PointStamped' should be before 'from nav_msgs.msg import Path'
+E     ./autonomous_control/pure_Pursuit.py:42:1: CNL100 Class definition does not have a new line.
+E     ./autonomous_control/pure_Pursuit.py:43:26: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:47:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:47:27: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:50:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:50:31: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:53:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:53:29: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:56:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:56:29: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:60:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:61:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:62:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:63:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:64:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:65:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:66:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:67:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:68:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:69:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:70:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:70:50: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:71:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:72:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:74:9: E731 do not assign a lambda expression, use a def
+E     ./autonomous_control/pure_Pursuit.py:76:35: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:77:39: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:78:37: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:79:37: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:81:36: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:82:43: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:83:45: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:85:23: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:88:23: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:90:50: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:92:28: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:95:28: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:98:17: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:100:39: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:102:24: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:104:48: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:107:30: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:109:30: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:111:30: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:113:30: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:137:38: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:141:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:142:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:143:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:144:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:145:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:146:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:149:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:150:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:330:33: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:336:17: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:342:33: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:348:33: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:354:33: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:360:29: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/pure_Pursuit.py:379:16: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:34:1: I100 Import statements are in the wrong order. 'from ackermann_msgs.msg import AckermannDriveStamped' should be before 'from std_msgs.msg import Float32, String'
+E     ./autonomous_control/speed_control.py:38:1: CNL100 Class definition does not have a new line.
+E     ./autonomous_control/speed_control.py:39:26: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:43:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:46:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:50:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:53:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:56:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:57:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:58:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:60:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:63:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:65:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:66:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:67:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:68:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:70:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:73:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:76:9: E731 do not assign a lambda expression, use a def
+E     ./autonomous_control/speed_control.py:78:39: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:79:40: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:80:41: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:81:40: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:83:36: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:84:41: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:85:44: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:87:23: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:90:28: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:93:43: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:94:41: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:95:40: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:96:42: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:97:45: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:100:30: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:102:30: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:104:30: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:106:30: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:108:30: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:110:30: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:115:26: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:118:27: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:150:38: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:154:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:155:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:156:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:157:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:160:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:161:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:162:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:171:39: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:205:25: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:207:50: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:208:25: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:213:25: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:215:12: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:216:25: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:238:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:239:16: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:242:22: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:244:22: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:255:31: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:272:30: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:272:51: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/speed_control.py:315:16: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/topic_csv_logger.py:17:1: CNL100 Class definition does not have a new line.
+E     ./autonomous_control/topic_csv_logger.py:18:26: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/topic_csv_logger.py:21:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/topic_csv_logger.py:22:13: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/topic_csv_logger.py:24:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/topic_csv_logger.py:25:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/topic_csv_logger.py:27:50: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/topic_csv_logger.py:35:50: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/topic_csv_logger.py:35:63: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/topic_csv_logger.py:35:76: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/topic_csv_logger.py:39:18: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/topic_csv_logger.py:39:37: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/topic_csv_logger.py:39:46: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/topic_csv_logger.py:39:62: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/topic_csv_logger.py:44:52: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/topic_csv_logger.py:47:43: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/topic_csv_logger.py:51:32: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/topic_csv_logger.py:60:37: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/topic_csv_logger.py:71:17: E731 do not assign a lambda expression, use a def
+E     ./autonomous_control/topic_csv_logger.py:81:21: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/topic_csv_logger.py:85:21: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/topic_csv_logger.py:86:21: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/topic_csv_logger.py:93:29: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/topic_csv_logger.py:93:34: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/topic_csv_logger.py:97:40: Q000 Double quotes found but single quotes preferred
+E     ./autonomous_control/topic_csv_logger.py:127:16: Q000 Double quotes found but single quotes preferred
+E   assert 1 == 0
+----------------------------- Captured stdout call -----------------------------
+
+./autonomous_control/lane_manager.py:40:1: I100 Import statements are in the wrong order. 'from nav_msgs.msg import Path' should be before 'from rclpy.node import Node'
+from nav_msgs.msg import Path
+^
+
+./autonomous_control/lane_manager.py:41:1: I100 Import statements are in the wrong order. 'from geometry_msgs.msg import PoseStamped, Quaternion' should be before 'from nav_msgs.msg import Path'
+from geometry_msgs.msg import PoseStamped, Quaternion
+^
+
+./autonomous_control/lane_manager.py:54:20: Q000 Double quotes found but single quotes preferred
+    INITIALIZING = "INITIALIZING"
+                   ^
+
+./autonomous_control/lane_manager.py:55:19: Q000 Double quotes found but single quotes preferred
+    FOLLOW_LEFT = "FOLLOW_LEFT"
+                  ^
+
+./autonomous_control/lane_manager.py:56:23: Q000 Double quotes found but single quotes preferred
+    CHANGE_TO_RIGHT = "CHANGE_TO_RIGHT"
+                      ^
+
+./autonomous_control/lane_manager.py:57:20: Q000 Double quotes found but single quotes preferred
+    FOLLOW_RIGHT = "FOLLOW_RIGHT"
+                   ^
+
+./autonomous_control/lane_manager.py:58:22: Q000 Double quotes found but single quotes preferred
+    CHANGE_TO_LEFT = "CHANGE_TO_LEFT"
+                     ^
+
+./autonomous_control/lane_manager.py:59:22: Q000 Double quotes found but single quotes preferred
+    EMERGENCY_STOP = "EMERGENCY_STOP"
+                     ^
+
+./autonomous_control/lane_manager.py:62:26: Q000 Double quotes found but single quotes preferred
+        super().__init__("lane_manager")
+                         ^
+
+./autonomous_control/lane_manager.py:65:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("left_path_topic", "/lane_planning/left_path")
+                               ^
+
+./autonomous_control/lane_manager.py:65:51: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("left_path_topic", "/lane_planning/left_path")
+                                                  ^
+
+./autonomous_control/lane_manager.py:66:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("right_path_topic", "/lane_planning/right_path")
+                               ^
+
+./autonomous_control/lane_manager.py:66:52: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("right_path_topic", "/lane_planning/right_path")
+                                                   ^
+
+./autonomous_control/lane_manager.py:67:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("obstacle_topic", "/obstacle_detected")
+                               ^
+
+./autonomous_control/lane_manager.py:67:50: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("obstacle_topic", "/obstacle_detected")
+                                                 ^
+
+./autonomous_control/lane_manager.py:69:13: Q000 Double quotes found but single quotes preferred
+            "selected_path_topic", "/lane_planning/selected_path"
+            ^
+
+./autonomous_control/lane_manager.py:69:36: Q000 Double quotes found but single quotes preferred
+            "selected_path_topic", "/lane_planning/selected_path"
+                                   ^
+
+./autonomous_control/lane_manager.py:72:13: Q000 Double quotes found but single quotes preferred
+            "current_lane_topic", "/lane_planning/current_lane"
+            ^
+
+./autonomous_control/lane_manager.py:72:35: Q000 Double quotes found but single quotes preferred
+            "current_lane_topic", "/lane_planning/current_lane"
+                                  ^
+
+./autonomous_control/lane_manager.py:74:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("path_state_topic", "/lane_planning/path_state")
+                               ^
+
+./autonomous_control/lane_manager.py:74:52: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("path_state_topic", "/lane_planning/path_state")
+                                                   ^
+
+./autonomous_control/lane_manager.py:76:13: Q000 Double quotes found but single quotes preferred
+            "behavior_state_topic", "/lane_planning/behavior_state"
+            ^
+
+./autonomous_control/lane_manager.py:76:37: Q000 Double quotes found but single quotes preferred
+            "behavior_state_topic", "/lane_planning/behavior_state"
+                                    ^
+
+./autonomous_control/lane_manager.py:80:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("lane_change_length_m", 3.0)
+                               ^
+
+./autonomous_control/lane_manager.py:81:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("completion_lateral_tolerance_m", 0.25)
+                               ^
+
+./autonomous_control/lane_manager.py:82:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("completion_max_forward_m", 2.0)
+                               ^
+
+./autonomous_control/lane_manager.py:83:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("obstacle_timeout_s", 0.6)
+                               ^
+
+./autonomous_control/lane_manager.py:84:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("publish_rate_hz", 10.0)
+                               ^
+
+./autonomous_control/lane_manager.py:85:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("minimum_path_poses", 3)
+                               ^
+
+./autonomous_control/lane_manager.py:86:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("expected_frame", "base_link")
+                               ^
+
+./autonomous_control/lane_manager.py:86:50: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("expected_frame", "base_link")
+                                                 ^
+
+./autonomous_control/lane_manager.py:87:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("initialization_distance_margin_m", 0.10)
+                               ^
+
+./autonomous_control/lane_manager.py:88:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("initialization_stable_samples", 5)
+                               ^
+
+./autonomous_control/lane_manager.py:89:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("lane_classification_stable_samples", 3)
+                               ^
+
+./autonomous_control/lane_manager.py:91:9: E731 do not assign a lambda expression, use a def
+        get = lambda name: self.get_parameter(name).value
+        ^
+
+./autonomous_control/lane_manager.py:93:40: Q000 Double quotes found but single quotes preferred
+        self.left_path_topic = str(get("left_path_topic"))
+                                       ^
+
+./autonomous_control/lane_manager.py:94:41: Q000 Double quotes found but single quotes preferred
+        self.right_path_topic = str(get("right_path_topic"))
+                                        ^
+
+./autonomous_control/lane_manager.py:95:39: Q000 Double quotes found but single quotes preferred
+        self.obstacle_topic = str(get("obstacle_topic"))
+                                      ^
+
+./autonomous_control/lane_manager.py:97:44: Q000 Double quotes found but single quotes preferred
+        self.selected_path_topic = str(get("selected_path_topic"))
+                                           ^
+
+./autonomous_control/lane_manager.py:98:43: Q000 Double quotes found but single quotes preferred
+        self.current_lane_topic = str(get("current_lane_topic"))
+                                          ^
+
+./autonomous_control/lane_manager.py:99:41: Q000 Double quotes found but single quotes preferred
+        self.path_state_topic = str(get("path_state_topic"))
+                                        ^
+
+./autonomous_control/lane_manager.py:100:45: Q000 Double quotes found but single quotes preferred
+        self.behavior_state_topic = str(get("behavior_state_topic"))
+                                            ^
+
+./autonomous_control/lane_manager.py:103:23: Q000 Double quotes found but single quotes preferred
+            float(get("lane_change_length_m")), 0.1
+                      ^
+
+./autonomous_control/lane_manager.py:106:17: Q000 Double quotes found but single quotes preferred
+            get("completion_lateral_tolerance_m")
+                ^
+
+./autonomous_control/lane_manager.py:109:17: Q000 Double quotes found but single quotes preferred
+            get("completion_max_forward_m")
+                ^
+
+./autonomous_control/lane_manager.py:111:43: Q000 Double quotes found but single quotes preferred
+        self.obstacle_timeout = float(get("obstacle_timeout_s"))
+                                          ^
+
+./autonomous_control/lane_manager.py:112:50: Q000 Double quotes found but single quotes preferred
+        self.minimum_path_poses = max(2, int(get("minimum_path_poses")))
+                                                 ^
+
+./autonomous_control/lane_manager.py:113:39: Q000 Double quotes found but single quotes preferred
+        self.expected_frame = str(get("expected_frame"))
+                                      ^
+
+./autonomous_control/lane_manager.py:115:17: Q000 Double quotes found but single quotes preferred
+            get("initialization_distance_margin_m")
+                ^
+
+./autonomous_control/lane_manager.py:118:24: Q000 Double quotes found but single quotes preferred
+            1, int(get("initialization_stable_samples"))
+                       ^
+
+./autonomous_control/lane_manager.py:121:24: Q000 Double quotes found but single quotes preferred
+            1, int(get("lane_classification_stable_samples"))
+                       ^
+
+./autonomous_control/lane_manager.py:132:29: Q000 Double quotes found but single quotes preferred
+        self.current_lane = "UNKNOWN"
+                            ^
+
+./autonomous_control/lane_manager.py:180:30: Q000 Double quotes found but single quotes preferred
+        rate = max(float(get("publish_rate_hz")), 1.0)
+                             ^
+
+./autonomous_control/lane_manager.py:184:13: Q000 Double quotes found but single quotes preferred
+            "Bidirectional Lane Manager initialized. "
+            ^
+
+./autonomous_control/lane_manager.py:185:13: Q000 Double quotes found but single quotes preferred
+            "It will identify the initial lane from the incoming paths."
+            ^
+
+./autonomous_control/lane_manager.py:188:13: Q000 Double quotes found but single quotes preferred
+            f"Listening to {self.left_path_topic}, "
+            ^
+
+./autonomous_control/lane_manager.py:189:13: Q000 Double quotes found but single quotes preferred
+            f"{self.right_path_topic}, and {self.obstacle_topic}."
+            ^
+
+./autonomous_control/lane_manager.py:300:16: Q000 Double quotes found but single quotes preferred
+        return "LEFT" if left_distance < right_distance else "RIGHT"
+               ^
+
+./autonomous_control/lane_manager.py:300:62: Q000 Double quotes found but single quotes preferred
+        return "LEFT" if left_distance < right_distance else "RIGHT"
+                                                             ^
+
+./autonomous_control/lane_manager.py:322:25: Q000 Double quotes found but single quotes preferred
+        if candidate == "LEFT":
+                        ^
+
+./autonomous_control/lane_manager.py:328:13: Q000 Double quotes found but single quotes preferred
+            f"Initial lane identified as {candidate} after "
+            ^
+
+./autonomous_control/lane_manager.py:329:13: Q000 Double quotes found but single quotes preferred
+            f"{self.initialization_candidate_count} stable samples."
+            ^
+
+./autonomous_control/lane_manager.py:358:21: Q000 Double quotes found but single quotes preferred
+                    f"Path-based current lane changed: "
+                    ^
+
+./autonomous_control/lane_manager.py:359:21: Q000 Double quotes found but single quotes preferred
+                    f"{previous_lane} -> {candidate}"
+                    ^
+
+./autonomous_control/lane_manager.py:632:13: Q000 Double quotes found but single quotes preferred
+            f"State changed: {old_state} -> {new_state}; "
+            ^
+
+./autonomous_control/lane_manager.py:633:13: Q000 Double quotes found but single quotes preferred
+            f"current_lane={self.current_lane}"
+            ^
+
+./autonomous_control/lane_manager.py:671:17: Q000 Double quotes found but single quotes preferred
+                f"Emergency cleared; resuming {previous}."
+                ^
+
+./autonomous_control/lane_manager.py:706:21: Q000 Double quotes found but single quotes preferred
+                    "Obstacle detected while following LEFT lane. "
+                    ^
+
+./autonomous_control/lane_manager.py:707:21: Q000 Double quotes found but single quotes preferred
+                    "Starting lane change LEFT -> RIGHT."
+                    ^
+
+./autonomous_control/lane_manager.py:712:21: Q000 Double quotes found but single quotes preferred
+                    "LEFT lane path is invalid and no usable lane-change "
+                    ^
+
+./autonomous_control/lane_manager.py:713:21: Q000 Double quotes found but single quotes preferred
+                    "target is available. Stopping."
+                    ^
+
+./autonomous_control/lane_manager.py:718:21: Q000 Double quotes found but single quotes preferred
+                    "Obstacle in LEFT lane and RIGHT target path is invalid. "
+                    ^
+
+./autonomous_control/lane_manager.py:719:21: Q000 Double quotes found but single quotes preferred
+                    "Stopping."
+                    ^
+
+./autonomous_control/lane_manager.py:728:21: Q000 Double quotes found but single quotes preferred
+                    "RIGHT destination path became invalid during "
+                    ^
+
+./autonomous_control/lane_manager.py:729:21: Q000 Double quotes found but single quotes preferred
+                    "LEFT -> RIGHT change."
+                    ^
+
+./autonomous_control/lane_manager.py:734:21: Q000 Double quotes found but single quotes preferred
+                    "Right lane reached. Completing LEFT -> RIGHT change."
+                    ^
+
+./autonomous_control/lane_manager.py:744:21: Q000 Double quotes found but single quotes preferred
+                    "Obstacle detected in RIGHT lane. Starting "
+                    ^
+
+./autonomous_control/lane_manager.py:745:21: Q000 Double quotes found but single quotes preferred
+                    "RIGHT -> LEFT using the available LEFT path."
+                    ^
+
+./autonomous_control/lane_manager.py:750:21: Q000 Double quotes found but single quotes preferred
+                    "RIGHT lane path is invalid and no usable left-lane "
+                    ^
+
+./autonomous_control/lane_manager.py:751:21: Q000 Double quotes found but single quotes preferred
+                    "avoidance path is available. Stopping."
+                    ^
+
+./autonomous_control/lane_manager.py:760:21: Q000 Double quotes found but single quotes preferred
+                    "LEFT destination path became invalid during "
+                    ^
+
+./autonomous_control/lane_manager.py:761:21: Q000 Double quotes found but single quotes preferred
+                    "RIGHT -> LEFT change."
+                    ^
+
+./autonomous_control/lane_manager.py:766:21: Q000 Double quotes found but single quotes preferred
+                    "Left lane reached. Completing RIGHT -> LEFT change."
+                    ^
+
+./autonomous_control/lane_manager.py:786:21: Q000 Double quotes found but single quotes preferred
+                    "LEFT->RIGHT transition path unavailable; generating "
+                    ^
+
+./autonomous_control/lane_manager.py:787:21: Q000 Double quotes found but single quotes preferred
+                    "a maneuver from the vehicle origin to the RIGHT path."
+                    ^
+
+./autonomous_control/lane_manager.py:806:21: Q000 Double quotes found but single quotes preferred
+                    "RIGHT->LEFT transition path unavailable; generating "
+                    ^
+
+./autonomous_control/lane_manager.py:807:21: Q000 Double quotes found but single quotes preferred
+                    "a maneuver from the vehicle origin to the LEFT path."
+                    ^
+
+./autonomous_control/lane_manager.py:832:13: Q000 Double quotes found but single quotes preferred
+            "VALID" if self.path_valid(selected) else "INVALID"
+            ^
+
+./autonomous_control/lane_manager.py:832:55: Q000 Double quotes found but single quotes preferred
+            "VALID" if self.path_valid(selected) else "INVALID"
+                                                      ^
+
+./autonomous_control/lane_manager.py:854:16: Q000 Double quotes found but single quotes preferred
+if __name__ == "__main__":
+               ^
+
+./autonomous_control/leatherback_teleop_pygame.py:21:1: F401 'sys' imported but unused
+import sys
+^
+
+./autonomous_control/leatherback_teleop_pygame.py:22:1: I201 Missing newline between import groups. 'import pygame' is identified as Third Party and 'import sys' is identified as Stdlib.
+import pygame
+^
+
+./autonomous_control/leatherback_teleop_pygame.py:26:1: I100 Import statements are in the wrong order. 'from ackermann_msgs.msg import AckermannDriveStamped' should be before 'from rclpy.node import Node'
+from ackermann_msgs.msg import AckermannDriveStamped
+^
+
+./autonomous_control/leatherback_teleop_pygame.py:30:1: CNL100 Class definition does not have a new line.
+    def __init__(self):
+^
+
+./autonomous_control/leatherback_teleop_pygame.py:31:26: Q000 Double quotes found but single quotes preferred
+        super().__init__("leatherback_teleop")
+                         ^
+
+./autonomous_control/leatherback_teleop_pygame.py:33:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("ackermann_topic", "/ackermann_cmd")
+                               ^
+
+./autonomous_control/leatherback_teleop_pygame.py:33:51: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("ackermann_topic", "/ackermann_cmd")
+                                                  ^
+
+./autonomous_control/leatherback_teleop_pygame.py:36:36: Q000 Double quotes found but single quotes preferred
+            str(self.get_parameter("ackermann_topic").value),
+                                   ^
+
+./autonomous_control/leatherback_teleop_pygame.py:41:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("speed", 1.0)
+                               ^
+
+./autonomous_control/leatherback_teleop_pygame.py:42:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("steering_angle", 0.35)
+                               ^
+
+./autonomous_control/leatherback_teleop_pygame.py:43:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("publish_rate", 20.0)
+                               ^
+
+./autonomous_control/leatherback_teleop_pygame.py:45:53: Q000 Double quotes found but single quotes preferred
+        self.speed_value = float(self.get_parameter("speed").value)
+                                                    ^
+
+./autonomous_control/leatherback_teleop_pygame.py:47:32: Q000 Double quotes found but single quotes preferred
+            self.get_parameter("steering_angle").value
+                               ^
+
+./autonomous_control/leatherback_teleop_pygame.py:49:49: Q000 Double quotes found but single quotes preferred
+        publish_rate = float(self.get_parameter("publish_rate").value)
+                                                ^
+
+./autonomous_control/leatherback_teleop_pygame.py:52:30: Q000 Double quotes found but single quotes preferred
+            raise ValueError("publish_rate must be greater than zero")
+                             ^
+
+./autonomous_control/leatherback_teleop_pygame.py:65:13: Q000 Double quotes found but single quotes preferred
+            "Pygame teleoperation started. "
+            ^
+
+./autonomous_control/leatherback_teleop_pygame.py:66:13: Q000 Double quotes found but single quotes preferred
+            "W/S: speed | A/D: steering | SPACE: stop | X/ESC: quit"
+            ^
+
+./autonomous_control/leatherback_teleop_pygame.py:98:31: Q000 Double quotes found but single quotes preferred
+        msg.header.frame_id = "base_link"
+                              ^
+
+./autonomous_control/leatherback_teleop_pygame.py:115:32: Q000 Double quotes found but single quotes preferred
+    pygame.display.set_caption("Leatherback Robot - Keyboard Teleoperation")
+                               ^
+
+./autonomous_control/leatherback_teleop_pygame.py:160:33: Q000 Double quotes found but single quotes preferred
+            title = font.render("LEATHERBACK TELEOPERATION", True, (245, 245, 245))
+                                ^
+
+./autonomous_control/leatherback_teleop_pygame.py:163:22: Q000 Double quotes found but single quotes preferred
+            status = "FOCUS: ACTIVE" if window_focused else "FOCUS LOST - CLICK WINDOW"
+                     ^
+
+./autonomous_control/leatherback_teleop_pygame.py:163:61: Q000 Double quotes found but single quotes preferred
+            status = "FOCUS: ACTIVE" if window_focused else "FOCUS LOST - CLICK WINDOW"
+                                                            ^
+
+./autonomous_control/leatherback_teleop_pygame.py:168:17: Q000 Double quotes found but single quotes preferred
+                f"Speed: {node.speed:.2f} m/s",
+                ^
+
+./autonomous_control/leatherback_teleop_pygame.py:173:17: Q000 Double quotes found but single quotes preferred
+                f"Steering: {node.steering:.2f} rad",
+                ^
+
+./autonomous_control/leatherback_teleop_pygame.py:181:30: Q000 Double quotes found but single quotes preferred
+                state_text = "STOP ACTIVE"
+                             ^
+
+./autonomous_control/leatherback_teleop_pygame.py:184:30: Q000 Double quotes found but single quotes preferred
+                state_text = "IDLE"
+                             ^
+
+./autonomous_control/leatherback_teleop_pygame.py:187:30: Q000 Double quotes found but single quotes preferred
+                state_text = "MOVING"
+                             ^
+
+./autonomous_control/leatherback_teleop_pygame.py:196:17: Q000 Double quotes found but single quotes preferred
+                "W: Forward     S: Reverse",
+                ^
+
+./autonomous_control/leatherback_teleop_pygame.py:197:17: Q000 Double quotes found but single quotes preferred
+                "A: Left        D: Right",
+                ^
+
+./autonomous_control/leatherback_teleop_pygame.py:198:17: Q000 Double quotes found but single quotes preferred
+                "Release a key to return that command to zero",
+                ^
+
+./autonomous_control/leatherback_teleop_pygame.py:199:17: Q000 Double quotes found but single quotes preferred
+                "SPACE: Stop    X / ESC: Quit",
+                ^
+
+./autonomous_control/leatherback_teleop_pygame.py:220:16: Q000 Double quotes found but single quotes preferred
+if __name__ == "__main__":
+               ^
+
+./autonomous_control/obstacle_detector.py:6:1: I101 Imported names are in the wrong order. Should be Bool, Float32
+from std_msgs.msg import Float32, Bool
+^
+
+./autonomous_control/path_converter.py:5:1: F401 'numpy as np' imported but unused
+import numpy as np
+^
+
+./autonomous_control/path_converter.py:9:1: I100 Import statements are in the wrong order. 'from cv_bridge import CvBridge' should be before 'from rclpy.node import Node'
+from cv_bridge import CvBridge
+^
+
+./autonomous_control/path_converter.py:12:1: I100 Import statements are in the wrong order. 'from sensor_msgs.msg import Image' should be before 'from std_msgs.msg import Float32MultiArray'
+from sensor_msgs.msg import Image
+^
+
+./autonomous_control/path_converter.py:13:1: I100 Import statements are in the wrong order. 'from nav_msgs.msg import Path' should be before 'from sensor_msgs.msg import Image'
+from nav_msgs.msg import Path
+^
+
+./autonomous_control/path_converter.py:14:1: I100 Import statements are in the wrong order. 'from geometry_msgs.msg import PoseStamped' should be before 'from nav_msgs.msg import Path'
+from geometry_msgs.msg import PoseStamped
+^
+
+./autonomous_control/path_converter.py:18:1: D205 1 blank line required between summary line and description
+    """
+    Convert image-space lane centerlines into ground-plane paths in base_link
+    and visualize points every fixed distance along each path.
+
+    Inputs:
+      /lane_planning/image_paths : Float32MultiArray
+      /camera/image_raw          : sensor_msgs/Image
+
+    Outputs:
+      /lane_planning/left_path  : nav_msgs/Path
+      /lane_planning/right_path : nav_msgs/Path
+      /lane_planning/path_distance_image : sensor_msgs/Image
+
+    The visualization can also be shown in a local OpenCV window.
+
+    Input array:
+      [0] left validity, [1] right validity
+      then N (u_pixel, y_normalized) left points
+      then N (u_pixel, y_normalized) right points
+
+    Assumptions:
+      base_link +X forward, +Y left, +Z up
+      camera optical axis points forward (+X)
+      image right corresponds to vehicle right (-Y)
+      camera has zero pitch/roll and zero lateral offset
+    """
+^
+
+./autonomous_control/path_converter.py:18:1: D400 First line should end with a period
+    """
+    Convert image-space lane centerlines into ground-plane paths in base_link
+    and visualize points every fixed distance along each path.
+
+    Inputs:
+      /lane_planning/image_paths : Float32MultiArray
+      /camera/image_raw          : sensor_msgs/Image
+
+    Outputs:
+      /lane_planning/left_path  : nav_msgs/Path
+      /lane_planning/right_path : nav_msgs/Path
+      /lane_planning/path_distance_image : sensor_msgs/Image
+
+    The visualization can also be shown in a local OpenCV window.
+
+    Input array:
+      [0] left validity, [1] right validity
+      then N (u_pixel, y_normalized) left points
+      then N (u_pixel, y_normalized) right points
+
+    Assumptions:
+      base_link +X forward, +Y left, +Z up
+      camera optical axis points forward (+X)
+      image right corresponds to vehicle right (-Y)
+      camera has zero pitch/roll and zero lateral offset
+    """
+^
+
+./autonomous_control/path_converter.py:347:1: D205 1 blank line required between summary line and description
+        """
+        Interpolate path points at 0, spacing, 2*spacing, ... meters
+        measured along the polyline from its nearest point.
+        """
+^
+
+./autonomous_control/path_converter.py:347:1: D400 First line should end with a period
+        """
+        Interpolate path points at 0, spacing, 2*spacing, ... meters
+        measured along the polyline from its nearest point.
+        """
+^
+
+./autonomous_control/path_generator.py:8:1: I100 Import statements are in the wrong order. 'from cv_bridge import CvBridge' should be before 'from rclpy.node import Node'
+from cv_bridge import CvBridge
+^
+
+./autonomous_control/path_generator.py:131:1: D205 1 blank line required between summary line and description
+        """
+        Return left and right paths as arrays of (x_pixel, y_normalized).
+        A path is only valid when both of its physical boundaries are valid.
+        """
+^
+
+./autonomous_control/pure_Pursuit.py:33:1: I100 Import statements are in the wrong order. 'from nav_msgs.msg import Path' should be before 'from rclpy.node import Node'
+from nav_msgs.msg import Path
+^
+
+./autonomous_control/pure_Pursuit.py:34:1: I100 Import statements are in the wrong order. 'from geometry_msgs.msg import PointStamped' should be before 'from nav_msgs.msg import Path'
+from geometry_msgs.msg import PointStamped
+^
+
+./autonomous_control/pure_Pursuit.py:42:1: CNL100 Class definition does not have a new line.
+    def __init__(self):
+^
+
+./autonomous_control/pure_Pursuit.py:43:26: Q000 Double quotes found but single quotes preferred
+        super().__init__("pure_pursuit")
+                         ^
+
+./autonomous_control/pure_Pursuit.py:47:13: Q000 Double quotes found but single quotes preferred
+            "path_topic", "/lane_planning/selected_path"
+            ^
+
+./autonomous_control/pure_Pursuit.py:47:27: Q000 Double quotes found but single quotes preferred
+            "path_topic", "/lane_planning/selected_path"
+                          ^
+
+./autonomous_control/pure_Pursuit.py:50:13: Q000 Double quotes found but single quotes preferred
+            "steering_topic", "/control/steering_angle"
+            ^
+
+./autonomous_control/pure_Pursuit.py:50:31: Q000 Double quotes found but single quotes preferred
+            "steering_topic", "/control/steering_angle"
+                              ^
+
+./autonomous_control/pure_Pursuit.py:53:13: Q000 Double quotes found but single quotes preferred
+            "target_topic", "/control/pure_pursuit_target"
+            ^
+
+./autonomous_control/pure_Pursuit.py:53:29: Q000 Double quotes found but single quotes preferred
+            "target_topic", "/control/pure_pursuit_target"
+                            ^
+
+./autonomous_control/pure_Pursuit.py:56:13: Q000 Double quotes found but single quotes preferred
+            "status_topic", "/control/pure_pursuit_status"
+            ^
+
+./autonomous_control/pure_Pursuit.py:56:29: Q000 Double quotes found but single quotes preferred
+            "status_topic", "/control/pure_pursuit_status"
+                            ^
+
+./autonomous_control/pure_Pursuit.py:60:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("wheelbase_m", 0.32)
+                               ^
+
+./autonomous_control/pure_Pursuit.py:61:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("rear_axle_offset_m", 0.16)
+                               ^
+
+./autonomous_control/pure_Pursuit.py:62:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("lookahead_distance_m", 0.8)
+                               ^
+
+./autonomous_control/pure_Pursuit.py:63:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("max_steering_angle_rad", 0.5235987756)
+                               ^
+
+./autonomous_control/pure_Pursuit.py:64:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("max_steering_rate_rad_s", 1.0)
+                               ^
+
+./autonomous_control/pure_Pursuit.py:65:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("max_control_dt_s", 0.2)
+                               ^
+
+./autonomous_control/pure_Pursuit.py:66:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("minimum_distance_squared_m2", 1e-9)
+                               ^
+
+./autonomous_control/pure_Pursuit.py:67:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("minimum_segment_length_squared_m2", 1e-12)
+                               ^
+
+./autonomous_control/pure_Pursuit.py:68:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("minimum_forward_distance_m", 0.0)
+                               ^
+
+./autonomous_control/pure_Pursuit.py:69:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("control_rate_hz", 20.0)
+                               ^
+
+./autonomous_control/pure_Pursuit.py:70:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("expected_frame", "base_link")
+                               ^
+
+./autonomous_control/pure_Pursuit.py:70:50: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("expected_frame", "base_link")
+                                                 ^
+
+./autonomous_control/pure_Pursuit.py:71:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("minimum_path_poses", 2)
+                               ^
+
+./autonomous_control/pure_Pursuit.py:72:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("path_timeout_s", 0.5)
+                               ^
+
+./autonomous_control/pure_Pursuit.py:74:9: E731 do not assign a lambda expression, use a def
+        get = lambda name: self.get_parameter(name).value
+        ^
+
+./autonomous_control/pure_Pursuit.py:76:35: Q000 Double quotes found but single quotes preferred
+        self.path_topic = str(get("path_topic"))
+                                  ^
+
+./autonomous_control/pure_Pursuit.py:77:39: Q000 Double quotes found but single quotes preferred
+        self.steering_topic = str(get("steering_topic"))
+                                      ^
+
+./autonomous_control/pure_Pursuit.py:78:37: Q000 Double quotes found but single quotes preferred
+        self.target_topic = str(get("target_topic"))
+                                    ^
+
+./autonomous_control/pure_Pursuit.py:79:37: Q000 Double quotes found but single quotes preferred
+        self.status_topic = str(get("status_topic"))
+                                    ^
+
+./autonomous_control/pure_Pursuit.py:81:36: Q000 Double quotes found but single quotes preferred
+        self.wheelbase = float(get("wheelbase_m"))
+                                   ^
+
+./autonomous_control/pure_Pursuit.py:82:43: Q000 Double quotes found but single quotes preferred
+        self.rear_axle_offset = float(get("rear_axle_offset_m"))
+                                          ^
+
+./autonomous_control/pure_Pursuit.py:83:45: Q000 Double quotes found but single quotes preferred
+        self.lookahead_distance = float(get("lookahead_distance_m"))
+                                            ^
+
+./autonomous_control/pure_Pursuit.py:85:23: Q000 Double quotes found but single quotes preferred
+            float(get("max_steering_angle_rad"))
+                      ^
+
+./autonomous_control/pure_Pursuit.py:88:23: Q000 Double quotes found but single quotes preferred
+            float(get("max_steering_rate_rad_s"))
+                      ^
+
+./autonomous_control/pure_Pursuit.py:90:50: Q000 Double quotes found but single quotes preferred
+        self.max_control_dt = max(0.0, float(get("max_control_dt_s")))
+                                                 ^
+
+./autonomous_control/pure_Pursuit.py:92:28: Q000 Double quotes found but single quotes preferred
+            0.0, float(get("minimum_distance_squared_m2"))
+                           ^
+
+./autonomous_control/pure_Pursuit.py:95:28: Q000 Double quotes found but single quotes preferred
+            0.0, float(get("minimum_segment_length_squared_m2"))
+                           ^
+
+./autonomous_control/pure_Pursuit.py:98:17: Q000 Double quotes found but single quotes preferred
+            get("minimum_forward_distance_m")
+                ^
+
+./autonomous_control/pure_Pursuit.py:100:39: Q000 Double quotes found but single quotes preferred
+        self.expected_frame = str(get("expected_frame"))
+                                      ^
+
+./autonomous_control/pure_Pursuit.py:102:24: Q000 Double quotes found but single quotes preferred
+            2, int(get("minimum_path_poses"))
+                       ^
+
+./autonomous_control/pure_Pursuit.py:104:48: Q000 Double quotes found but single quotes preferred
+        self.path_timeout = max(0.0, float(get("path_timeout_s")))
+                                               ^
+
+./autonomous_control/pure_Pursuit.py:107:30: Q000 Double quotes found but single quotes preferred
+            raise ValueError("wheelbase_m must be greater than zero")
+                             ^
+
+./autonomous_control/pure_Pursuit.py:109:30: Q000 Double quotes found but single quotes preferred
+            raise ValueError("lookahead_distance_m must be greater than zero")
+                             ^
+
+./autonomous_control/pure_Pursuit.py:111:30: Q000 Double quotes found but single quotes preferred
+            raise ValueError("max_steering_angle_rad must be greater than zero")
+                             ^
+
+./autonomous_control/pure_Pursuit.py:113:30: Q000 Double quotes found but single quotes preferred
+            raise ValueError("max_steering_rate_rad_s must be greater than zero")
+                             ^
+
+./autonomous_control/pure_Pursuit.py:137:38: Q000 Double quotes found but single quotes preferred
+        rate_hz = max(1.0, float(get("control_rate_hz")))
+                                     ^
+
+./autonomous_control/pure_Pursuit.py:141:13: Q000 Double quotes found but single quotes preferred
+            "Pure Pursuit started: "
+            ^
+
+./autonomous_control/pure_Pursuit.py:142:13: Q000 Double quotes found but single quotes preferred
+            f"wheelbase={self.wheelbase:.3f} m, "
+            ^
+
+./autonomous_control/pure_Pursuit.py:143:13: Q000 Double quotes found but single quotes preferred
+            f"rear axle offset={self.rear_axle_offset:.3f} m, "
+            ^
+
+./autonomous_control/pure_Pursuit.py:144:13: Q000 Double quotes found but single quotes preferred
+            f"lookahead={self.lookahead_distance:.3f} m, "
+            ^
+
+./autonomous_control/pure_Pursuit.py:145:13: Q000 Double quotes found but single quotes preferred
+            f"max steering={self.max_steering_angle:.4f} rad, "
+            ^
+
+./autonomous_control/pure_Pursuit.py:146:13: Q000 Double quotes found but single quotes preferred
+            f"max steering rate={self.max_steering_rate:.3f} rad/s."
+            ^
+
+./autonomous_control/pure_Pursuit.py:149:13: Q000 Double quotes found but single quotes preferred
+            f"Subscribing to {self.path_topic}; "
+            ^
+
+./autonomous_control/pure_Pursuit.py:150:13: Q000 Double quotes found but single quotes preferred
+            f"publishing steering to {self.steering_topic}."
+            ^
+
+./autonomous_control/pure_Pursuit.py:330:33: Q000 Double quotes found but single quotes preferred
+            self.publish_status("NO_FRESH_PATH")
+                                ^
+
+./autonomous_control/pure_Pursuit.py:336:17: Q000 Double quotes found but single quotes preferred
+                f"INVALID_FRAME:{self.path.header.frame_id}"
+                ^
+
+./autonomous_control/pure_Pursuit.py:342:33: Q000 Double quotes found but single quotes preferred
+            self.publish_status("EMPTY_OR_TOO_SHORT_PATH")
+                                ^
+
+./autonomous_control/pure_Pursuit.py:348:33: Q000 Double quotes found but single quotes preferred
+            self.publish_status("NO_VALID_FORWARD_POINTS")
+                                ^
+
+./autonomous_control/pure_Pursuit.py:354:33: Q000 Double quotes found but single quotes preferred
+            self.publish_status("NO_LOOKAHEAD_TARGET")
+                                ^
+
+./autonomous_control/pure_Pursuit.py:360:29: Q000 Double quotes found but single quotes preferred
+        self.publish_status("TRACKING")
+                            ^
+
+./autonomous_control/pure_Pursuit.py:379:16: Q000 Double quotes found but single quotes preferred
+if __name__ == "__main__":
+               ^
+
+./autonomous_control/speed_control.py:34:1: I100 Import statements are in the wrong order. 'from ackermann_msgs.msg import AckermannDriveStamped' should be before 'from std_msgs.msg import Float32, String'
+from ackermann_msgs.msg import AckermannDriveStamped
+^
+
+./autonomous_control/speed_control.py:38:1: CNL100 Class definition does not have a new line.
+    def __init__(self):
+^
+
+./autonomous_control/speed_control.py:39:26: Q000 Double quotes found but single quotes preferred
+        super().__init__("speed_controller")
+                         ^
+
+./autonomous_control/speed_control.py:43:13: Q000 Double quotes found but single quotes preferred
+            "steering_topic", Parameter.Type.STRING
+            ^
+
+./autonomous_control/speed_control.py:46:13: Q000 Double quotes found but single quotes preferred
+            "pure_pursuit_status_topic",
+            ^
+
+./autonomous_control/speed_control.py:50:13: Q000 Double quotes found but single quotes preferred
+            "lane_manager_state_topic",
+            ^
+
+./autonomous_control/speed_control.py:53:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("ackermann_topic", Parameter.Type.STRING)
+                               ^
+
+./autonomous_control/speed_control.py:56:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("max_speed_mps", Parameter.Type.DOUBLE)
+                               ^
+
+./autonomous_control/speed_control.py:57:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("min_turn_speed_mps", Parameter.Type.DOUBLE)
+                               ^
+
+./autonomous_control/speed_control.py:58:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("lane_change_speed_mps", Parameter.Type.DOUBLE)
+                               ^
+
+./autonomous_control/speed_control.py:60:13: Q000 Double quotes found but single quotes preferred
+            "max_steering_angle_rad", Parameter.Type.DOUBLE
+            ^
+
+./autonomous_control/speed_control.py:63:13: Q000 Double quotes found but single quotes preferred
+            "steering_slowdown_gain", Parameter.Type.DOUBLE
+            ^
+
+./autonomous_control/speed_control.py:65:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("control_rate_hz", Parameter.Type.DOUBLE)
+                               ^
+
+./autonomous_control/speed_control.py:66:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("steering_timeout_s", Parameter.Type.DOUBLE)
+                               ^
+
+./autonomous_control/speed_control.py:67:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("status_timeout_s", Parameter.Type.DOUBLE)
+                               ^
+
+./autonomous_control/speed_control.py:68:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("state_timeout_s", Parameter.Type.DOUBLE)
+                               ^
+
+./autonomous_control/speed_control.py:70:13: Q000 Double quotes found but single quotes preferred
+            "speed_ramp_rate_mps2", Parameter.Type.DOUBLE
+            ^
+
+./autonomous_control/speed_control.py:73:13: Q000 Double quotes found but single quotes preferred
+            "steering_ramp_rate_rad_s", Parameter.Type.DOUBLE
+            ^
+
+./autonomous_control/speed_control.py:76:9: E731 do not assign a lambda expression, use a def
+        get = lambda name: self.get_parameter(name).value
+        ^
+
+./autonomous_control/speed_control.py:78:39: Q000 Double quotes found but single quotes preferred
+        self.steering_topic = str(get("steering_topic"))
+                                      ^
+
+./autonomous_control/speed_control.py:79:40: Q000 Double quotes found but single quotes preferred
+        self.pp_status_topic = str(get("pure_pursuit_status_topic"))
+                                       ^
+
+./autonomous_control/speed_control.py:80:41: Q000 Double quotes found but single quotes preferred
+        self.lane_state_topic = str(get("lane_manager_state_topic"))
+                                        ^
+
+./autonomous_control/speed_control.py:81:40: Q000 Double quotes found but single quotes preferred
+        self.ackermann_topic = str(get("ackermann_topic"))
+                                       ^
+
+./autonomous_control/speed_control.py:83:36: Q000 Double quotes found but single quotes preferred
+        self.max_speed = float(get("max_speed_mps"))
+                                   ^
+
+./autonomous_control/speed_control.py:84:41: Q000 Double quotes found but single quotes preferred
+        self.min_turn_speed = float(get("min_turn_speed_mps"))
+                                        ^
+
+./autonomous_control/speed_control.py:85:44: Q000 Double quotes found but single quotes preferred
+        self.lane_change_speed = float(get("lane_change_speed_mps"))
+                                           ^
+
+./autonomous_control/speed_control.py:87:23: Q000 Double quotes found but single quotes preferred
+            float(get("max_steering_angle_rad"))
+                      ^
+
+./autonomous_control/speed_control.py:90:28: Q000 Double quotes found but single quotes preferred
+            0.0, float(get("steering_slowdown_gain"))
+                           ^
+
+./autonomous_control/speed_control.py:93:43: Q000 Double quotes found but single quotes preferred
+        self.steering_timeout = float(get("steering_timeout_s"))
+                                          ^
+
+./autonomous_control/speed_control.py:94:41: Q000 Double quotes found but single quotes preferred
+        self.status_timeout = float(get("status_timeout_s"))
+                                        ^
+
+./autonomous_control/speed_control.py:95:40: Q000 Double quotes found but single quotes preferred
+        self.state_timeout = float(get("state_timeout_s"))
+                                       ^
+
+./autonomous_control/speed_control.py:96:42: Q000 Double quotes found but single quotes preferred
+        self.speed_ramp_rate = float(get("speed_ramp_rate_mps2"))
+                                         ^
+
+./autonomous_control/speed_control.py:97:45: Q000 Double quotes found but single quotes preferred
+        self.steering_ramp_rate = float(get("steering_ramp_rate_rad_s"))
+                                            ^
+
+./autonomous_control/speed_control.py:100:30: Q000 Double quotes found but single quotes preferred
+            raise ValueError("max_speed_mps cannot be negative")
+                             ^
+
+./autonomous_control/speed_control.py:102:30: Q000 Double quotes found but single quotes preferred
+            raise ValueError("min_turn_speed_mps cannot be negative")
+                             ^
+
+./autonomous_control/speed_control.py:104:30: Q000 Double quotes found but single quotes preferred
+            raise ValueError("lane_change_speed_mps cannot be negative")
+                             ^
+
+./autonomous_control/speed_control.py:106:30: Q000 Double quotes found but single quotes preferred
+            raise ValueError("max_steering_angle_rad must be positive")
+                             ^
+
+./autonomous_control/speed_control.py:108:30: Q000 Double quotes found but single quotes preferred
+            raise ValueError("speed_ramp_rate_mps2 must be positive")
+                             ^
+
+./autonomous_control/speed_control.py:110:30: Q000 Double quotes found but single quotes preferred
+            raise ValueError("steering_ramp_rate_rad_s must be positive")
+                             ^
+
+./autonomous_control/speed_control.py:115:26: Q000 Double quotes found but single quotes preferred
+        self.pp_status = ""
+                         ^
+
+./autonomous_control/speed_control.py:118:27: Q000 Double quotes found but single quotes preferred
+        self.lane_state = ""
+                          ^
+
+./autonomous_control/speed_control.py:150:38: Q000 Double quotes found but single quotes preferred
+        rate_hz = max(1.0, float(get("control_rate_hz")))
+                                     ^
+
+./autonomous_control/speed_control.py:154:13: Q000 Double quotes found but single quotes preferred
+            "Speed Controller started. "
+            ^
+
+./autonomous_control/speed_control.py:155:13: Q000 Double quotes found but single quotes preferred
+            f"Max speed={self.max_speed:.2f} m/s, "
+            ^
+
+./autonomous_control/speed_control.py:156:13: Q000 Double quotes found but single quotes preferred
+            f"turn minimum={self.min_turn_speed:.2f} m/s, "
+            ^
+
+./autonomous_control/speed_control.py:157:13: Q000 Double quotes found but single quotes preferred
+            f"lane-change speed={self.lane_change_speed:.2f} m/s."
+            ^
+
+./autonomous_control/speed_control.py:160:13: Q000 Double quotes found but single quotes preferred
+            f"Subscribing to {self.steering_topic}, "
+            ^
+
+./autonomous_control/speed_control.py:161:13: Q000 Double quotes found but single quotes preferred
+            f"{self.pp_status_topic}, {self.lane_state_topic}; "
+            ^
+
+./autonomous_control/speed_control.py:162:13: Q000 Double quotes found but single quotes preferred
+            f"publishing to {self.ackermann_topic}."
+            ^
+
+./autonomous_control/speed_control.py:171:39: Q000 Double quotes found but single quotes preferred
+            self.get_logger().warning("Ignoring non-finite steering command.")
+                                      ^
+
+./autonomous_control/speed_control.py:205:25: Q000 Double quotes found but single quotes preferred
+            return 0.0, "STOP_STALE_STEERING"
+                        ^
+
+./autonomous_control/speed_control.py:207:50: Q000 Double quotes found but single quotes preferred
+        if not status_fresh or self.pp_status != "TRACKING":
+                                                 ^
+
+./autonomous_control/speed_control.py:208:25: Q000 Double quotes found but single quotes preferred
+            return 0.0, "STOP_PURE_PURSUIT_NOT_TRACKING"
+                        ^
+
+./autonomous_control/speed_control.py:213:25: Q000 Double quotes found but single quotes preferred
+            return 0.0, "STOP_STALE_LANE_MANAGER"
+                        ^
+
+./autonomous_control/speed_control.py:215:12: Q000 Double quotes found but single quotes preferred
+        if "EMERGENCY_STOP" in self.lane_state:
+           ^
+
+./autonomous_control/speed_control.py:216:25: Q000 Double quotes found but single quotes preferred
+            return 0.0, "EMERGENCY_STOP"
+                        ^
+
+./autonomous_control/speed_control.py:238:13: Q000 Double quotes found but single quotes preferred
+            "CHANGE_TO_LEFT" in self.lane_state
+            ^
+
+./autonomous_control/speed_control.py:239:16: Q000 Double quotes found but single quotes preferred
+            or "CHANGE_TO_RIGHT" in self.lane_state
+               ^
+
+./autonomous_control/speed_control.py:242:22: Q000 Double quotes found but single quotes preferred
+            reason = "LANE_CHANGE"
+                     ^
+
+./autonomous_control/speed_control.py:244:22: Q000 Double quotes found but single quotes preferred
+            reason = "TRACKING"
+                     ^
+
+./autonomous_control/speed_control.py:255:31: Q000 Double quotes found but single quotes preferred
+        msg.header.frame_id = "base_link"
+                              ^
+
+./autonomous_control/speed_control.py:272:30: Q000 Double quotes found but single quotes preferred
+        if reason.startswith("STOP") or reason == "EMERGENCY_STOP":
+                             ^
+
+./autonomous_control/speed_control.py:272:51: Q000 Double quotes found but single quotes preferred
+        if reason.startswith("STOP") or reason == "EMERGENCY_STOP":
+                                                  ^
+
+./autonomous_control/speed_control.py:315:16: Q000 Double quotes found but single quotes preferred
+if __name__ == "__main__":
+               ^
+
+./autonomous_control/topic_csv_logger.py:17:1: CNL100 Class definition does not have a new line.
+    def __init__(self):
+^
+
+./autonomous_control/topic_csv_logger.py:18:26: Q000 Double quotes found but single quotes preferred
+        super().__init__("topic_csv_logger")
+                         ^
+
+./autonomous_control/topic_csv_logger.py:21:13: Q000 Double quotes found but single quotes preferred
+            "csv_file_path",
+            ^
+
+./autonomous_control/topic_csv_logger.py:22:13: Q000 Double quotes found but single quotes preferred
+            "~/Study/Projects/Autonomous/ros2_ws/data/ros2_topic_data.csv",
+            ^
+
+./autonomous_control/topic_csv_logger.py:24:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("discovery_period_s", 1.0)
+                               ^
+
+./autonomous_control/topic_csv_logger.py:25:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("flush_period_s", 1.0)
+                               ^
+
+./autonomous_control/topic_csv_logger.py:27:50: Q000 Double quotes found but single quotes preferred
+        configured_path = str(self.get_parameter("csv_file_path").value)
+                                                 ^
+
+./autonomous_control/topic_csv_logger.py:35:50: Q000 Double quotes found but single quotes preferred
+        self.csv_file = open(self.csv_file_path, "a", newline="", encoding="utf-8")
+                                                 ^
+
+./autonomous_control/topic_csv_logger.py:35:63: Q000 Double quotes found but single quotes preferred
+        self.csv_file = open(self.csv_file_path, "a", newline="", encoding="utf-8")
+                                                              ^
+
+./autonomous_control/topic_csv_logger.py:35:76: Q000 Double quotes found but single quotes preferred
+        self.csv_file = open(self.csv_file_path, "a", newline="", encoding="utf-8")
+                                                                           ^
+
+./autonomous_control/topic_csv_logger.py:39:18: Q000 Double quotes found but single quotes preferred
+                ["received_at_utc", "topic", "message_type", "message_json"]
+                 ^
+
+./autonomous_control/topic_csv_logger.py:39:37: Q000 Double quotes found but single quotes preferred
+                ["received_at_utc", "topic", "message_type", "message_json"]
+                                    ^
+
+./autonomous_control/topic_csv_logger.py:39:46: Q000 Double quotes found but single quotes preferred
+                ["received_at_utc", "topic", "message_type", "message_json"]
+                                             ^
+
+./autonomous_control/topic_csv_logger.py:39:62: Q000 Double quotes found but single quotes preferred
+                ["received_at_utc", "topic", "message_type", "message_json"]
+                                                             ^
+
+./autonomous_control/topic_csv_logger.py:44:52: Q000 Double quotes found but single quotes preferred
+        period = max(0.1, float(self.get_parameter("discovery_period_s").value))
+                                                   ^
+
+./autonomous_control/topic_csv_logger.py:47:43: Q000 Double quotes found but single quotes preferred
+            0.1, float(self.get_parameter("flush_period_s").value)
+                                          ^
+
+./autonomous_control/topic_csv_logger.py:51:32: Q000 Double quotes found but single quotes preferred
+        self.get_logger().info(f"Recording discovered topics to {self.csv_file_path}")
+                               ^
+
+./autonomous_control/topic_csv_logger.py:60:37: Q000 Double quotes found but single quotes preferred
+            self.get_logger().debug(f"Could not inspect QoS for {topic_name}: {error}")
+                                    ^
+
+./autonomous_control/topic_csv_logger.py:71:17: E731 do not assign a lambda expression, use a def
+                callback = lambda message, topic=topic_name, type_name=message_type_name: (
+                ^
+
+./autonomous_control/topic_csv_logger.py:81:21: Q000 Double quotes found but single quotes preferred
+                    f"Subscribed to {topic_name} ({message_type_name})"
+                    ^
+
+./autonomous_control/topic_csv_logger.py:85:21: Q000 Double quotes found but single quotes preferred
+                    f"Could not subscribe to {topic_name} ({message_type_name}): "
+                    ^
+
+./autonomous_control/topic_csv_logger.py:86:21: Q000 Double quotes found but single quotes preferred
+                    f"{error}"
+                    ^
+
+./autonomous_control/topic_csv_logger.py:93:29: Q000 Double quotes found but single quotes preferred
+                separators=(",", ":"),
+                            ^
+
+./autonomous_control/topic_csv_logger.py:93:34: Q000 Double quotes found but single quotes preferred
+                separators=(",", ":"),
+                                 ^
+
+./autonomous_control/topic_csv_logger.py:97:40: Q000 Double quotes found but single quotes preferred
+            message_json = json.dumps({"serialization_error": str(error)})
+                                       ^
+
+./autonomous_control/topic_csv_logger.py:127:16: Q000 Double quotes found but single quotes preferred
+if __name__ == "__main__":
+               ^
+
+4     CNL100 Class definition does not have a new line.
+3     D205 1 blank line required between summary line and description
+2     D400 First line should end with a period
+4     E731 do not assign a lambda expression, use a def
+2     F401 'sys' imported but unused
+11    I100 Import statements are in the wrong order. 'from nav_msgs.msg import Path' should be before 'from rclpy.node import Node'
+1     I101 Imported names are in the wrong order. Should be Bool, Float32
+1     I201 Missing newline between import groups. 'import pygame' is identified as Third Party and 'import sys' is identified as Stdlib.
+259   Q000 Double quotes found but single quotes preferred
+
+14 files checked
+287 errors
+
+'C'-type errors: 4
+'D'-type errors: 5
+'E'-type errors: 4
+'F'-type errors: 2
+'I'-type errors: 13
+'Q'-type errors: 259
+
+Checked files:
+
+* ./setup.py
+* ./test/test_copyright.py
+* ./test/test_flake8.py
+* ./test/test_pep257.py
+* ./launch/autonomous_lane_pipeline.launch.py
+* ./autonomous_control/topic_csv_logger.py
+* ./autonomous_control/lane_manager.py
+* ./autonomous_control/speed_control.py
+* ./autonomous_control/pure_Pursuit.py
+* ./autonomous_control/path_converter.py
+* ./autonomous_control/obstacle_detector.py
+* ./autonomous_control/__init__.py
+* ./autonomous_control/leatherback_teleop_pygame.py
+* ./autonomous_control/path_generator.py
+_________________________________ test_pep257 __________________________________
+test/test_pep257.py:23: in test_pep257
+    assert rc == 0, 'Found code style errors / warnings'
+E   AssertionError: Found code style errors / warnings
+E   assert 1 == 0
+----------------------------- Captured stdout call -----------------------------
+checking ./autonomous_control/__init__.py
+checking ./autonomous_control/lane_manager.py
+checking ./autonomous_control/leatherback_teleop_pygame.py
+checking ./autonomous_control/obstacle_detector.py
+checking ./autonomous_control/path_converter.py
+checking ./autonomous_control/path_generator.py
+checking ./autonomous_control/pure_Pursuit.py
+checking ./autonomous_control/speed_control.py
+checking ./autonomous_control/topic_csv_logger.py
+checking ./launch/autonomous_lane_pipeline.launch.py
+checking ./setup.py
+checking ./test/test_copyright.py
+checking ./test/test_flake8.py
+checking ./test/test_pep257.py
+checking test/test_copyright.py
+checking test/test_flake8.py
+checking test/test_pep257.py
+----------------------------- Captured stderr call -----------------------------
+./autonomous_control/lane_manager.py:2 at module level: D213: Multi-line docstring summary should start at the second line
+./autonomous_control/lane_manager.py:333 in public method `update_current_lane_from_paths`: D213: Multi-line docstring summary should start at the second line
+./autonomous_control/lane_manager.py:456 in public method `make_lane_change_path`: D213: Multi-line docstring summary should start at the second line
+./autonomous_control/lane_manager.py:560 in public method `make_escape_path_to_lane`: D213: Multi-line docstring summary should start at the second line
+./autonomous_control/path_converter.py:18 in public class `PathConverter`: D205: 1 blank line required between summary line and description (found 0)
+./autonomous_control/path_converter.py:18 in public class `PathConverter`: D400: First line should end with a period (not 'k')
+./autonomous_control/path_converter.py:18 in public class `PathConverter`: D415: First line should end with a period, question mark, or exclamation point (not 'k')
+./autonomous_control/path_converter.py:347 in public method `sample_path_every_distance`: D205: 1 blank line required between summary line and description (found 0)
+./autonomous_control/path_converter.py:347 in public method `sample_path_every_distance`: D400: First line should end with a period (not 's')
+./autonomous_control/path_converter.py:347 in public method `sample_path_every_distance`: D415: First line should end with a period, question mark, or exclamation point (not 's')
+./autonomous_control/path_generator.py:131 in public method `extract_paths`: D205: 1 blank line required between summary line and description (found 0)
+./autonomous_control/pure_Pursuit.py:164 in public method `get_rear_axle_path_points`: D213: Multi-line docstring summary should start at the second line
+12 errors
+- generated xml file: /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_control/pytest.xml -
+=========================== short test summary info ============================
+FAILED test/test_flake8.py::test_flake8 - AssertionError: Found 287 code styl...
+FAILED test/test_pep257.py::test_pep257 - AssertionError: Found code style er...
+========================= 2 failed, 1 skipped in 0.44s =========================

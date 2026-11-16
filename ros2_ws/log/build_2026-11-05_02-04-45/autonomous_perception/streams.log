@@ -1,0 +1,22 @@
+[0.882s] Invoking command in '/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_perception/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/build --no-deps symlink_data --force
+[1.159s] running develop
+[1.319s] /home/ibrahim-el-dawy/.local/lib/python3.12/site-packages/setuptools/command/easy_install.py:334: UserWarning: Unbuilt egg for pytest-repeat [unknown version] (/usr/lib/python3/dist-packages)
+[1.319s]   self.local_index = Environment(self.shadow_path + sys.path)
+[1.346s] running egg_info
+[1.361s] writing autonomous_perception.egg-info/PKG-INFO
+[1.361s] writing dependency_links to autonomous_perception.egg-info/dependency_links.txt
+[1.362s] writing entry points to autonomous_perception.egg-info/entry_points.txt
+[1.362s] writing requirements to autonomous_perception.egg-info/requires.txt
+[1.362s] writing top-level names to autonomous_perception.egg-info/top_level.txt
+[1.391s] reading manifest file 'autonomous_perception.egg-info/SOURCES.txt'
+[1.393s] writing manifest file 'autonomous_perception.egg-info/SOURCES.txt'
+[1.411s] running build_ext
+[1.412s] Creating /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_perception/lib/python3.12/site-packages/autonomous-perception.egg-link (link to .)
+[1.412s] Installing camera_viewer script to /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_perception/lib/autonomous_perception
+[1.412s] Installing lane_preprocessing script to /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_perception/lib/autonomous_perception
+[1.412s] 
+[1.413s] Installed /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception
+[1.413s] running symlink_data
+[1.413s] symbolically linking /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/resource/autonomous_perception -> /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_perception/share/ament_index/resource_index/packages
+[1.413s] symbolically linking /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/package.xml -> /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_perception/share/autonomous_perception
+[1.440s] Invoked command in '/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_perception/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/build --no-deps symlink_data --force

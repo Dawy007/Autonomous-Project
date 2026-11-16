@@ -1,0 +1,39 @@
+running egg_info
+writing ../../build/autonomous_control/autonomous_control.egg-info/PKG-INFO
+writing dependency_links to ../../build/autonomous_control/autonomous_control.egg-info/dependency_links.txt
+writing entry points to ../../build/autonomous_control/autonomous_control.egg-info/entry_points.txt
+writing requirements to ../../build/autonomous_control/autonomous_control.egg-info/requires.txt
+writing top-level names to ../../build/autonomous_control/autonomous_control.egg-info/top_level.txt
+reading manifest file '../../build/autonomous_control/autonomous_control.egg-info/SOURCES.txt'
+writing manifest file '../../build/autonomous_control/autonomous_control.egg-info/SOURCES.txt'
+running build
+running build_py
+copying autonomous_control/lane_manager.py -> /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_control/build/lib/autonomous_control
+copying autonomous_control/speed_control.py -> /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_control/build/lib/autonomous_control
+copying autonomous_control/pure_Pursuit.py -> /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_control/build/lib/autonomous_control
+copying autonomous_control/path_converter.py -> /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_control/build/lib/autonomous_control
+copying autonomous_control/obstacle_detector.py -> /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_control/build/lib/autonomous_control
+copying autonomous_control/__init__.py -> /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_control/build/lib/autonomous_control
+copying autonomous_control/leatherback_teleop_pygame.py -> /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_control/build/lib/autonomous_control
+copying autonomous_control/path_generator.py -> /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_control/build/lib/autonomous_control
+running install
+running install_lib
+copying /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_control/build/lib/autonomous_control/pure_Pursuit.py -> /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/lib/python3.12/site-packages/autonomous_control
+byte-compiling /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/lib/python3.12/site-packages/autonomous_control/pure_Pursuit.py to pure_Pursuit.cpython-312.pyc
+running install_data
+copying resource/autonomous_control -> /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/share/ament_index/resource_index/packages
+copying package.xml -> /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/share/autonomous_control
+copying launch/autonomous_lane_pipeline.launch.py -> /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/share/autonomous_control/launch
+running install_egg_info
+removing '/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/lib/python3.12/site-packages/autonomous_control-0.0.0-py3.12.egg-info' (and everything under it)
+Copying ../../build/autonomous_control/autonomous_control.egg-info to /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/lib/python3.12/site-packages/autonomous_control-0.0.0-py3.12.egg-info
+running install_scripts
+Installing lane_manager script to /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/lib/autonomous_control
+Installing leatherback_teleop script to /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/lib/autonomous_control
+Installing leatherback_teleop_pygame script to /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/lib/autonomous_control
+Installing obstacle_detector script to /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/lib/autonomous_control
+Installing path_converter script to /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/lib/autonomous_control
+Installing path_generator script to /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/lib/autonomous_control
+Installing pure_pursuit script to /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/lib/autonomous_control
+Installing speed_control script to /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/lib/autonomous_control
+writing list of installed files to '/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_control/install.log'

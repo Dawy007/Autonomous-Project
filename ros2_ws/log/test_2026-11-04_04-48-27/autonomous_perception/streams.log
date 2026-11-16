@@ -1,0 +1,15 @@
+[0.176s] Invoking command in '/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/src/autonomous_perception': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTEST_ADDOPTS=--tb=short --junit-xml=/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/pytest.xml --junit-prefix=autonomous_perception -o cache_dir=/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/.pytest_cache PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 -m pytest
+[0.505s] ============================= test session starts ==============================
+[0.505s] platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+[0.505s] cachedir: /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/.pytest_cache
+[0.506s] rootdir: /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/src/autonomous_perception
+[0.506s] plugins: ament-lint-0.17.4, ament-pep257-0.17.4, ament-copyright-0.17.4, ament-xmllint-0.17.4, launch-testing-ros-0.26.11, ament-flake8-0.17.4, launch-testing-3.4.10, cov-4.1.0, None-None, mock-3.12.0, timeout-2.2.0, colcon-core-0.20.1, rerunfailures-12.0
+[0.506s] collected 3 items
+[0.506s] 
+[0.509s] test/test_copyright.py s                                                 [ 33%]
+[0.702s] test/test_flake8.py .                                                    [ 66%]
+[0.752s] test/test_pep257.py .                                                    [100%]
+[0.753s] 
+[0.753s] - generated xml file: /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/pytest.xml -
+[0.753s] ========================= 2 passed, 1 skipped in 0.31s =========================
+[0.819s] Invoked command in '/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/src/autonomous_perception' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTEST_ADDOPTS=--tb=short --junit-xml=/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/pytest.xml --junit-prefix=autonomous_perception -o cache_dir=/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/.pytest_cache PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 -m pytest

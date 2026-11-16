@@ -1,0 +1,17 @@
+running develop
+/usr/lib/python3/dist-packages/setuptools/command/easy_install.py:363: UserWarning: Unbuilt egg for pytest-repeat [unknown version] (/usr/lib/python3/dist-packages)
+  self.local_index = Environment(self.shadow_path + sys.path)
+running egg_info
+writing autonomous_perception.egg-info/PKG-INFO
+writing dependency_links to autonomous_perception.egg-info/dependency_links.txt
+writing entry points to autonomous_perception.egg-info/entry_points.txt
+writing requirements to autonomous_perception.egg-info/requires.txt
+writing top-level names to autonomous_perception.egg-info/top_level.txt
+reading manifest file 'autonomous_perception.egg-info/SOURCES.txt'
+writing manifest file 'autonomous_perception.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_perception/lib/python3.12/site-packages/autonomous-perception.egg-link (link to .)
+Installing camera_viewer script to /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_perception/lib/autonomous_perception
+
+Installed /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception
+running symlink_data

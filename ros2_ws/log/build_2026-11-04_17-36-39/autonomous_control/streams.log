@@ -1,0 +1,27 @@
+[0.768s] Invoking command in '/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/src/autonomous_control': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_control/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/autonomous_control build --build-base /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_control/build install --record /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_control/install.log --install-scripts $base/lib/autonomous_control --single-version-externally-managed install_data
+[0.970s] running egg_info
+[0.984s] writing ../../build/autonomous_control/autonomous_control.egg-info/PKG-INFO
+[0.984s] writing dependency_links to ../../build/autonomous_control/autonomous_control.egg-info/dependency_links.txt
+[0.984s] writing entry points to ../../build/autonomous_control/autonomous_control.egg-info/entry_points.txt
+[0.985s] writing requirements to ../../build/autonomous_control/autonomous_control.egg-info/requires.txt
+[0.985s] writing top-level names to ../../build/autonomous_control/autonomous_control.egg-info/top_level.txt
+[1.013s] reading manifest file '../../build/autonomous_control/autonomous_control.egg-info/SOURCES.txt'
+[1.014s] writing manifest file '../../build/autonomous_control/autonomous_control.egg-info/SOURCES.txt'
+[1.014s] running build
+[1.014s] running build_py
+[1.014s] copying autonomous_control/__init__.py -> /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_control/build/lib/autonomous_control
+[1.014s] copying autonomous_control/leatherback_teleop.py -> /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_control/build/lib/autonomous_control
+[1.014s] running install
+[1.018s] running install_lib
+[1.032s] copying /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_control/build/lib/autonomous_control/leatherback_teleop.py -> /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/lib/python3.12/site-packages/autonomous_control
+[1.033s] byte-compiling /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/lib/python3.12/site-packages/autonomous_control/leatherback_teleop.py to leatherback_teleop.cpython-312.pyc
+[1.034s] running install_data
+[1.035s] copying resource/autonomous_control -> /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/share/ament_index/resource_index/packages
+[1.035s] copying package.xml -> /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/share/autonomous_control
+[1.035s] running install_egg_info
+[1.049s] removing '/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/lib/python3.12/site-packages/autonomous_control-0.0.0-py3.12.egg-info' (and everything under it)
+[1.049s] Copying ../../build/autonomous_control/autonomous_control.egg-info to /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/lib/python3.12/site-packages/autonomous_control-0.0.0-py3.12.egg-info
+[1.049s] running install_scripts
+[1.130s] Installing leatherback_teleop script to /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/lib/autonomous_control
+[1.130s] writing list of installed files to '/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_control/install.log'
+[1.152s] Invoked command in '/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/src/autonomous_control' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_control/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/autonomous_control build --build-base /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_control/build install --record /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_control/install.log --install-scripts $base/lib/autonomous_control --single-version-externally-managed install_data

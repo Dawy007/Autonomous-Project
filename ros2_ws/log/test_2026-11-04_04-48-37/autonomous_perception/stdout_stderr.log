@@ -1,0 +1,13 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+cachedir: /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/.pytest_cache
+rootdir: /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/src/autonomous_perception
+plugins: ament-lint-0.17.4, ament-pep257-0.17.4, ament-copyright-0.17.4, ament-xmllint-0.17.4, launch-testing-ros-0.26.11, ament-flake8-0.17.4, launch-testing-3.4.10, cov-4.1.0, None-None, mock-3.12.0, timeout-2.2.0, colcon-core-0.20.1, rerunfailures-12.0
+collected 3 items
+
+test/test_copyright.py s                                                 [ 33%]
+test/test_flake8.py .                                                    [ 66%]
+test/test_pep257.py .                                                    [100%]
+
+- generated xml file: /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/pytest.xml -
+========================= 2 passed, 1 skipped in 0.34s =========================

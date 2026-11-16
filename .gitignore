@@ -1,8 +1,3 @@
-# ROS 2 build outputs & logs
-**/build/
-**/install/
-**/log/
-
 # ROS 2 bags & large binary archives
 *.mcap
 *.db3
@@ -11,9 +6,6 @@
 *.7z
 **/*bag*/
 /leatherback_cam_15hz/
-
-# Exported data generated from bag recordings
-/ros2_ws/data/
 
 # Python & VS Code caches
 __pycache__/

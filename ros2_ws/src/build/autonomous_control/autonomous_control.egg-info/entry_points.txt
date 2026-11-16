@@ -1,0 +1,4 @@
+[console_scripts]
+leatherback_teleop = autonomous_control.leatherback_teleop:main
+obstacle_detector = autonomous_control.obstacle_detector:main
+path_generator = autonomous_control.path_generator:main

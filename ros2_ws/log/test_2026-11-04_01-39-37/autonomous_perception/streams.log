@@ -1,0 +1,45 @@
+[0.194s] Invoking command in '/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/src/autonomous_perception': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTEST_ADDOPTS=--tb=short --junit-xml=/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/pytest.xml --junit-prefix=autonomous_perception -o cache_dir=/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/.pytest_cache PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 -m pytest
+[0.548s] ============================= test session starts ==============================
+[0.548s] platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+[0.548s] cachedir: /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/.pytest_cache
+[0.548s] rootdir: /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/src/autonomous_perception
+[0.548s] plugins: ament-lint-0.17.4, ament-pep257-0.17.4, ament-copyright-0.17.4, ament-xmllint-0.17.4, launch-testing-ros-0.26.11, ament-flake8-0.17.4, launch-testing-3.4.10, cov-4.1.0, None-None, mock-3.12.0, timeout-2.2.0, colcon-core-0.20.1, rerunfailures-12.0
+[0.548s] collected 3 items
+[0.548s] 
+[0.553s] test/test_copyright.py s                                                 [ 33%]
+[0.677s] test/test_flake8.py F                                                    [ 66%]
+[0.691s] test/test_pep257.py .                                                    [100%]
+[0.691s] 
+[0.692s] =================================== FAILURES ===================================
+[0.692s] _________________________________ test_flake8 __________________________________
+[0.692s] test/test_flake8.py:23: in test_flake8
+[0.692s]     assert rc == 0, \
+[0.692s] E   AssertionError: Found 1 code style errors / warnings:
+[0.692s] E     ./autonomous_perception/camera_viewer.py:4:1: I100 Import statements are in the wrong order. 'from cv_bridge import CvBridge' should be before 'import rclpy'
+[0.692s] E   assert 1 == 0
+[0.692s] ----------------------------- Captured stdout call -----------------------------
+[0.692s] 
+[0.692s] ./autonomous_perception/camera_viewer.py:4:1: I100 Import statements are in the wrong order. 'from cv_bridge import CvBridge' should be before 'import rclpy'
+[0.692s] from cv_bridge import CvBridge
+[0.692s] ^
+[0.693s] 
+[0.693s] 1     I100 Import statements are in the wrong order. 'from cv_bridge import CvBridge' should be before 'import rclpy'
+[0.693s] 
+[0.693s] 6 files checked
+[0.693s] 1 errors
+[0.693s] 
+[0.693s] 'I'-type errors: 1
+[0.693s] 
+[0.693s] Checked files:
+[0.693s] 
+[0.693s] * ./setup.py
+[0.694s] * ./test/test_copyright.py
+[0.694s] * ./test/test_flake8.py
+[0.694s] * ./test/test_pep257.py
+[0.694s] * ./autonomous_perception/camera_viewer.py
+[0.694s] * ./autonomous_perception/__init__.py
+[0.694s] - generated xml file: /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/pytest.xml -
+[0.694s] =========================== short test summary info ============================
+[0.694s] FAILED test/test_flake8.py::test_flake8 - AssertionError: Found 1 code style ...
+[0.694s] ==================== 1 failed, 1 passed, 1 skipped in 0.21s ====================
+[0.784s] Invoked command in '/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/src/autonomous_perception' returned '1': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTEST_ADDOPTS=--tb=short --junit-xml=/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/pytest.xml --junit-prefix=autonomous_perception -o cache_dir=/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/.pytest_cache PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 -m pytest

@@ -1,0 +1,27 @@
+[0.910s] Invoking command in '/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_control': AMENT_PREFIX_PATH=/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_perception:/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_control/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/lib/python3.12/site-packages:/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_perception/lib/python3.12/site-packages:/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/lib/python3.12/site-packages:/opt/ros/jazzy/opt/gz_sim_vendor/lib/python:/opt/ros/jazzy/opt/sdformat_vendor/lib/python:/opt/ros/jazzy/opt/gz_transport_vendor/lib/python:/opt/ros/jazzy/opt/gz_msgs_vendor/lib/python:/opt/ros/jazzy/opt/gz_math_vendor/lib/python:/opt/ros/jazzy/lib/python3.12/site-packages /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_control/build --no-deps symlink_data
+[1.167s] running develop
+[1.293s] /home/ibrahim-el-dawy/.local/lib/python3.12/site-packages/setuptools/command/easy_install.py:334: UserWarning: Unbuilt egg for pytest-repeat [unknown version] (/usr/lib/python3/dist-packages)
+[1.293s]   self.local_index = Environment(self.shadow_path + sys.path)
+[1.322s] running egg_info
+[1.336s] writing autonomous_control.egg-info/PKG-INFO
+[1.337s] writing dependency_links to autonomous_control.egg-info/dependency_links.txt
+[1.337s] writing entry points to autonomous_control.egg-info/entry_points.txt
+[1.337s] writing requirements to autonomous_control.egg-info/requires.txt
+[1.337s] writing top-level names to autonomous_control.egg-info/top_level.txt
+[1.368s] reading manifest file 'autonomous_control.egg-info/SOURCES.txt'
+[1.369s] writing manifest file 'autonomous_control.egg-info/SOURCES.txt'
+[1.385s] running build_ext
+[1.386s] Creating /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/lib/python3.12/site-packages/autonomous-control.egg-link (link to .)
+[1.386s] Installing lane_manager script to /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/lib/autonomous_control
+[1.386s] Installing leatherback_teleop script to /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/lib/autonomous_control
+[1.387s] Installing leatherback_teleop_pygame script to /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/lib/autonomous_control
+[1.387s] Installing obstacle_detector script to /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/lib/autonomous_control
+[1.387s] Installing path_converter script to /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/lib/autonomous_control
+[1.387s] Installing path_generator script to /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/lib/autonomous_control
+[1.387s] Installing pure_pursuit script to /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/lib/autonomous_control
+[1.387s] Installing speed_control script to /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/lib/autonomous_control
+[1.387s] Installing topic_csv_logger script to /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/lib/autonomous_control
+[1.387s] 
+[1.387s] Installed /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_control
+[1.387s] running symlink_data
+[1.417s] Invoked command in '/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_control' returned '0': AMENT_PREFIX_PATH=/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_perception:/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_control/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/lib/python3.12/site-packages:/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_perception/lib/python3.12/site-packages:/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/lib/python3.12/site-packages:/opt/ros/jazzy/opt/gz_sim_vendor/lib/python:/opt/ros/jazzy/opt/sdformat_vendor/lib/python:/opt/ros/jazzy/opt/gz_transport_vendor/lib/python:/opt/ros/jazzy/opt/gz_msgs_vendor/lib/python:/opt/ros/jazzy/opt/gz_math_vendor/lib/python:/opt/ros/jazzy/lib/python3.12/site-packages /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_control/build --no-deps symlink_data

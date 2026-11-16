@@ -1,0 +1,84 @@
+[0.000000] (-) TimerEvent: {}
+[0.000197] (autonomous_perception) JobQueued: {'identifier': 'autonomous_perception', 'dependencies': OrderedDict({'autonomous_perception': '/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_perception'})}
+[0.000413] (autonomous_perception) JobStarted: {'identifier': 'autonomous_perception'}
+[0.099852] (-) TimerEvent: {}
+[0.193324] (autonomous_perception) Command: {'cmd': ['/usr/bin/python3', '-m', 'pytest'], 'cwd': '/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/src/autonomous_perception', 'env': {'GJS_DEBUG_TOPICS': 'JS ERROR;JS LOG', 'LESSOPEN': '| /usr/bin/lesspipe %s', 'RUBBER_DUCK_AGENT': 'true', 'GZ_SIM_RESOURCE_PATH': '/opt/ros/jazzy/share', 'AI_AGENT': 'github_copilot_vscode_agent', 'USER': 'ibrahim-el-dawy', 'SNAP_COMMON': '/var/snap/code/common', 'FONTCONFIG_PATH': '/etc/fonts', 'GZ_CONFIG_PATH': '/opt/ros/jazzy/opt/gz_sim_vendor/share/gz:/opt/ros/jazzy/opt/sdformat_vendor/share/gz:/opt/ros/jazzy/opt/gz_gui_vendor/share/gz:/opt/ros/jazzy/opt/gz_transport_vendor/share/gz:/opt/ros/jazzy/opt/gz_rendering_vendor/share/gz:/opt/ros/jazzy/opt/gz_plugin_vendor/share/gz:/opt/ros/jazzy/opt/gz_fuel_tools_vendor/share/gz:/opt/ros/jazzy/opt/gz_msgs_vendor/share/gz:/opt/ros/jazzy/opt/gz_common_vendor/share/gz', 'GIO_MODULE_DIR': '/home/ibrahim-el-dawy/snap/code/common/.cache/gio-modules', 'XDG_SESSION_TYPE': 'x11', 'GIT_ASKPASS': '', 'SNAP_UID': '1000', 'CLUTTER_DISABLE_MIPMAPPED_TEXT': '1', 'SHLVL': '0', 'LD_LIBRARY_PATH': '/opt/ros/jazzy/opt/gz_sim_vendor/lib:/opt/ros/jazzy/opt/gz_sensors_vendor/lib:/opt/ros/jazzy/opt/gz_physics_vendor/lib:/opt/ros/jazzy/opt/sdformat_vendor/lib:/opt/ros/jazzy/opt/rviz_ogre_vendor/lib:/opt/ros/jazzy/lib/x86_64-linux-gnu:/opt/ros/jazzy/opt/gz_gui_vendor/lib:/opt/ros/jazzy/opt/gz_transport_vendor/lib:/opt/ros/jazzy/opt/gz_rendering_vendor/lib:/opt/ros/jazzy/opt/gz_plugin_vendor/lib:/opt/ros/jazzy/opt/gz_fuel_tools_vendor/lib:/opt/ros/jazzy/opt/gz_msgs_vendor/lib:/opt/ros/jazzy/opt/gz_common_vendor/lib:/opt/ros/jazzy/opt/gz_math_vendor/lib:/opt/ros/jazzy/opt/gz_utils_vendor/lib:/opt/ros/jazzy/opt/gz_tools_vendor/lib:/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib:/opt/ros/jazzy/opt/gz_dartsim_vendor/lib:/opt/ros/jazzy/opt/gz_cmake_vendor/lib:/opt/ros/jazzy/lib', 'HOME': '/home/ibrahim-el-dawy', 'CHROME_DESKTOP': 'code_code.desktop', 'SNAP_LIBRARY_PATH': '/var/lib/snapd/lib/gl:/var/lib/snapd/lib/gl32', 'GIT_CONFIG_COUNT': '3', 'SNAP_APP_DESKTOP_FILE': '/var/lib/snapd/desktop/applications/code_code.desktop', 'OLDPWD': '/home/ibrahim-el-dawy/Study/Projects/Autonomous', 'DESKTOP_SESSION': 'ubuntu', 'COPILOT_CLI_RUN_AS_NODE': '1', 'SNAP_USER_DATA': '/home/ibrahim-el-dawy/snap/code/271', 'GTK_PATH': '/snap/code/271/usr/lib/x86_64-linux-gnu/gtk-3.0', 'GTK_IM_MODULE_FILE': '/home/ibrahim-el-dawy/snap/code/common/.cache/immodules/immodules.cache', 'GIO_LAUNCHED_DESKTOP_FILE': '/var/lib/snapd/desktop/applications/code_code.desktop', 'ROS_PYTHON_VERSION': '3', 'GNOME_SHELL_SESSION_MODE': 'ubuntu', 'GTK_MODULES': 'gail:atk-bridge', 'MANAGERPID': '2743', 'COPILOT_CLI': '1', 'SYSTEMD_EXEC_PID': '3249', 'SSH_ASKPASS': '', 'ANTHROPIC_ADVISOR': 'false', 'GSM_SKIP_SSH_AGENT_WORKAROUND': 'true', 'DBUS_SESSION_BUS_ADDRESS': 'unix:path=/run/user/1000/bus', 'SNAP_REVISION': '271', 'SNAP_APP_COMMON_ID': 'code.desktop', 'GIO_LAUNCHED_DESKTOP_FILE_PID': '40460', 'COPILOT_HOME': '/home/ibrahim-el-dawy/.copilot', 'DEBUGINFOD_URLS': 'https://debuginfod.ubuntu.com', 'GIT_OPTIONAL_LOCKS': '0', 'COLCON_PREFIX_PATH': '/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install', 'GCM_INTERACTIVE': 'Never', 'ROS_DISTRO': 'jazzy', 'LOGNAME': 'ibrahim-el-dawy', 'SNAP_CONTEXT': '8rYJWNlnC5ueyMZyIJCMAN1bHMTb4TvBBd8WjH378xxuzJbs6I6I', 'JOURNAL_STREAM': '10:29073', '_': '/usr/bin/colcon', 'ROS_VERSION': '2', 'XDG_CONFIG_DIRS_VSCODE_SNAP_ORIG': '/etc/xdg/xdg-ubuntu:/etc/xdg', 'SKILL_CHAR_BUDGET': '30000', 'MEMORY_PRESSURE_WATCH': '/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/session.slice/org.gnome.Shell@x11.service/memory.pressure', 'XDG_SESSION_CLASS': 'user', 'SNAP_VERSION': '6d62b1d5', 'XDG_DATA_DIRS_VSCODE_SNAP_ORIG': '/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop', 'USERNAME': 'ibrahim-el-dawy', 'GNOME_DESKTOP_SESSION_ID': 'this-is-deprecated', 'SNAP_INSTANCE_NAME': 'code', 'FC_FONTATIONS': '1', 'WINDOWPATH': '2', 'GIT_CONFIG_VALUE_0': 'explicit', 'PATH': '/opt/ros/jazzy/opt/gz_msgs_vendor/bin:/opt/ros/jazzy/opt/gz_tools_vendor/bin:/opt/ros/jazzy/opt/gz_ogre_next_vendor/bin:/opt/ros/jazzy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/code/271/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64', 'SESSION_MANAGER': 'local/ibrahim-el-dawy:@/tmp/.ICE-unix/3199,unix/ibrahim-el-dawy:/tmp/.ICE-unix/3199', 'GTK_EXE_PREFIX': '/snap/code/271/usr', 'INVOCATION_ID': '887c1fb53734431b81fe81bfd94570cb', 'GIT_CONFIG_VALUE_1': 'never', 'CLAUDE_CODE_DISABLE_PRECOMPACT_SKIP': '1', 'XDG_MENU_PREFIX': 'gnome-', 'GIT_CONFIG_VALUE_2': 'false', 'SNAP_DATA': '/var/snap/code/271', 'XDG_RUNTIME_DIR': '/run/user/1000', 'DISPLAY': ':0', 'LOCPATH': '/snap/code/271/usr/lib/locale', 'LANG': 'en_US.UTF-8', 'XDG_CURRENT_DESKTOP': 'ubuntu:GNOME', 'XMODIFIERS': '@im=ibus', 'XDG_SESSION_DESKTOP': 'ubuntu', 'XAUTHORITY': '/run/user/1000/gdm/Xauthority', 'SNAP_USER_COMMON': '/home/ibrahim-el-dawy/snap/code/common', 'SSH_AUTH_SOCK': '/run/user/1000/keyring/ssh', 'GSETTINGS_SCHEMA_DIR': '/home/ibrahim-el-dawy/snap/code/271/.local/share/glib-2.0/schemas', 'SNAP_ARCH': 'amd64', 'AMENT_PREFIX_PATH': '/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_perception:/opt/ros/jazzy', 'COPILOT_AGENT_SESSION_ID': 'cf6c9c27-6009-4208-a7ce-21f4b0096b02', 'SNAP_COOKIE': '8rYJWNlnC5ueyMZyIJCMAN1bHMTb4TvBBd8WjH378xxuzJbs6I6I', 'SHELL': '/bin/bash', 'COPILOT_RUNTIME_PROCESS_FILE_LOGGING': '1', 'GDK_PIXBUF_MODULEDIR': '/snap/code/271/usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0/2.10.0/loaders', 'GIT_TERMINAL_PROMPT': '0', 'QT_ACCESSIBILITY': '1', 'GDMSESSION': 'ubuntu', 'GIT_CONFIG_KEY_0': 'safe.bareRepository', 'LESSCLOSE': '/usr/bin/lesspipe %s %s', 'SNAP_NAME': 'code', 'FONTCONFIG_FILE': '/etc/fonts/fonts.conf', 'GIT_CONFIG_KEY_1': 'credential.interactive', 'GIT_CONFIG_KEY_2': 'core.fsmonitor', 'GDK_PIXBUF_MODULE_FILE': '/home/ibrahim-el-dawy/snap/code/common/.cache/gdk-pixbuf-loaders.cache', 'GPG_AGENT_INFO': '/run/user/1000/gnupg/S.gpg-agent:0:1', 'COPILOT_MCP_APPS': 'true', 'GJS_DEBUG_OUTPUT': 'stderr', 'ROS_AUTOMATIC_DISCOVERY_RANGE': 'SUBNET', 'SNAP_LAUNCHER_ARCH_TRIPLET': 'x86_64-linux-gnu', 'QT_IM_MODULE': 'ibus', 'PWD': '/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception', 'AUTO_APPROVAL': 'true', 'LC_ALL': 'en_US.UTF-8', 'XDG_CONFIG_DIRS': '/etc/xdg/xdg-ubuntu:/etc/xdg', 'SNAP_REAL_HOME': '/home/ibrahim-el-dawy', 'XDG_DATA_DIRS': '/home/ibrahim-el-dawy/snap/code/271/.local/share:/home/ibrahim-el-dawy/snap/code/271:/snap/code/271/usr/share:/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop', 'COPILOT_ENABLE_BUILTIN_GITHUB_MCP': 'true', 'SNAP_EUID': '1000', 'PYTHONPATH': '/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception:/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_perception/lib/python3.12/site-packages:/opt/ros/jazzy/lib/python3.12/site-packages', 'SNAP': '/snap/code/271', 'COLCON': '1', 'COPILOT_CLI_ENABLED_FEATURE_FLAGS': 'SHELL_SPAWN_BACKEND', 'MEMORY_PRESSURE_WRITE': 'c29tZSAyMDAwMDAgMjAwMDAwMAA=', 'SNAP_APP_NAME': 'code', 'CMAKE_PREFIX_PATH': '/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor', 'PYTHONDONTWRITEBYTECODE': '1', 'PYTEST_ADDOPTS': '--tb=short --junit-xml=/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/pytest.xml --junit-prefix=autonomous_perception -o cache_dir=/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/.pytest_cache'}, 'shell': False}
+[0.199961] (-) TimerEvent: {}
+[0.300169] (-) TimerEvent: {}
+[0.400351] (-) TimerEvent: {}
+[0.500579] (-) TimerEvent: {}
+[0.600798] (-) TimerEvent: {}
+[0.652850] (autonomous_perception) StdoutLine: {'line': b'============================= test session starts ==============================\n'}
+[0.653057] (autonomous_perception) StdoutLine: {'line': b'platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0\n'}
+[0.653294] (autonomous_perception) StdoutLine: {'line': b'cachedir: /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/.pytest_cache\n'}
+[0.653407] (autonomous_perception) StdoutLine: {'line': b'rootdir: /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/src/autonomous_perception\n'}
+[0.653504] (autonomous_perception) StdoutLine: {'line': b'plugins: ament-lint-0.17.4, ament-pep257-0.17.4, ament-copyright-0.17.4, ament-xmllint-0.17.4, launch-testing-ros-0.26.11, ament-flake8-0.17.4, launch-testing-3.4.10, cov-4.1.0, None-None, mock-3.12.0, timeout-2.2.0, colcon-core-0.20.1, rerunfailures-12.0\n'}
+[0.653598] (autonomous_perception) StdoutLine: {'line': b'collected 3 items\n'}
+[0.653689] (autonomous_perception) StdoutLine: {'line': b'\n'}
+[0.658146] (autonomous_perception) StdoutLine: {'line': b'test/test_copyright.py s                                                 [ 33%]\n'}
+[0.700945] (-) TimerEvent: {}
+[0.801198] (-) TimerEvent: {}
+[0.807504] (autonomous_perception) StdoutLine: {'line': b'test/test_flake8.py F                                                    [ 66%]\n'}
+[0.822696] (autonomous_perception) StdoutLine: {'line': b'test/test_pep257.py .                                                    [100%]\n'}
+[0.822835] (autonomous_perception) StdoutLine: {'line': b'\n'}
+[0.822886] (autonomous_perception) StdoutLine: {'line': b'=================================== FAILURES ===================================\n'}
+[0.822929] (autonomous_perception) StdoutLine: {'line': b'_________________________________ test_flake8 __________________________________\n'}
+[0.822968] (autonomous_perception) StdoutLine: {'line': b'test/test_flake8.py:23: in test_flake8\n'}
+[0.823010] (autonomous_perception) StdoutLine: {'line': b'    assert rc == 0, \\\n'}
+[0.823050] (autonomous_perception) StdoutLine: {'line': b'E   AssertionError: Found 5 code style errors / warnings:\n'}
+[0.823088] (autonomous_perception) StdoutLine: {'line': b"E     ./autonomous_perception/camera_viewer.py:2:1: I100 Import statements are in the wrong order. 'import cv2' should be before 'import rclpy'\n"}
+[0.823127] (autonomous_perception) StdoutLine: {'line': b"E     ./autonomous_perception/camera_viewer.py:7:1: I100 Import statements are in the wrong order. 'from cv_bridge import CvBridge' should be before 'from sensor_msgs.msg import Image'\n"}
+[0.823165] (autonomous_perception) StdoutLine: {'line': b'E     ./autonomous_perception/camera_viewer.py:68:1: W391 blank line at end of file\n'}
+[0.823201] (autonomous_perception) StdoutLine: {'line': b'E     ./setup.py:27:9: E122 continuation line missing indentation or outdented\n'}
+[0.823237] (autonomous_perception) StdoutLine: {'line': b'E     ./setup.py:28:5: E122 continuation line missing indentation or outdented\n'}
+[0.823273] (autonomous_perception) StdoutLine: {'line': b'E   assert 1 == 0\n'}
+[0.823309] (autonomous_perception) StdoutLine: {'line': b'----------------------------- Captured stdout call -----------------------------\n'}
+[0.823345] (autonomous_perception) StdoutLine: {'line': b'\n'}
+[0.823380] (autonomous_perception) StdoutLine: {'line': b"./autonomous_perception/camera_viewer.py:2:1: I100 Import statements are in the wrong order. 'import cv2' should be before 'import rclpy'\n"}
+[0.823423] (autonomous_perception) StdoutLine: {'line': b'import cv2\n'}
+[0.823460] (autonomous_perception) StdoutLine: {'line': b'^\n'}
+[0.823510] (autonomous_perception) StdoutLine: {'line': b'\n'}
+[0.823558] (autonomous_perception) StdoutLine: {'line': b"./autonomous_perception/camera_viewer.py:7:1: I100 Import statements are in the wrong order. 'from cv_bridge import CvBridge' should be before 'from sensor_msgs.msg import Image'\n"}
+[0.823613] (autonomous_perception) StdoutLine: {'line': b'from cv_bridge import CvBridge\n'}
+[0.823793] (autonomous_perception) StdoutLine: {'line': b'^\n'}
+[0.823906] (autonomous_perception) StdoutLine: {'line': b'\n'}
+[0.824001] (autonomous_perception) StdoutLine: {'line': b'./autonomous_perception/camera_viewer.py:68:1: W391 blank line at end of file\n'}
+[0.824102] (autonomous_perception) StdoutLine: {'line': b'\n'}
+[0.824191] (autonomous_perception) StdoutLine: {'line': b'^\n'}
+[0.824276] (autonomous_perception) StdoutLine: {'line': b'\n'}
+[0.824364] (autonomous_perception) StdoutLine: {'line': b'./setup.py:27:9: E122 continuation line missing indentation or outdented\n'}
+[0.824446] (autonomous_perception) StdoutLine: {'line': b"        'camera_viewer = autonomous_perception.camera_viewer:main',\n"}
+[0.824533] (autonomous_perception) StdoutLine: {'line': b'        ^\n'}
+[0.824618] (autonomous_perception) StdoutLine: {'line': b'\n'}
+[0.824704] (autonomous_perception) StdoutLine: {'line': b'./setup.py:28:5: E122 continuation line missing indentation or outdented\n'}
+[0.824793] (autonomous_perception) StdoutLine: {'line': b'    ],\n'}
+[0.824880] (autonomous_perception) StdoutLine: {'line': b'    ^\n'}
+[0.824967] (autonomous_perception) StdoutLine: {'line': b'\n'}
+[0.825063] (autonomous_perception) StdoutLine: {'line': b'2     E122 continuation line missing indentation or outdented\n'}
+[0.825156] (autonomous_perception) StdoutLine: {'line': b"2     I100 Import statements are in the wrong order. 'import cv2' should be before 'import rclpy'\n"}
+[0.825248] (autonomous_perception) StdoutLine: {'line': b'1     W391 blank line at end of file\n'}
+[0.825342] (autonomous_perception) StdoutLine: {'line': b'\n'}
+[0.825439] (autonomous_perception) StdoutLine: {'line': b'6 files checked\n'}
+[0.825537] (autonomous_perception) StdoutLine: {'line': b'5 errors\n'}
+[0.825826] (autonomous_perception) StdoutLine: {'line': b'\n'}
+[0.825936] (autonomous_perception) StdoutLine: {'line': b"'E'-type errors: 2\n"}
+[0.826035] (autonomous_perception) StdoutLine: {'line': b"'I'-type errors: 2\n"}
+[0.826129] (autonomous_perception) StdoutLine: {'line': b"'W'-type errors: 1\n"}
+[0.826217] (autonomous_perception) StdoutLine: {'line': b'\n'}
+[0.826302] (autonomous_perception) StdoutLine: {'line': b'Checked files:\n'}
+[0.826399] (autonomous_perception) StdoutLine: {'line': b'\n'}
+[0.826496] (autonomous_perception) StdoutLine: {'line': b'* ./setup.py\n'}
+[0.826595] (autonomous_perception) StdoutLine: {'line': b'* ./test/test_copyright.py\n'}
+[0.826692] (autonomous_perception) StdoutLine: {'line': b'* ./test/test_flake8.py\n'}
+[0.826782] (autonomous_perception) StdoutLine: {'line': b'* ./test/test_pep257.py\n'}
+[0.826879] (autonomous_perception) StdoutLine: {'line': b'* ./autonomous_perception/camera_viewer.py\n'}
+[0.826987] (autonomous_perception) StdoutLine: {'line': b'* ./autonomous_perception/__init__.py\n'}
+[0.827091] (autonomous_perception) StdoutLine: {'line': b'- generated xml file: /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/pytest.xml -\n'}
+[0.827232] (autonomous_perception) StdoutLine: {'line': b'=========================== short test summary info ============================\n'}
+[0.827335] (autonomous_perception) StdoutLine: {'line': b'FAILED test/test_flake8.py::test_flake8 - AssertionError: Found 5 code style ...\n'}
+[0.827425] (autonomous_perception) StdoutLine: {'line': b'==================== 1 failed, 1 passed, 1 skipped in 0.26s ====================\n'}
+[0.901317] (-) TimerEvent: {}
+[0.908103] (autonomous_perception) CommandEnded: {'returncode': 1}
+[0.908587] (autonomous_perception) TestFailure: {'identifier': 'autonomous_perception'}
+[0.908694] (autonomous_perception) JobEnded: {'identifier': 'autonomous_perception', 'rc': 0}
+[0.909099] (-) EventReactorShutdown: {}

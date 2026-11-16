@@ -1,0 +1,69 @@
+[0.194s] Invoking command in '/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/src/autonomous_perception': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTEST_ADDOPTS=--tb=short --junit-xml=/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/pytest.xml --junit-prefix=autonomous_perception -o cache_dir=/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/.pytest_cache PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 -m pytest
+[0.652s] ============================= test session starts ==============================
+[0.653s] platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+[0.653s] cachedir: /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/.pytest_cache
+[0.653s] rootdir: /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/src/autonomous_perception
+[0.653s] plugins: ament-lint-0.17.4, ament-pep257-0.17.4, ament-copyright-0.17.4, ament-xmllint-0.17.4, launch-testing-ros-0.26.11, ament-flake8-0.17.4, launch-testing-3.4.10, cov-4.1.0, None-None, mock-3.12.0, timeout-2.2.0, colcon-core-0.20.1, rerunfailures-12.0
+[0.653s] collected 3 items
+[0.653s] 
+[0.658s] test/test_copyright.py s                                                 [ 33%]
+[0.807s] test/test_flake8.py F                                                    [ 66%]
+[0.822s] test/test_pep257.py .                                                    [100%]
+[0.822s] 
+[0.822s] =================================== FAILURES ===================================
+[0.822s] _________________________________ test_flake8 __________________________________
+[0.822s] test/test_flake8.py:23: in test_flake8
+[0.822s]     assert rc == 0, \
+[0.822s] E   AssertionError: Found 5 code style errors / warnings:
+[0.823s] E     ./autonomous_perception/camera_viewer.py:2:1: I100 Import statements are in the wrong order. 'import cv2' should be before 'import rclpy'
+[0.823s] E     ./autonomous_perception/camera_viewer.py:7:1: I100 Import statements are in the wrong order. 'from cv_bridge import CvBridge' should be before 'from sensor_msgs.msg import Image'
+[0.823s] E     ./autonomous_perception/camera_viewer.py:68:1: W391 blank line at end of file
+[0.823s] E     ./setup.py:27:9: E122 continuation line missing indentation or outdented
+[0.823s] E     ./setup.py:28:5: E122 continuation line missing indentation or outdented
+[0.823s] E   assert 1 == 0
+[0.823s] ----------------------------- Captured stdout call -----------------------------
+[0.823s] 
+[0.823s] ./autonomous_perception/camera_viewer.py:2:1: I100 Import statements are in the wrong order. 'import cv2' should be before 'import rclpy'
+[0.823s] import cv2
+[0.823s] ^
+[0.823s] 
+[0.823s] ./autonomous_perception/camera_viewer.py:7:1: I100 Import statements are in the wrong order. 'from cv_bridge import CvBridge' should be before 'from sensor_msgs.msg import Image'
+[0.823s] from cv_bridge import CvBridge
+[0.823s] ^
+[0.823s] 
+[0.823s] ./autonomous_perception/camera_viewer.py:68:1: W391 blank line at end of file
+[0.824s] 
+[0.824s] ^
+[0.824s] 
+[0.824s] ./setup.py:27:9: E122 continuation line missing indentation or outdented
+[0.824s]         'camera_viewer = autonomous_perception.camera_viewer:main',
+[0.824s]         ^
+[0.824s] 
+[0.824s] ./setup.py:28:5: E122 continuation line missing indentation or outdented
+[0.824s]     ],
+[0.824s]     ^
+[0.824s] 
+[0.825s] 2     E122 continuation line missing indentation or outdented
+[0.825s] 2     I100 Import statements are in the wrong order. 'import cv2' should be before 'import rclpy'
+[0.825s] 1     W391 blank line at end of file
+[0.825s] 
+[0.825s] 6 files checked
+[0.825s] 5 errors
+[0.825s] 
+[0.825s] 'E'-type errors: 2
+[0.826s] 'I'-type errors: 2
+[0.826s] 'W'-type errors: 1
+[0.826s] 
+[0.826s] Checked files:
+[0.826s] 
+[0.826s] * ./setup.py
+[0.826s] * ./test/test_copyright.py
+[0.826s] * ./test/test_flake8.py
+[0.826s] * ./test/test_pep257.py
+[0.826s] * ./autonomous_perception/camera_viewer.py
+[0.826s] * ./autonomous_perception/__init__.py
+[0.827s] - generated xml file: /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/pytest.xml -
+[0.827s] =========================== short test summary info ============================
+[0.827s] FAILED test/test_flake8.py::test_flake8 - AssertionError: Found 5 code style ...
+[0.827s] ==================== 1 failed, 1 passed, 1 skipped in 0.26s ====================
+[0.908s] Invoked command in '/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/src/autonomous_perception' returned '1': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTEST_ADDOPTS=--tb=short --junit-xml=/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/pytest.xml --junit-prefix=autonomous_perception -o cache_dir=/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/.pytest_cache PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 -m pytest

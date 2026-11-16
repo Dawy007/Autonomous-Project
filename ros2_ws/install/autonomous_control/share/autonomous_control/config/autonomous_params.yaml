@@ -1,0 +1,312 @@
+# =============================================================================
+#  AUTONOMOUS VEHICLE - CENTRAL TUNING FILE
+# =============================================================================
+#  Node names must match the names in the launch file.
+#
+#  DATA FLOW
+#    camera ──► lane_preprocessing ──► path_generator ──► path_converter
+#                                                             │
+#    obstacle distance ──► obstacle_detector ──┐              ▼
+#                                              └────────► lane_manager
+#                                                             │ selected path
+#                                                             ▼
+#    Isaac Sim odometry ─────────┬──────────────────► pure_pursuit (steering)
+#                                │                            │
+#                                └──────────────────► speed_controller ──► /ackermann_cmd
+#
+#  CONTENTS
+#    0. SHARED SETTINGS        (apply to every node)  <-- change odom topic here
+#    1. PERCEPTION             lane_preprocessing
+#    2. PLANNING               path_generator, path_converter
+#    3. OBSTACLE DETECTION     obstacle_detector
+#    4. BEHAVIOR               lane_manager
+#    5. CONTROL                pure_pursuit, speed_controller
+#    6. TOOLS                  topic_csv_logger, leatherback_teleop, camera_viewer
+#
+#  Inside every node the order is:  TOPICS first, then tuning values.
+#  Values marked "must match" are repeated in more than one node.
+# =============================================================================
+
+
+# =============================================================================
+# 0. SHARED SETTINGS
+# =============================================================================
+# "/**" applies to every node that uses this file. Nodes that do not use a
+# parameter simply ignore it.
+/**:
+  ros__parameters:
+    # Vehicle odometry published by Isaac Sim (nav_msgs/msg/Odometry).
+    # To use another topic, change ONLY this line.
+    # Used by: pure_pursuit (lookahead) and speed_controller (speed feedback).
+    odom_topic: /odom
+
+
+# =============================================================================
+# 1. PERCEPTION
+# =============================================================================
+lane_preprocessing:
+  ros__parameters:
+    # ---- Topics ------------------------------------------------------------
+    image_topic: /camera/image_raw                   # input
+    binary_mask_topic: /lane_perception/binary_mask  # output
+    debug_image_topic: /lane_perception/debug_image  # output
+    boundaries_topic: /lane_perception/boundaries    # output
+
+    # ---- Region of interest (fraction of image height) ---------------------
+    # must match: path_generator, path_converter
+    roi_top_ratio: 0.52
+    roi_bottom_ratio: 0.98
+
+    # ---- Black tape segmentation -------------------------------------------
+    dark_threshold: 55
+    blur_kernel: [3, 3]
+    open_kernel: [1, 1]
+    close_kernel: [3, 3]
+
+    # ---- Scanlines ---------------------------------------------------------
+    number_of_scanlines: 100
+    min_tape_width: 1
+    max_tape_width_ratio: 0.065
+    max_candidates_per_row: 40
+
+    # ---- Tracking (links scanline detections into lines) -------------------
+    minimum_tracking_distance: 30.0
+    max_tracking_distance_ratio: 0.065
+    max_missed_scanlines: 20
+    max_number_of_tracks: 60
+    minimum_track_points: 5
+
+    # ---- Hough lines -------------------------------------------------------
+    hough_threshold: 30
+    hough_min_line_length: 35
+    hough_max_line_gap: 45
+
+    # ---- Boundary fitting --------------------------------------------------
+    min_boundary_points: 5
+    min_vertical_span: 0.08
+    max_fit_error_ratio: 0.035
+    minimum_confidence: 0.25
+
+    # ---- Geometric validation ----------------------------------------------
+    min_boundary_separation_ratio: 0.008
+    max_boundary_separation_ratio: 0.85
+
+    # ---- Boundary identity (B1/B2/B3 persistence) --------------------------
+    initial_image_width: 640
+    initial_image_height: 480
+    max_identity_missed_frames: 45
+    max_identity_match_distance_ratio: 0.20
+    identity_reference_y_values: [0.30, 0.50, 0.70, 0.90]
+
+    # ---- Display -----------------------------------------------------------
+    boundary_colors_bgr: [255, 80, 0, 0, 200, 255, 0, 220, 0]
+    center_colors_bgr: [255, 255, 0, 255, 0, 255]
+    display_enabled: true
+
+
+# =============================================================================
+# 2. PLANNING
+# =============================================================================
+path_generator:
+  ros__parameters:
+    # ---- Topics ------------------------------------------------------------
+    boundaries_topic: /lane_perception/boundaries    # input
+    debug_image_topic: /lane_perception/debug_image  # input
+    path_image_topic: /lane_planning/path_image      # output
+    image_paths_topic: /lane_planning/image_paths    # output
+
+    # ---- Tuning ------------------------------------------------------------
+    roi_top_ratio: 0.52          # must match: lane_preprocessing
+    roi_bottom_ratio: 0.98       # must match: lane_preprocessing
+    number_of_path_points: 50    # must match: path_converter
+
+path_converter:
+  ros__parameters:
+    # ---- Topics ------------------------------------------------------------
+    image_paths_topic: /lane_planning/image_paths               # input
+    camera_image_topic: /camera/image_raw                       # input
+    left_path_topic: /lane_planning/left_path                   # output
+    right_path_topic: /lane_planning/right_path                 # output
+    path_distance_image_topic: /lane_planning/path_distance_image  # output
+
+    # ---- Path layout -------------------------------------------------------
+    number_of_path_points: 50    # must match: path_generator
+    roi_top_ratio: 0.52          # must match: lane_preprocessing
+    roi_bottom_ratio: 0.98       # must match: lane_preprocessing
+    frame_id: base_link
+
+    # ---- Camera intrinsics (reference image size and lens) -----------------
+    calibration_image_width: 1920
+    calibration_image_height: 1080
+    focal_length_mm: 11.02
+    horizontal_aperture_mm: 20.955
+    vertical_aperture_mm: 11.787
+
+    # ---- Camera pose relative to the vehicle center [m] --------------------
+    camera_forward_offset: 0.132
+    camera_lateral_offset: 0.0
+    camera_height: 0.195
+
+    # ---- Usable distance range [m] -----------------------------------------
+    minimum_forward_distance: 0.05
+    maximum_forward_distance: 15.0
+
+    # ---- Visualization -----------------------------------------------------
+    sample_spacing_m: 0.20
+    show_window: true
+    window_name: 'Lane Paths - 20 cm Distance Markers'
+    publish_visualization: true
+
+
+# =============================================================================
+# 3. OBSTACLE DETECTION
+# =============================================================================
+obstacle_detector:
+  ros__parameters:
+    # ---- Topics ------------------------------------------------------------
+    distance_topic: /obstacle_distance     # input  (std_msgs/Float32, meters)
+    obstacle_topic: /obstacle_detected     # output (must match: lane_manager)
+
+    # ---- Tuning ------------------------------------------------------------
+    obstacle_threshold: 3.0       # [m] closer than this = obstacle
+    no_return_distance_m: 0.02    # [m] readings <= this mean "no echo" = clear
+    sensor_timeout: 0.5           # [s] no data for this long = sensor fault
+    check_period_s: 0.02          # [s] timeout check period
+
+
+# =============================================================================
+# 4. BEHAVIOR
+# =============================================================================
+lane_manager:
+  ros__parameters:
+    # ---- Topics ------------------------------------------------------------
+    left_path_topic: /lane_planning/left_path              # input
+    right_path_topic: /lane_planning/right_path            # input
+    obstacle_topic: /obstacle_detected                     # input (must match: obstacle_detector)
+    selected_path_topic: /lane_planning/selected_path      # output -> pure_pursuit
+    current_lane_topic: /lane_planning/current_lane        # output
+    path_state_topic: /lane_planning/path_state            # output
+    behavior_state_topic: /lane_planning/behavior_state    # output -> speed_controller
+
+    # ---- Lane change -------------------------------------------------------
+    lane_change_length_m: 1.2          # keep short vs. pure_pursuit lookahead
+    lane_change_timeout_s: 8.0         # force "done" after this long
+    lane_change_cooldown_s: 3.0        # no new change right after one
+    completion_lateral_tolerance_m: 0.25
+    completion_max_forward_m: 2.0
+
+    # ---- Obstacle handling -------------------------------------------------
+    obstacle_confirm_samples: 3        # consecutive samples before reacting
+    obstacle_timeout_s: 0.6            # stale obstacle data = emergency stop
+
+    # ---- General -----------------------------------------------------------
+    publish_rate_hz: 10.0
+    minimum_path_poses: 3
+    expected_frame: base_link          # must match: pure_pursuit
+
+    # ---- Start-up lane identification --------------------------------------
+    initialization_distance_margin_m: 0.10
+    initialization_stable_samples: 5
+    lane_classification_stable_samples: 3
+
+
+# =============================================================================
+# 5. CONTROL
+# =============================================================================
+pure_pursuit:
+  ros__parameters:
+    # ---- Topics (odometry comes from the shared odom_topic in section 0) ---
+    path_topic: /lane_planning/selected_path           # input  (from lane_manager)
+    steering_topic: /control/steering_angle            # output -> speed_controller
+    target_topic: /control/pure_pursuit_target         # output (for RViz)
+    status_topic: /control/pure_pursuit_status         # output -> speed_controller
+
+    # ---- Vehicle geometry [m] ----------------------------------------------
+    wheelbase_m: 0.32
+    rear_axle_offset_m: 0.16
+
+    # ---- Steering limits ---------------------------------------------------
+    max_steering_angle_rad: 0.5235987756    # 30 deg; must match: speed_controller
+    max_steering_rate_rad_s: 1.0
+
+    # ---- Lookahead ---------------------------------------------------------
+    # adaptive ON : Ld = clamp(lookahead_min + gain * measured_speed, min, max)
+    # adaptive OFF: Ld = lookahead_distance_m
+    adaptive_lookahead_enabled: true
+    lookahead_distance_m: 0.8               # fixed value (adaptive OFF)
+    lookahead_min_m: 0.5
+    lookahead_max_m: 1.2
+    lookahead_speed_gain_s: 0.5             # [m per m/s]
+    odom_timeout_s: 0.5                     # stale odometry -> shortest lookahead
+
+    # ---- Internals ---------------------------------------------------------
+    control_rate_hz: 20.0
+    path_timeout_s: 0.5
+    expected_frame: base_link               # must match: lane_manager
+    minimum_path_poses: 2
+    minimum_forward_distance_m: 0.0
+    max_control_dt_s: 0.2
+    minimum_distance_squared_m2: 1.0e-9
+    minimum_segment_length_squared_m2: 1.0e-12
+
+speed_controller:
+  ros__parameters:
+    # ---- Topics (odometry comes from the shared odom_topic in section 0) ---
+    steering_topic: /control/steering_angle                   # input  (from pure_pursuit)
+    pure_pursuit_status_topic: /control/pure_pursuit_status   # input  (from pure_pursuit)
+    lane_manager_state_topic: /lane_planning/behavior_state   # input  (from lane_manager)
+    ackermann_topic: /ackermann_cmd                           # output (ONLY autonomous publisher)
+
+    # ---- Speed profile [m/s] -----------------------------------------------
+    max_speed_mps: 2.0
+    min_turn_speed_mps: 1.0
+    lane_change_speed_mps: 1.0
+    steering_slowdown_gain: 0.65            # 0 = no slowdown, 1 = full
+    max_steering_angle_rad: 0.5235987756    # must match: pure_pursuit
+
+    # ---- Ramps (smooth speed setpoint) -------------------------------------
+    acceleration_rate_mps2: 0.5             # speeding up
+    deceleration_rate_mps2: 1.5             # slowing down
+    steering_ramp_rate_rad_s: 1.0
+
+    # ---- Odometry speed feedback (PI on measured speed) --------------------
+    odom_required: true                     # true: stop if odometry is stale
+                                            # false: fall back to open loop
+    odom_timeout_s: 0.5
+    odom_speed_mode: forward                # forward = twist.linear.x (signed)
+                                            # magnitude = sqrt(x^2 + y^2)
+    speed_kp: 0.5                           # proportional gain
+    speed_ki: 0.3                           # integral gain
+    speed_integral_limit_mps: 0.3           # anti-windup limit
+    speed_command_headroom_mps: 0.2         # command may exceed max_speed by this
+
+    # ---- Safety timeouts [s] -----------------------------------------------
+    steering_timeout_s: 0.5
+    status_timeout_s: 0.75
+    state_timeout_s: 1.0
+
+    # ---- Internals ---------------------------------------------------------
+    control_rate_hz: 20.0
+
+
+# =============================================================================
+# 6. TOOLS
+# =============================================================================
+topic_csv_logger:
+  ros__parameters:
+    csv_file_path: '~/Study/Projects/Autonomous/ros2_ws/data/ros2_topic_data.csv'
+    discovery_period_s: 1.0
+    flush_period_s: 1.0
+
+leatherback_teleop:
+  ros__parameters:
+    ackermann_topic: /ackermann_cmd
+    speed: 1.0
+    steering_angle: 0.35
+    publish_rate: 20.0
+
+# Not started by autonomous_lane_pipeline.launch.py (kept for reference).
+camera_viewer:
+  ros__parameters:
+    image_topic: /camera/image_raw
+    window_name: 'Leatherback Camera'

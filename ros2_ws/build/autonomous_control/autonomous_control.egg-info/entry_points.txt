@@ -1,0 +1,10 @@
+[console_scripts]
+lane_manager = autonomous_control.lane_manager:main
+leatherback_teleop = autonomous_control.leatherback_teleop:main
+leatherback_teleop_pygame = autonomous_control.leatherback_teleop_pygame:main
+obstacle_detector = autonomous_control.obstacle_detector:main
+path_converter = autonomous_control.path_converter:main
+path_generator = autonomous_control.path_generator:main
+pure_pursuit = autonomous_control.pure_Pursuit:main
+speed_control = autonomous_control.speed_control:main
+topic_csv_logger = autonomous_control.topic_csv_logger:main

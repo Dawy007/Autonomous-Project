@@ -1,0 +1,67 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+cachedir: /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/.pytest_cache
+rootdir: /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/src/autonomous_perception
+plugins: ament-lint-0.17.4, ament-pep257-0.17.4, ament-copyright-0.17.4, ament-xmllint-0.17.4, launch-testing-ros-0.26.11, ament-flake8-0.17.4, launch-testing-3.4.10, cov-4.1.0, None-None, mock-3.12.0, timeout-2.2.0, colcon-core-0.20.1, rerunfailures-12.0
+collected 3 items
+
+test/test_copyright.py s                                                 [ 33%]
+test/test_flake8.py F                                                    [ 66%]
+test/test_pep257.py .                                                    [100%]
+
+=================================== FAILURES ===================================
+_________________________________ test_flake8 __________________________________
+test/test_flake8.py:23: in test_flake8
+    assert rc == 0, \
+E   AssertionError: Found 5 code style errors / warnings:
+E     ./autonomous_perception/camera_viewer.py:2:1: I100 Import statements are in the wrong order. 'import cv2' should be before 'import rclpy'
+E     ./autonomous_perception/camera_viewer.py:7:1: I100 Import statements are in the wrong order. 'from cv_bridge import CvBridge' should be before 'from sensor_msgs.msg import Image'
+E     ./autonomous_perception/camera_viewer.py:68:1: W391 blank line at end of file
+E     ./setup.py:27:9: E122 continuation line missing indentation or outdented
+E     ./setup.py:28:5: E122 continuation line missing indentation or outdented
+E   assert 1 == 0
+----------------------------- Captured stdout call -----------------------------
+
+./autonomous_perception/camera_viewer.py:2:1: I100 Import statements are in the wrong order. 'import cv2' should be before 'import rclpy'
+import cv2
+^
+
+./autonomous_perception/camera_viewer.py:7:1: I100 Import statements are in the wrong order. 'from cv_bridge import CvBridge' should be before 'from sensor_msgs.msg import Image'
+from cv_bridge import CvBridge
+^
+
+./autonomous_perception/camera_viewer.py:68:1: W391 blank line at end of file
+
+^
+
+./setup.py:27:9: E122 continuation line missing indentation or outdented
+        'camera_viewer = autonomous_perception.camera_viewer:main',
+        ^
+
+./setup.py:28:5: E122 continuation line missing indentation or outdented
+    ],
+    ^
+
+2     E122 continuation line missing indentation or outdented
+2     I100 Import statements are in the wrong order. 'import cv2' should be before 'import rclpy'
+1     W391 blank line at end of file
+
+6 files checked
+5 errors
+
+'E'-type errors: 2
+'I'-type errors: 2
+'W'-type errors: 1
+
+Checked files:
+
+* ./setup.py
+* ./test/test_copyright.py
+* ./test/test_flake8.py
+* ./test/test_pep257.py
+* ./autonomous_perception/camera_viewer.py
+* ./autonomous_perception/__init__.py
+- generated xml file: /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_perception/pytest.xml -
+=========================== short test summary info ============================
+FAILED test/test_flake8.py::test_flake8 - AssertionError: Found 5 code style ...
+==================== 1 failed, 1 passed, 1 skipped in 0.26s ====================

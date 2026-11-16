@@ -1,0 +1,1610 @@
+[0.000000] (-) TimerEvent: {}
+[0.000153] (autonomous_control) JobQueued: {'identifier': 'autonomous_control', 'dependencies': OrderedDict({'autonomous_perception': '/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_perception', 'autonomous_control': '/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control'})}
+[0.000736] (autonomous_control) JobStarted: {'identifier': 'autonomous_control'}
+[0.099630] (-) TimerEvent: {}
+[0.196994] (autonomous_control) Command: {'cmd': ['/usr/bin/python3', '-m', 'pytest'], 'cwd': '/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/src/autonomous_control', 'env': OrderedDict({'GJS_DEBUG_TOPICS': 'JS ERROR;JS LOG', 'LESSOPEN': '| /usr/bin/lesspipe %s', 'AUTO_LOCAL_ROUTING': 'false', 'RUBBER_DUCK_AGENT': 'true', 'COPILOT_EXP_COPILOT_CLI_EXECUTION_SUBAGENT': 'false', 'GZ_SIM_RESOURCE_PATH': '/opt/ros/jazzy/share', 'AI_AGENT': 'github_copilot_vscode_agent', 'USER': 'ibrahim-el-dawy', 'SNAP_COMMON': '/var/snap/code/common', 'FONTCONFIG_PATH': '/etc/fonts', 'GZ_CONFIG_PATH': '/opt/ros/jazzy/opt/gz_sim_vendor/share/gz:/opt/ros/jazzy/opt/sdformat_vendor/share/gz:/opt/ros/jazzy/opt/gz_gui_vendor/share/gz:/opt/ros/jazzy/opt/gz_transport_vendor/share/gz:/opt/ros/jazzy/opt/gz_rendering_vendor/share/gz:/opt/ros/jazzy/opt/gz_plugin_vendor/share/gz:/opt/ros/jazzy/opt/gz_fuel_tools_vendor/share/gz:/opt/ros/jazzy/opt/gz_msgs_vendor/share/gz:/opt/ros/jazzy/opt/gz_common_vendor/share/gz', 'GIO_MODULE_DIR': '/home/ibrahim-el-dawy/snap/code/common/.cache/gio-modules', 'XDG_SESSION_TYPE': 'wayland', 'GIT_ASKPASS': '', 'SNAP_UID': '1000', 'CLUTTER_DISABLE_MIPMAPPED_TEXT': '1', 'SHLVL': '0', 'LD_LIBRARY_PATH': '/opt/ros/jazzy/opt/gz_sim_vendor/lib:/opt/ros/jazzy/opt/gz_sensors_vendor/lib:/opt/ros/jazzy/opt/gz_physics_vendor/lib:/opt/ros/jazzy/opt/sdformat_vendor/lib:/opt/ros/jazzy/opt/rviz_ogre_vendor/lib:/opt/ros/jazzy/lib/x86_64-linux-gnu:/opt/ros/jazzy/opt/gz_gui_vendor/lib:/opt/ros/jazzy/opt/gz_transport_vendor/lib:/opt/ros/jazzy/opt/gz_rendering_vendor/lib:/opt/ros/jazzy/opt/gz_plugin_vendor/lib:/opt/ros/jazzy/opt/gz_fuel_tools_vendor/lib:/opt/ros/jazzy/opt/gz_msgs_vendor/lib:/opt/ros/jazzy/opt/gz_common_vendor/lib:/opt/ros/jazzy/opt/gz_math_vendor/lib:/opt/ros/jazzy/opt/gz_utils_vendor/lib:/opt/ros/jazzy/opt/gz_tools_vendor/lib:/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib:/opt/ros/jazzy/opt/gz_dartsim_vendor/lib:/opt/ros/jazzy/opt/gz_cmake_vendor/lib:/opt/ros/jazzy/lib', 'HOME': '/home/ibrahim-el-dawy', 'CHROME_DESKTOP': 'code_code.desktop', 'SNAP_LIBRARY_PATH': '/var/lib/snapd/lib/gl:/var/lib/snapd/lib/gl32', 'GIT_CONFIG_COUNT': '3', 'SNAP_APP_DESKTOP_FILE': '/var/lib/snapd/desktop/applications/code_code.desktop', 'OLDPWD': '/home/ibrahim-el-dawy/Study/Projects/Autonomous', 'DESKTOP_SESSION': 'ubuntu', 'COPILOT_CLI_RUN_AS_NODE': '1', 'SNAP_USER_DATA': '/home/ibrahim-el-dawy/snap/code/275', 'GTK_PATH': '/snap/code/275/usr/lib/x86_64-linux-gnu/gtk-3.0', 'GTK_IM_MODULE_FILE': '/home/ibrahim-el-dawy/snap/code/common/.cache/immodules/immodules.cache', 'GIO_LAUNCHED_DESKTOP_FILE': '/var/lib/snapd/desktop/applications/code_code.desktop', 'ROS_PYTHON_VERSION': '3', 'GNOME_SHELL_SESSION_MODE': 'ubuntu', 'GTK_MODULES': 'gail:atk-bridge', 'MANAGERPID': '2775', 'COPILOT_CLI': '1', 'SYSTEMD_EXEC_PID': '3044', 'IM_CONFIG_CHECK_ENV': '1', 'SSH_ASKPASS': '', 'ANTHROPIC_ADVISOR': 'false', 'GSM_SKIP_SSH_AGENT_WORKAROUND': 'true', 'DBUS_SESSION_BUS_ADDRESS': 'unix:path=/run/user/1000/bus', 'SNAP_REVISION': '275', 'SNAP_APP_COMMON_ID': 'code.desktop', 'GIO_LAUNCHED_DESKTOP_FILE_PID': '9203', 'COPILOT_HOME': '/home/ibrahim-el-dawy/.copilot', 'DEBUGINFOD_URLS': 'https://debuginfod.ubuntu.com', 'GIT_OPTIONAL_LOCKS': '0', 'IM_CONFIG_PHASE': '1', 'WAYLAND_DISPLAY': 'wayland-0', 'COLCON_PREFIX_PATH': '/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install', 'GCM_INTERACTIVE': 'Never', 'ROS_DISTRO': 'jazzy', 'LOGNAME': 'ibrahim-el-dawy', 'SNAP_CONTEXT': '8rYJWNlnC5ueyMZyIJCMAN1bHMTb4TvBBd8WjH378xxuzJbs6I6I', 'JOURNAL_STREAM': '10:28099', '_': '/usr/bin/colcon', 'ROS_VERSION': '2', 'XDG_CONFIG_DIRS_VSCODE_SNAP_ORIG': '/etc/xdg/xdg-ubuntu:/etc/xdg', 'SKILL_CHAR_BUDGET': '30000', 'MEMORY_PRESSURE_WATCH': '/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/session.slice/org.gnome.Shell@wayland.service/memory.pressure', 'XDG_SESSION_CLASS': 'user', 'SNAP_VERSION': '261c84cb', 'XDG_DATA_DIRS_VSCODE_SNAP_ORIG': '/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop', 'USERNAME': 'ibrahim-el-dawy', 'GNOME_DESKTOP_SESSION_ID': 'this-is-deprecated', 'WINML_LOCAL_MODELS': 'false', 'SNAP_INSTANCE_NAME': 'code', 'FC_FONTATIONS': '1', 'GIT_CONFIG_VALUE_0': 'explicit', 'PATH': '/home/ibrahim-el-dawy/.local/bin:/opt/ros/jazzy/opt/gz_msgs_vendor/bin:/opt/ros/jazzy/opt/gz_tools_vendor/bin:/opt/ros/jazzy/opt/gz_ogre_next_vendor/bin:/opt/ros/jazzy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/code/275/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64:/snap/code/275/usr/share/code/resources/app/node_modules.asar.unpacked/@github/copilot-sdk-linux-x64/ripgrep/bin/linux-x64', 'SESSION_MANAGER': 'local/ibrahim-el-dawy:@/tmp/.ICE-unix/3011,unix/ibrahim-el-dawy:/tmp/.ICE-unix/3011', 'GTK_EXE_PREFIX': '/snap/code/275/usr', 'INVOCATION_ID': '635d700ab02f45bb864809b6b7cc236e', 'GIT_CONFIG_VALUE_1': 'never', 'CLAUDE_CODE_DISABLE_PRECOMPACT_SKIP': '1', 'XDG_MENU_PREFIX': 'gnome-', 'GNOME_SETUP_DISPLAY': ':1', 'GIT_CONFIG_VALUE_2': 'false', 'SNAP_DATA': '/var/snap/code/275', 'XDG_RUNTIME_DIR': '/run/user/1000', 'DISPLAY': ':0', 'LOCPATH': '/snap/code/275/usr/lib/locale', 'LANG': 'en_US.UTF-8', 'XDG_CURRENT_DESKTOP': 'ubuntu:GNOME', 'XMODIFIERS': '@im=ibus', 'XDG_SESSION_DESKTOP': 'ubuntu', 'XAUTHORITY': '/run/user/1000/.mutter-Xwaylandauth.XDC2X3', 'SNAP_USER_COMMON': '/home/ibrahim-el-dawy/snap/code/common', 'SSH_AUTH_SOCK': '/run/user/1000/keyring/ssh', 'GSETTINGS_SCHEMA_DIR': '/home/ibrahim-el-dawy/snap/code/275/.local/share/glib-2.0/schemas', 'SNAP_ARCH': 'amd64', 'AMENT_PREFIX_PATH': '/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control:/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_perception:/opt/ros/jazzy', 'COPILOT_AGENT_SESSION_ID': 'c87d4055-9a52-4877-b508-e1b2ccd80fdc', 'SNAP_COOKIE': '8rYJWNlnC5ueyMZyIJCMAN1bHMTb4TvBBd8WjH378xxuzJbs6I6I', 'SHELL': '/bin/bash', 'COPILOT_RUNTIME_PROCESS_FILE_LOGGING': '1', 'GDK_PIXBUF_MODULEDIR': '/snap/code/275/usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0/2.10.0/loaders', 'GIT_TERMINAL_PROMPT': '0', 'QT_ACCESSIBILITY': '1', 'GDMSESSION': 'ubuntu', 'GIT_CONFIG_KEY_0': 'safe.bareRepository', 'LESSCLOSE': '/usr/bin/lesspipe %s %s', 'SNAP_NAME': 'code', 'FONTCONFIG_FILE': '/etc/fonts/fonts.conf', 'GIT_CONFIG_KEY_1': 'credential.interactive', 'GIT_CONFIG_KEY_2': 'core.fsmonitor', 'GDK_PIXBUF_MODULE_FILE': '/home/ibrahim-el-dawy/snap/code/common/.cache/gdk-pixbuf-loaders.cache', 'COPILOT_MCP_APPS': 'true', 'GJS_DEBUG_OUTPUT': 'stderr', 'ROS_AUTOMATIC_DISCOVERY_RANGE': 'SUBNET', 'SNAP_LAUNCHER_ARCH_TRIPLET': 'x86_64-linux-gnu', 'QT_IM_MODULE': 'ibus', 'PWD': '/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_control', 'AUTO_APPROVAL': 'true', 'LC_ALL': 'en_US.UTF-8', 'XDG_CONFIG_DIRS': '/etc/xdg/xdg-ubuntu:/etc/xdg', 'SNAP_REAL_HOME': '/home/ibrahim-el-dawy', 'XDG_DATA_DIRS': '/home/ibrahim-el-dawy/snap/code/275/.local/share:/home/ibrahim-el-dawy/snap/code/275:/snap/code/275/usr/share:/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop', 'COPILOT_ENABLE_BUILTIN_GITHUB_MCP': 'true', 'SNAP_EUID': '1000', 'PYTHONPATH': '/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_control:/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_control/lib/python3.12/site-packages:/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/install/autonomous_perception/lib/python3.12/site-packages:/opt/ros/jazzy/opt/gz_sim_vendor/lib/python:/opt/ros/jazzy/opt/sdformat_vendor/lib/python:/opt/ros/jazzy/opt/gz_transport_vendor/lib/python:/opt/ros/jazzy/opt/gz_msgs_vendor/lib/python:/opt/ros/jazzy/opt/gz_math_vendor/lib/python:/opt/ros/jazzy/lib/python3.12/site-packages', 'SNAP': '/snap/code/275', 'COPILOT_EXP_COPILOT_CLI_EXECUTION_SUBAGENT_MODEL': 'gpt-5.6-luna', 'COLCON': '1', 'COPILOT_CLI_ENABLED_FEATURE_FLAGS': 'SHELL_SPAWN_BACKEND,DYNAMIC_AUTO_TIERS', 'MEMORY_PRESSURE_WRITE': 'c29tZSAyMDAwMDAgMjAwMDAwMAA=', 'SNAP_APP_NAME': 'code', 'CMAKE_PREFIX_PATH': '/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor', 'PYTHONDONTWRITEBYTECODE': '1', 'PYTEST_ADDOPTS': '--tb=short --junit-xml=/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_control/pytest.xml --junit-prefix=autonomous_control -o cache_dir=/home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_control/.pytest_cache'}), 'shell': False}
+[0.199686] (-) TimerEvent: {}
+[0.299817] (-) TimerEvent: {}
+[0.400012] (-) TimerEvent: {}
+[0.500203] (-) TimerEvent: {}
+[0.592575] (autonomous_control) StdoutLine: {'line': b'============================= test session starts ==============================\n'}
+[0.592869] (autonomous_control) StdoutLine: {'line': b'platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0\n'}
+[0.592983] (autonomous_control) StdoutLine: {'line': b'cachedir: /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_control/.pytest_cache\n'}
+[0.593087] (autonomous_control) StdoutLine: {'line': b'rootdir: /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/src/autonomous_control\n'}
+[0.593180] (autonomous_control) StdoutLine: {'line': b'plugins: ament-pep257-0.17.5, ament-flake8-0.17.5, ament-lint-0.17.5, launch-testing-3.4.12, launch-testing-ros-0.26.13, ament-xmllint-0.17.5, ament-copyright-0.17.5, cov-4.1.0, None-None, mock-3.12.0, colcon-core-0.21.3, timeout-2.2.0, rerunfailures-12.0\n'}
+[0.593276] (autonomous_control) StdoutLine: {'line': b'collected 3 items\n'}
+[0.593363] (autonomous_control) StdoutLine: {'line': b'\n'}
+[0.598566] (autonomous_control) StdoutLine: {'line': b'test/test_copyright.py s                                                 [ 33%]\n'}
+[0.600282] (-) TimerEvent: {}
+[0.700449] (-) TimerEvent: {}
+[0.800666] (-) TimerEvent: {}
+[0.865080] (autonomous_control) StdoutLine: {'line': b'test/test_flake8.py F                                                    [ 66%]\n'}
+[0.900838] (-) TimerEvent: {}
+[0.949355] (autonomous_control) StdoutLine: {'line': b'test/test_pep257.py F                                                    [100%]\n'}
+[0.972088] (autonomous_control) StdoutLine: {'line': b'\n'}
+[0.972196] (autonomous_control) StdoutLine: {'line': b'=================================== FAILURES ===================================\n'}
+[0.972247] (autonomous_control) StdoutLine: {'line': b'_________________________________ test_flake8 __________________________________\n'}
+[0.972294] (autonomous_control) StdoutLine: {'line': b'test/test_flake8.py:23: in test_flake8\n'}
+[0.972338] (autonomous_control) StdoutLine: {'line': b'    assert rc == 0, \\\n'}
+[0.972382] (autonomous_control) StdoutLine: {'line': b'E   AssertionError: Found 287 code style errors / warnings:\n'}
+[0.972430] (autonomous_control) StdoutLine: {'line': b"E     ./autonomous_control/lane_manager.py:40:1: I100 Import statements are in the wrong order. 'from nav_msgs.msg import Path' should be before 'from rclpy.node import Node'\n"}
+[0.972474] (autonomous_control) StdoutLine: {'line': b"E     ./autonomous_control/lane_manager.py:41:1: I100 Import statements are in the wrong order. 'from geometry_msgs.msg import PoseStamped, Quaternion' should be before 'from nav_msgs.msg import Path'\n"}
+[0.972528] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:54:20: Q000 Double quotes found but single quotes preferred\n'}
+[0.972570] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:55:19: Q000 Double quotes found but single quotes preferred\n'}
+[0.972612] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:56:23: Q000 Double quotes found but single quotes preferred\n'}
+[0.972651] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:57:20: Q000 Double quotes found but single quotes preferred\n'}
+[0.972691] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:58:22: Q000 Double quotes found but single quotes preferred\n'}
+[0.972738] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:59:22: Q000 Double quotes found but single quotes preferred\n'}
+[0.973130] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:62:26: Q000 Double quotes found but single quotes preferred\n'}
+[0.973242] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:65:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.973338] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:65:51: Q000 Double quotes found but single quotes preferred\n'}
+[0.973433] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:66:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.973526] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:66:52: Q000 Double quotes found but single quotes preferred\n'}
+[0.973618] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:67:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.973707] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:67:50: Q000 Double quotes found but single quotes preferred\n'}
+[0.973813] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:69:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.973902] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:69:36: Q000 Double quotes found but single quotes preferred\n'}
+[0.973992] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:72:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.974079] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:72:35: Q000 Double quotes found but single quotes preferred\n'}
+[0.974182] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:74:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.974273] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:74:52: Q000 Double quotes found but single quotes preferred\n'}
+[0.974364] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:76:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.974454] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:76:37: Q000 Double quotes found but single quotes preferred\n'}
+[0.974545] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:80:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.974638] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:81:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.974738] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:82:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.974833] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:83:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.974933] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:84:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.975034] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:85:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.975127] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:86:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.975217] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:86:50: Q000 Double quotes found but single quotes preferred\n'}
+[0.975306] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:87:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.975393] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:88:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.975482] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:89:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.975570] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:91:9: E731 do not assign a lambda expression, use a def\n'}
+[0.975665] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:93:40: Q000 Double quotes found but single quotes preferred\n'}
+[0.975764] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:94:41: Q000 Double quotes found but single quotes preferred\n'}
+[0.975857] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:95:39: Q000 Double quotes found but single quotes preferred\n'}
+[0.975946] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:97:44: Q000 Double quotes found but single quotes preferred\n'}
+[0.976036] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:98:43: Q000 Double quotes found but single quotes preferred\n'}
+[0.976124] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:99:41: Q000 Double quotes found but single quotes preferred\n'}
+[0.976214] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:100:45: Q000 Double quotes found but single quotes preferred\n'}
+[0.976307] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:103:23: Q000 Double quotes found but single quotes preferred\n'}
+[0.976394] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:106:17: Q000 Double quotes found but single quotes preferred\n'}
+[0.976481] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:109:17: Q000 Double quotes found but single quotes preferred\n'}
+[0.976568] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:111:43: Q000 Double quotes found but single quotes preferred\n'}
+[0.976662] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:112:50: Q000 Double quotes found but single quotes preferred\n'}
+[0.976779] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:113:39: Q000 Double quotes found but single quotes preferred\n'}
+[0.976872] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:115:17: Q000 Double quotes found but single quotes preferred\n'}
+[0.976958] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:118:24: Q000 Double quotes found but single quotes preferred\n'}
+[0.977045] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:121:24: Q000 Double quotes found but single quotes preferred\n'}
+[0.977131] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:132:29: Q000 Double quotes found but single quotes preferred\n'}
+[0.977225] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:180:30: Q000 Double quotes found but single quotes preferred\n'}
+[0.977311] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:184:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.977396] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:185:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.977488] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:188:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.977573] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:189:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.977659] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:300:16: Q000 Double quotes found but single quotes preferred\n'}
+[0.977753] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:300:62: Q000 Double quotes found but single quotes preferred\n'}
+[0.977841] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:322:25: Q000 Double quotes found but single quotes preferred\n'}
+[0.977928] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:328:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.978013] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:329:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.978101] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:358:21: Q000 Double quotes found but single quotes preferred\n'}
+[0.978186] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:359:21: Q000 Double quotes found but single quotes preferred\n'}
+[0.978271] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:632:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.978356] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:633:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.978440] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:671:17: Q000 Double quotes found but single quotes preferred\n'}
+[0.978540] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:706:21: Q000 Double quotes found but single quotes preferred\n'}
+[0.978635] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:707:21: Q000 Double quotes found but single quotes preferred\n'}
+[0.978721] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:712:21: Q000 Double quotes found but single quotes preferred\n'}
+[0.978854] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:713:21: Q000 Double quotes found but single quotes preferred\n'}
+[0.978938] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:718:21: Q000 Double quotes found but single quotes preferred\n'}
+[0.979020] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:719:21: Q000 Double quotes found but single quotes preferred\n'}
+[0.979101] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:728:21: Q000 Double quotes found but single quotes preferred\n'}
+[0.979183] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:729:21: Q000 Double quotes found but single quotes preferred\n'}
+[0.979265] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:734:21: Q000 Double quotes found but single quotes preferred\n'}
+[0.979351] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:744:21: Q000 Double quotes found but single quotes preferred\n'}
+[0.979446] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:745:21: Q000 Double quotes found but single quotes preferred\n'}
+[0.979532] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:750:21: Q000 Double quotes found but single quotes preferred\n'}
+[0.979620] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:751:21: Q000 Double quotes found but single quotes preferred\n'}
+[0.979705] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:760:21: Q000 Double quotes found but single quotes preferred\n'}
+[0.979801] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:761:21: Q000 Double quotes found but single quotes preferred\n'}
+[0.979885] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:766:21: Q000 Double quotes found but single quotes preferred\n'}
+[0.979968] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:786:21: Q000 Double quotes found but single quotes preferred\n'}
+[0.980048] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:787:21: Q000 Double quotes found but single quotes preferred\n'}
+[0.980133] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:806:21: Q000 Double quotes found but single quotes preferred\n'}
+[0.980217] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:807:21: Q000 Double quotes found but single quotes preferred\n'}
+[0.980306] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:832:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.980477] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:832:55: Q000 Double quotes found but single quotes preferred\n'}
+[0.980563] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/lane_manager.py:854:16: Q000 Double quotes found but single quotes preferred\n'}
+[0.980647] (autonomous_control) StdoutLine: {'line': b"E     ./autonomous_control/leatherback_teleop_pygame.py:21:1: F401 'sys' imported but unused\n"}
+[0.980746] (autonomous_control) StdoutLine: {'line': b"E     ./autonomous_control/leatherback_teleop_pygame.py:22:1: I201 Missing newline between import groups. 'import pygame' is identified as Third Party and 'import sys' is identified as Stdlib.\n"}
+[0.980844] (autonomous_control) StdoutLine: {'line': b"E     ./autonomous_control/leatherback_teleop_pygame.py:26:1: I100 Import statements are in the wrong order. 'from ackermann_msgs.msg import AckermannDriveStamped' should be before 'from rclpy.node import Node'\n"}
+[0.980932] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/leatherback_teleop_pygame.py:30:1: CNL100 Class definition does not have a new line.\n'}
+[0.981014] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/leatherback_teleop_pygame.py:31:26: Q000 Double quotes found but single quotes preferred\n'}
+[0.981097] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/leatherback_teleop_pygame.py:33:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.981180] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/leatherback_teleop_pygame.py:33:51: Q000 Double quotes found but single quotes preferred\n'}
+[0.981261] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/leatherback_teleop_pygame.py:36:36: Q000 Double quotes found but single quotes preferred\n'}
+[0.981343] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/leatherback_teleop_pygame.py:41:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.981424] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/leatherback_teleop_pygame.py:42:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.981506] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/leatherback_teleop_pygame.py:43:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.981595] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/leatherback_teleop_pygame.py:45:53: Q000 Double quotes found but single quotes preferred\n'}
+[0.981678] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/leatherback_teleop_pygame.py:47:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.981767] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/leatherback_teleop_pygame.py:49:49: Q000 Double quotes found but single quotes preferred\n'}
+[0.981864] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/leatherback_teleop_pygame.py:52:30: Q000 Double quotes found but single quotes preferred\n'}
+[0.981946] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/leatherback_teleop_pygame.py:65:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.982031] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/leatherback_teleop_pygame.py:66:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.982115] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/leatherback_teleop_pygame.py:98:31: Q000 Double quotes found but single quotes preferred\n'}
+[0.982198] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/leatherback_teleop_pygame.py:115:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.982287] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/leatherback_teleop_pygame.py:160:33: Q000 Double quotes found but single quotes preferred\n'}
+[0.982367] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/leatherback_teleop_pygame.py:163:22: Q000 Double quotes found but single quotes preferred\n'}
+[0.982452] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/leatherback_teleop_pygame.py:163:61: Q000 Double quotes found but single quotes preferred\n'}
+[0.982537] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/leatherback_teleop_pygame.py:168:17: Q000 Double quotes found but single quotes preferred\n'}
+[0.982620] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/leatherback_teleop_pygame.py:173:17: Q000 Double quotes found but single quotes preferred\n'}
+[0.982706] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/leatherback_teleop_pygame.py:181:30: Q000 Double quotes found but single quotes preferred\n'}
+[0.983026] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/leatherback_teleop_pygame.py:184:30: Q000 Double quotes found but single quotes preferred\n'}
+[0.983115] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/leatherback_teleop_pygame.py:187:30: Q000 Double quotes found but single quotes preferred\n'}
+[0.983205] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/leatherback_teleop_pygame.py:196:17: Q000 Double quotes found but single quotes preferred\n'}
+[0.983290] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/leatherback_teleop_pygame.py:197:17: Q000 Double quotes found but single quotes preferred\n'}
+[0.983372] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/leatherback_teleop_pygame.py:198:17: Q000 Double quotes found but single quotes preferred\n'}
+[0.983456] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/leatherback_teleop_pygame.py:199:17: Q000 Double quotes found but single quotes preferred\n'}
+[0.983540] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/leatherback_teleop_pygame.py:220:16: Q000 Double quotes found but single quotes preferred\n'}
+[0.983623] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/obstacle_detector.py:6:1: I101 Imported names are in the wrong order. Should be Bool, Float32\n'}
+[0.983717] (autonomous_control) StdoutLine: {'line': b"E     ./autonomous_control/path_converter.py:5:1: F401 'numpy as np' imported but unused\n"}
+[0.983817] (autonomous_control) StdoutLine: {'line': b"E     ./autonomous_control/path_converter.py:9:1: I100 Import statements are in the wrong order. 'from cv_bridge import CvBridge' should be before 'from rclpy.node import Node'\n"}
+[0.983905] (autonomous_control) StdoutLine: {'line': b"E     ./autonomous_control/path_converter.py:12:1: I100 Import statements are in the wrong order. 'from sensor_msgs.msg import Image' should be before 'from std_msgs.msg import Float32MultiArray'\n"}
+[0.983992] (autonomous_control) StdoutLine: {'line': b"E     ./autonomous_control/path_converter.py:13:1: I100 Import statements are in the wrong order. 'from nav_msgs.msg import Path' should be before 'from sensor_msgs.msg import Image'\n"}
+[0.984079] (autonomous_control) StdoutLine: {'line': b"E     ./autonomous_control/path_converter.py:14:1: I100 Import statements are in the wrong order. 'from geometry_msgs.msg import PoseStamped' should be before 'from nav_msgs.msg import Path'\n"}
+[0.984164] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/path_converter.py:18:1: D205 1 blank line required between summary line and description\n'}
+[0.984249] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/path_converter.py:18:1: D400 First line should end with a period\n'}
+[0.984331] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/path_converter.py:347:1: D205 1 blank line required between summary line and description\n'}
+[0.984416] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/path_converter.py:347:1: D400 First line should end with a period\n'}
+[0.984500] (autonomous_control) StdoutLine: {'line': b"E     ./autonomous_control/path_generator.py:8:1: I100 Import statements are in the wrong order. 'from cv_bridge import CvBridge' should be before 'from rclpy.node import Node'\n"}
+[0.984582] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/path_generator.py:131:1: D205 1 blank line required between summary line and description\n'}
+[0.984666] (autonomous_control) StdoutLine: {'line': b"E     ./autonomous_control/pure_Pursuit.py:33:1: I100 Import statements are in the wrong order. 'from nav_msgs.msg import Path' should be before 'from rclpy.node import Node'\n"}
+[0.984753] (autonomous_control) StdoutLine: {'line': b"E     ./autonomous_control/pure_Pursuit.py:34:1: I100 Import statements are in the wrong order. 'from geometry_msgs.msg import PointStamped' should be before 'from nav_msgs.msg import Path'\n"}
+[0.984856] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:42:1: CNL100 Class definition does not have a new line.\n'}
+[0.984942] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:43:26: Q000 Double quotes found but single quotes preferred\n'}
+[0.985028] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:47:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.985113] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:47:27: Q000 Double quotes found but single quotes preferred\n'}
+[0.985198] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:50:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.985281] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:50:31: Q000 Double quotes found but single quotes preferred\n'}
+[0.985364] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:53:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.985448] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:53:29: Q000 Double quotes found but single quotes preferred\n'}
+[0.985528] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:56:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.985610] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:56:29: Q000 Double quotes found but single quotes preferred\n'}
+[0.985700] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:60:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.985809] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:61:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.985894] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:62:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.985974] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:63:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.986060] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:64:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.986143] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:65:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.986232] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:66:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.986314] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:67:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.986406] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:68:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.986492] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:69:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.986575] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:70:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.986657] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:70:50: Q000 Double quotes found but single quotes preferred\n'}
+[0.986746] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:71:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.986828] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:72:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.986906] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:74:9: E731 do not assign a lambda expression, use a def\n'}
+[0.986988] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:76:35: Q000 Double quotes found but single quotes preferred\n'}
+[0.987077] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:77:39: Q000 Double quotes found but single quotes preferred\n'}
+[0.987159] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:78:37: Q000 Double quotes found but single quotes preferred\n'}
+[0.987241] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:79:37: Q000 Double quotes found but single quotes preferred\n'}
+[0.987324] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:81:36: Q000 Double quotes found but single quotes preferred\n'}
+[0.987409] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:82:43: Q000 Double quotes found but single quotes preferred\n'}
+[0.987491] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:83:45: Q000 Double quotes found but single quotes preferred\n'}
+[0.987578] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:85:23: Q000 Double quotes found but single quotes preferred\n'}
+[0.987661] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:88:23: Q000 Double quotes found but single quotes preferred\n'}
+[0.987754] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:90:50: Q000 Double quotes found but single quotes preferred\n'}
+[0.987853] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:92:28: Q000 Double quotes found but single quotes preferred\n'}
+[0.987937] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:95:28: Q000 Double quotes found but single quotes preferred\n'}
+[0.988020] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:98:17: Q000 Double quotes found but single quotes preferred\n'}
+[0.988105] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:100:39: Q000 Double quotes found but single quotes preferred\n'}
+[0.988198] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:102:24: Q000 Double quotes found but single quotes preferred\n'}
+[0.988281] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:104:48: Q000 Double quotes found but single quotes preferred\n'}
+[0.988369] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:107:30: Q000 Double quotes found but single quotes preferred\n'}
+[0.988454] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:109:30: Q000 Double quotes found but single quotes preferred\n'}
+[0.988538] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:111:30: Q000 Double quotes found but single quotes preferred\n'}
+[0.988622] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:113:30: Q000 Double quotes found but single quotes preferred\n'}
+[0.988709] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:137:38: Q000 Double quotes found but single quotes preferred\n'}
+[0.988811] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:141:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.988899] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:142:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.988982] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:143:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.989067] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:144:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.989152] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:145:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.989235] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:146:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.989319] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:149:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.989403] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:150:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.989485] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:330:33: Q000 Double quotes found but single quotes preferred\n'}
+[0.989575] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:336:17: Q000 Double quotes found but single quotes preferred\n'}
+[0.989665] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:342:33: Q000 Double quotes found but single quotes preferred\n'}
+[0.989756] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:348:33: Q000 Double quotes found but single quotes preferred\n'}
+[0.989839] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:354:33: Q000 Double quotes found but single quotes preferred\n'}
+[0.989925] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:360:29: Q000 Double quotes found but single quotes preferred\n'}
+[0.990017] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/pure_Pursuit.py:379:16: Q000 Double quotes found but single quotes preferred\n'}
+[0.990099] (autonomous_control) StdoutLine: {'line': b"E     ./autonomous_control/speed_control.py:34:1: I100 Import statements are in the wrong order. 'from ackermann_msgs.msg import AckermannDriveStamped' should be before 'from std_msgs.msg import Float32, String'\n"}
+[0.990189] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:38:1: CNL100 Class definition does not have a new line.\n'}
+[0.990274] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:39:26: Q000 Double quotes found but single quotes preferred\n'}
+[0.990357] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:43:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.990443] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:46:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.990529] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:50:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.990615] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:53:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.990704] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:56:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.990799] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:57:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.990883] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:58:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.990973] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:60:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.991056] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:63:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.991142] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:65:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.991222] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:66:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.991305] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:67:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.991385] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:68:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.991486] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:70:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.991569] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:73:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.991653] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:76:9: E731 do not assign a lambda expression, use a def\n'}
+[0.991761] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:78:39: Q000 Double quotes found but single quotes preferred\n'}
+[0.991850] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:79:40: Q000 Double quotes found but single quotes preferred\n'}
+[0.991934] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:80:41: Q000 Double quotes found but single quotes preferred\n'}
+[0.992019] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:81:40: Q000 Double quotes found but single quotes preferred\n'}
+[0.992102] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:83:36: Q000 Double quotes found but single quotes preferred\n'}
+[0.992194] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:84:41: Q000 Double quotes found but single quotes preferred\n'}
+[0.992282] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:85:44: Q000 Double quotes found but single quotes preferred\n'}
+[0.992367] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:87:23: Q000 Double quotes found but single quotes preferred\n'}
+[0.992450] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:90:28: Q000 Double quotes found but single quotes preferred\n'}
+[0.992532] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:93:43: Q000 Double quotes found but single quotes preferred\n'}
+[0.992624] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:94:41: Q000 Double quotes found but single quotes preferred\n'}
+[0.992710] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:95:40: Q000 Double quotes found but single quotes preferred\n'}
+[0.992802] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:96:42: Q000 Double quotes found but single quotes preferred\n'}
+[0.992886] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:97:45: Q000 Double quotes found but single quotes preferred\n'}
+[0.992968] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:100:30: Q000 Double quotes found but single quotes preferred\n'}
+[0.993052] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:102:30: Q000 Double quotes found but single quotes preferred\n'}
+[0.993132] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:104:30: Q000 Double quotes found but single quotes preferred\n'}
+[0.993217] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:106:30: Q000 Double quotes found but single quotes preferred\n'}
+[0.993299] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:108:30: Q000 Double quotes found but single quotes preferred\n'}
+[0.993382] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:110:30: Q000 Double quotes found but single quotes preferred\n'}
+[0.993466] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:115:26: Q000 Double quotes found but single quotes preferred\n'}
+[0.993554] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:118:27: Q000 Double quotes found but single quotes preferred\n'}
+[0.993637] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:150:38: Q000 Double quotes found but single quotes preferred\n'}
+[0.993720] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:154:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.993812] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:155:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.993898] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:156:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.993983] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:157:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.994066] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:160:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.994151] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:161:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.994233] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:162:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.994327] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:171:39: Q000 Double quotes found but single quotes preferred\n'}
+[0.994413] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:205:25: Q000 Double quotes found but single quotes preferred\n'}
+[0.994502] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:207:50: Q000 Double quotes found but single quotes preferred\n'}
+[0.994587] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:208:25: Q000 Double quotes found but single quotes preferred\n'}
+[0.994669] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:213:25: Q000 Double quotes found but single quotes preferred\n'}
+[0.994774] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:215:12: Q000 Double quotes found but single quotes preferred\n'}
+[0.994860] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:216:25: Q000 Double quotes found but single quotes preferred\n'}
+[0.994955] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:238:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.995039] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:239:16: Q000 Double quotes found but single quotes preferred\n'}
+[0.995122] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:242:22: Q000 Double quotes found but single quotes preferred\n'}
+[0.995207] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:244:22: Q000 Double quotes found but single quotes preferred\n'}
+[0.995289] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:255:31: Q000 Double quotes found but single quotes preferred\n'}
+[0.995371] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:272:30: Q000 Double quotes found but single quotes preferred\n'}
+[0.995456] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:272:51: Q000 Double quotes found but single quotes preferred\n'}
+[0.995539] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/speed_control.py:315:16: Q000 Double quotes found but single quotes preferred\n'}
+[0.995621] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/topic_csv_logger.py:17:1: CNL100 Class definition does not have a new line.\n'}
+[0.995715] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/topic_csv_logger.py:18:26: Q000 Double quotes found but single quotes preferred\n'}
+[0.995806] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/topic_csv_logger.py:21:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.995889] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/topic_csv_logger.py:22:13: Q000 Double quotes found but single quotes preferred\n'}
+[0.995978] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/topic_csv_logger.py:24:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.996063] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/topic_csv_logger.py:25:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.996145] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/topic_csv_logger.py:27:50: Q000 Double quotes found but single quotes preferred\n'}
+[0.996227] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/topic_csv_logger.py:35:50: Q000 Double quotes found but single quotes preferred\n'}
+[0.996308] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/topic_csv_logger.py:35:63: Q000 Double quotes found but single quotes preferred\n'}
+[0.996391] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/topic_csv_logger.py:35:76: Q000 Double quotes found but single quotes preferred\n'}
+[0.996484] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/topic_csv_logger.py:39:18: Q000 Double quotes found but single quotes preferred\n'}
+[0.996568] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/topic_csv_logger.py:39:37: Q000 Double quotes found but single quotes preferred\n'}
+[0.996653] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/topic_csv_logger.py:39:46: Q000 Double quotes found but single quotes preferred\n'}
+[0.996744] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/topic_csv_logger.py:39:62: Q000 Double quotes found but single quotes preferred\n'}
+[0.996827] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/topic_csv_logger.py:44:52: Q000 Double quotes found but single quotes preferred\n'}
+[0.996906] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/topic_csv_logger.py:47:43: Q000 Double quotes found but single quotes preferred\n'}
+[0.996988] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/topic_csv_logger.py:51:32: Q000 Double quotes found but single quotes preferred\n'}
+[0.997069] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/topic_csv_logger.py:60:37: Q000 Double quotes found but single quotes preferred\n'}
+[0.997149] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/topic_csv_logger.py:71:17: E731 do not assign a lambda expression, use a def\n'}
+[0.997230] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/topic_csv_logger.py:81:21: Q000 Double quotes found but single quotes preferred\n'}
+[0.997311] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/topic_csv_logger.py:85:21: Q000 Double quotes found but single quotes preferred\n'}
+[0.997392] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/topic_csv_logger.py:86:21: Q000 Double quotes found but single quotes preferred\n'}
+[0.997474] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/topic_csv_logger.py:93:29: Q000 Double quotes found but single quotes preferred\n'}
+[0.997556] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/topic_csv_logger.py:93:34: Q000 Double quotes found but single quotes preferred\n'}
+[0.997639] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/topic_csv_logger.py:97:40: Q000 Double quotes found but single quotes preferred\n'}
+[0.997722] (autonomous_control) StdoutLine: {'line': b'E     ./autonomous_control/topic_csv_logger.py:127:16: Q000 Double quotes found but single quotes preferred\n'}
+[0.997825] (autonomous_control) StdoutLine: {'line': b'E   assert 1 == 0\n'}
+[0.997907] (autonomous_control) StdoutLine: {'line': b'----------------------------- Captured stdout call -----------------------------\n'}
+[0.997993] (autonomous_control) StdoutLine: {'line': b'\n'}
+[0.998075] (autonomous_control) StdoutLine: {'line': b"./autonomous_control/lane_manager.py:40:1: I100 Import statements are in the wrong order. 'from nav_msgs.msg import Path' should be before 'from rclpy.node import Node'\n"}
+[0.998161] (autonomous_control) StdoutLine: {'line': b'from nav_msgs.msg import Path\n'}
+[0.998244] (autonomous_control) StdoutLine: {'line': b'^\n'}
+[0.998328] (autonomous_control) StdoutLine: {'line': b'\n'}
+[0.998411] (autonomous_control) StdoutLine: {'line': b"./autonomous_control/lane_manager.py:41:1: I100 Import statements are in the wrong order. 'from geometry_msgs.msg import PoseStamped, Quaternion' should be before 'from nav_msgs.msg import Path'\n"}
+[0.998512] (autonomous_control) StdoutLine: {'line': b'from geometry_msgs.msg import PoseStamped, Quaternion\n'}
+[0.998596] (autonomous_control) StdoutLine: {'line': b'^\n'}
+[0.998680] (autonomous_control) StdoutLine: {'line': b'\n'}
+[0.998768] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:54:20: Q000 Double quotes found but single quotes preferred\n'}
+[0.998863] (autonomous_control) StdoutLine: {'line': b'    INITIALIZING = "INITIALIZING"\n'}
+[0.998946] (autonomous_control) StdoutLine: {'line': b'                   ^\n'}
+[0.999028] (autonomous_control) StdoutLine: {'line': b'\n'}
+[0.999115] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:55:19: Q000 Double quotes found but single quotes preferred\n'}
+[0.999198] (autonomous_control) StdoutLine: {'line': b'    FOLLOW_LEFT = "FOLLOW_LEFT"\n'}
+[0.999279] (autonomous_control) StdoutLine: {'line': b'                  ^\n'}
+[0.999363] (autonomous_control) StdoutLine: {'line': b'\n'}
+[0.999444] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:56:23: Q000 Double quotes found but single quotes preferred\n'}
+[0.999526] (autonomous_control) StdoutLine: {'line': b'    CHANGE_TO_RIGHT = "CHANGE_TO_RIGHT"\n'}
+[0.999612] (autonomous_control) StdoutLine: {'line': b'                      ^\n'}
+[0.999692] (autonomous_control) StdoutLine: {'line': b'\n'}
+[0.999778] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:57:20: Q000 Double quotes found but single quotes preferred\n'}
+[0.999859] (autonomous_control) StdoutLine: {'line': b'    FOLLOW_RIGHT = "FOLLOW_RIGHT"\n'}
+[0.999952] (autonomous_control) StdoutLine: {'line': b'                   ^\n'}
+[1.000032] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.000112] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:58:22: Q000 Double quotes found but single quotes preferred\n'}
+[1.000193] (autonomous_control) StdoutLine: {'line': b'    CHANGE_TO_LEFT = "CHANGE_TO_LEFT"\n'}
+[1.000273] (autonomous_control) StdoutLine: {'line': b'                     ^\n'}
+[1.000355] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.000436] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:59:22: Q000 Double quotes found but single quotes preferred\n'}
+[1.000517] (autonomous_control) StdoutLine: {'line': b'    EMERGENCY_STOP = "EMERGENCY_STOP"\n'}
+[1.000597] (autonomous_control) StdoutLine: {'line': b'                     ^\n'}
+[1.000676] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.000978] (-) TimerEvent: {}
+[1.001001] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:62:26: Q000 Double quotes found but single quotes preferred\n'}
+[1.001091] (autonomous_control) StdoutLine: {'line': b'        super().__init__("lane_manager")\n'}
+[1.001173] (autonomous_control) StdoutLine: {'line': b'                         ^\n'}
+[1.001254] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.001334] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:65:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.001420] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("left_path_topic", "/lane_planning/left_path")\n'}
+[1.001502] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.001583] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.001666] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:65:51: Q000 Double quotes found but single quotes preferred\n'}
+[1.001758] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("left_path_topic", "/lane_planning/left_path")\n'}
+[1.001845] (autonomous_control) StdoutLine: {'line': b'                                                  ^\n'}
+[1.001929] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.002006] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:66:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.002086] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("right_path_topic", "/lane_planning/right_path")\n'}
+[1.002167] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.002248] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.002328] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:66:52: Q000 Double quotes found but single quotes preferred\n'}
+[1.002417] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("right_path_topic", "/lane_planning/right_path")\n'}
+[1.002502] (autonomous_control) StdoutLine: {'line': b'                                                   ^\n'}
+[1.002584] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.002669] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:67:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.002758] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("obstacle_topic", "/obstacle_detected")\n'}
+[1.002843] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.002924] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.003007] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:67:50: Q000 Double quotes found but single quotes preferred\n'}
+[1.003090] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("obstacle_topic", "/obstacle_detected")\n'}
+[1.003171] (autonomous_control) StdoutLine: {'line': b'                                                 ^\n'}
+[1.003251] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.003333] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:69:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.003415] (autonomous_control) StdoutLine: {'line': b'            "selected_path_topic", "/lane_planning/selected_path"\n'}
+[1.003499] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.003582] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.003658] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:69:36: Q000 Double quotes found but single quotes preferred\n'}
+[1.003781] (autonomous_control) StdoutLine: {'line': b'            "selected_path_topic", "/lane_planning/selected_path"\n'}
+[1.003872] (autonomous_control) StdoutLine: {'line': b'                                   ^\n'}
+[1.003962] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.004039] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:72:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.004119] (autonomous_control) StdoutLine: {'line': b'            "current_lane_topic", "/lane_planning/current_lane"\n'}
+[1.004199] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.004281] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.004363] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:72:35: Q000 Double quotes found but single quotes preferred\n'}
+[1.004446] (autonomous_control) StdoutLine: {'line': b'            "current_lane_topic", "/lane_planning/current_lane"\n'}
+[1.004526] (autonomous_control) StdoutLine: {'line': b'                                  ^\n'}
+[1.004607] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.004687] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:74:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.004774] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("path_state_topic", "/lane_planning/path_state")\n'}
+[1.004855] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.004937] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.005018] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:74:52: Q000 Double quotes found but single quotes preferred\n'}
+[1.005099] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("path_state_topic", "/lane_planning/path_state")\n'}
+[1.005190] (autonomous_control) StdoutLine: {'line': b'                                                   ^\n'}
+[1.005269] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.005349] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:76:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.005432] (autonomous_control) StdoutLine: {'line': b'            "behavior_state_topic", "/lane_planning/behavior_state"\n'}
+[1.005530] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.005612] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.005694] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:76:37: Q000 Double quotes found but single quotes preferred\n'}
+[1.005784] (autonomous_control) StdoutLine: {'line': b'            "behavior_state_topic", "/lane_planning/behavior_state"\n'}
+[1.005896] (autonomous_control) StdoutLine: {'line': b'                                    ^\n'}
+[1.005980] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.006061] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:80:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.006143] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("lane_change_length_m", 3.0)\n'}
+[1.006222] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.006304] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.006384] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:81:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.006470] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("completion_lateral_tolerance_m", 0.25)\n'}
+[1.006554] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.006632] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.006711] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:82:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.006859] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("completion_max_forward_m", 2.0)\n'}
+[1.006940] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.007022] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.007105] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:83:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.007187] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("obstacle_timeout_s", 0.6)\n'}
+[1.007271] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.007353] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.007436] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:84:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.007521] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("publish_rate_hz", 10.0)\n'}
+[1.007605] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.007689] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.007778] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:85:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.007860] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("minimum_path_poses", 3)\n'}
+[1.007945] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.008028] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.008112] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:86:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.008195] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("expected_frame", "base_link")\n'}
+[1.008277] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.008362] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.008444] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:86:50: Q000 Double quotes found but single quotes preferred\n'}
+[1.008529] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("expected_frame", "base_link")\n'}
+[1.008612] (autonomous_control) StdoutLine: {'line': b'                                                 ^\n'}
+[1.008695] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.008788] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:87:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.008888] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("initialization_distance_margin_m", 0.10)\n'}
+[1.008975] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.009062] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.009143] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:88:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.009229] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("initialization_stable_samples", 5)\n'}
+[1.009314] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.009398] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.009479] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:89:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.009561] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("lane_classification_stable_samples", 3)\n'}
+[1.009644] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.009733] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.009816] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:91:9: E731 do not assign a lambda expression, use a def\n'}
+[1.009898] (autonomous_control) StdoutLine: {'line': b'        get = lambda name: self.get_parameter(name).value\n'}
+[1.009980] (autonomous_control) StdoutLine: {'line': b'        ^\n'}
+[1.010062] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.010143] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:93:40: Q000 Double quotes found but single quotes preferred\n'}
+[1.010227] (autonomous_control) StdoutLine: {'line': b'        self.left_path_topic = str(get("left_path_topic"))\n'}
+[1.010325] (autonomous_control) StdoutLine: {'line': b'                                       ^\n'}
+[1.010411] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.010495] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:94:41: Q000 Double quotes found but single quotes preferred\n'}
+[1.010579] (autonomous_control) StdoutLine: {'line': b'        self.right_path_topic = str(get("right_path_topic"))\n'}
+[1.010660] (autonomous_control) StdoutLine: {'line': b'                                        ^\n'}
+[1.010753] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.010838] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:95:39: Q000 Double quotes found but single quotes preferred\n'}
+[1.010920] (autonomous_control) StdoutLine: {'line': b'        self.obstacle_topic = str(get("obstacle_topic"))\n'}
+[1.011000] (autonomous_control) StdoutLine: {'line': b'                                      ^\n'}
+[1.011079] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.011158] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:97:44: Q000 Double quotes found but single quotes preferred\n'}
+[1.011241] (autonomous_control) StdoutLine: {'line': b'        self.selected_path_topic = str(get("selected_path_topic"))\n'}
+[1.011324] (autonomous_control) StdoutLine: {'line': b'                                           ^\n'}
+[1.011405] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.011485] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:98:43: Q000 Double quotes found but single quotes preferred\n'}
+[1.011572] (autonomous_control) StdoutLine: {'line': b'        self.current_lane_topic = str(get("current_lane_topic"))\n'}
+[1.011653] (autonomous_control) StdoutLine: {'line': b'                                          ^\n'}
+[1.011740] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.011820] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:99:41: Q000 Double quotes found but single quotes preferred\n'}
+[1.011912] (autonomous_control) StdoutLine: {'line': b'        self.path_state_topic = str(get("path_state_topic"))\n'}
+[1.011999] (autonomous_control) StdoutLine: {'line': b'                                        ^\n'}
+[1.012080] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.012161] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:100:45: Q000 Double quotes found but single quotes preferred\n'}
+[1.012249] (autonomous_control) StdoutLine: {'line': b'        self.behavior_state_topic = str(get("behavior_state_topic"))\n'}
+[1.012331] (autonomous_control) StdoutLine: {'line': b'                                            ^\n'}
+[1.012410] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.012489] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:103:23: Q000 Double quotes found but single quotes preferred\n'}
+[1.012569] (autonomous_control) StdoutLine: {'line': b'            float(get("lane_change_length_m")), 0.1\n'}
+[1.012653] (autonomous_control) StdoutLine: {'line': b'                      ^\n'}
+[1.012741] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.012825] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:106:17: Q000 Double quotes found but single quotes preferred\n'}
+[1.012907] (autonomous_control) StdoutLine: {'line': b'            get("completion_lateral_tolerance_m")\n'}
+[1.013006] (autonomous_control) StdoutLine: {'line': b'                ^\n'}
+[1.013087] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.013171] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:109:17: Q000 Double quotes found but single quotes preferred\n'}
+[1.013253] (autonomous_control) StdoutLine: {'line': b'            get("completion_max_forward_m")\n'}
+[1.013330] (autonomous_control) StdoutLine: {'line': b'                ^\n'}
+[1.013412] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.013495] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:111:43: Q000 Double quotes found but single quotes preferred\n'}
+[1.013578] (autonomous_control) StdoutLine: {'line': b'        self.obstacle_timeout = float(get("obstacle_timeout_s"))\n'}
+[1.013662] (autonomous_control) StdoutLine: {'line': b'                                          ^\n'}
+[1.013752] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.013835] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:112:50: Q000 Double quotes found but single quotes preferred\n'}
+[1.013918] (autonomous_control) StdoutLine: {'line': b'        self.minimum_path_poses = max(2, int(get("minimum_path_poses")))\n'}
+[1.014001] (autonomous_control) StdoutLine: {'line': b'                                                 ^\n'}
+[1.014090] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.014171] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:113:39: Q000 Double quotes found but single quotes preferred\n'}
+[1.014254] (autonomous_control) StdoutLine: {'line': b'        self.expected_frame = str(get("expected_frame"))\n'}
+[1.014337] (autonomous_control) StdoutLine: {'line': b'                                      ^\n'}
+[1.014418] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.014500] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:115:17: Q000 Double quotes found but single quotes preferred\n'}
+[1.014583] (autonomous_control) StdoutLine: {'line': b'            get("initialization_distance_margin_m")\n'}
+[1.014663] (autonomous_control) StdoutLine: {'line': b'                ^\n'}
+[1.014751] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.014833] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:118:24: Q000 Double quotes found but single quotes preferred\n'}
+[1.014915] (autonomous_control) StdoutLine: {'line': b'            1, int(get("initialization_stable_samples"))\n'}
+[1.014997] (autonomous_control) StdoutLine: {'line': b'                       ^\n'}
+[1.015077] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.015157] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:121:24: Q000 Double quotes found but single quotes preferred\n'}
+[1.015249] (autonomous_control) StdoutLine: {'line': b'            1, int(get("lane_classification_stable_samples"))\n'}
+[1.015330] (autonomous_control) StdoutLine: {'line': b'                       ^\n'}
+[1.015413] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.015493] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:132:29: Q000 Double quotes found but single quotes preferred\n'}
+[1.015576] (autonomous_control) StdoutLine: {'line': b'        self.current_lane = "UNKNOWN"\n'}
+[1.015657] (autonomous_control) StdoutLine: {'line': b'                            ^\n'}
+[1.015747] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.015832] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:180:30: Q000 Double quotes found but single quotes preferred\n'}
+[1.015913] (autonomous_control) StdoutLine: {'line': b'        rate = max(float(get("publish_rate_hz")), 1.0)\n'}
+[1.015996] (autonomous_control) StdoutLine: {'line': b'                             ^\n'}
+[1.016078] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.016158] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:184:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.016237] (autonomous_control) StdoutLine: {'line': b'            "Bidirectional Lane Manager initialized. "\n'}
+[1.016321] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.016399] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.016481] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:185:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.016563] (autonomous_control) StdoutLine: {'line': b'            "It will identify the initial lane from the incoming paths."\n'}
+[1.016645] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.016731] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.016812] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:188:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.016895] (autonomous_control) StdoutLine: {'line': b'            f"Listening to {self.left_path_topic}, "\n'}
+[1.016976] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.017057] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.017136] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:189:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.017215] (autonomous_control) StdoutLine: {'line': b'            f"{self.right_path_topic}, and {self.obstacle_topic}."\n'}
+[1.017295] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.017375] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.017458] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:300:16: Q000 Double quotes found but single quotes preferred\n'}
+[1.017539] (autonomous_control) StdoutLine: {'line': b'        return "LEFT" if left_distance < right_distance else "RIGHT"\n'}
+[1.017619] (autonomous_control) StdoutLine: {'line': b'               ^\n'}
+[1.017698] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.017783] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:300:62: Q000 Double quotes found but single quotes preferred\n'}
+[1.017864] (autonomous_control) StdoutLine: {'line': b'        return "LEFT" if left_distance < right_distance else "RIGHT"\n'}
+[1.017956] (autonomous_control) StdoutLine: {'line': b'                                                             ^\n'}
+[1.018038] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.018118] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:322:25: Q000 Double quotes found but single quotes preferred\n'}
+[1.018201] (autonomous_control) StdoutLine: {'line': b'        if candidate == "LEFT":\n'}
+[1.018282] (autonomous_control) StdoutLine: {'line': b'                        ^\n'}
+[1.018365] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.018453] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:328:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.018534] (autonomous_control) StdoutLine: {'line': b'            f"Initial lane identified as {candidate} after "\n'}
+[1.018614] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.018697] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.018787] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:329:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.018869] (autonomous_control) StdoutLine: {'line': b'            f"{self.initialization_candidate_count} stable samples."\n'}
+[1.018955] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.019037] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.019117] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:358:21: Q000 Double quotes found but single quotes preferred\n'}
+[1.019194] (autonomous_control) StdoutLine: {'line': b'                    f"Path-based current lane changed: "\n'}
+[1.019269] (autonomous_control) StdoutLine: {'line': b'                    ^\n'}
+[1.019348] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.019427] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:359:21: Q000 Double quotes found but single quotes preferred\n'}
+[1.019505] (autonomous_control) StdoutLine: {'line': b'                    f"{previous_lane} -> {candidate}"\n'}
+[1.019589] (autonomous_control) StdoutLine: {'line': b'                    ^\n'}
+[1.019670] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.019803] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:632:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.019888] (autonomous_control) StdoutLine: {'line': b'            f"State changed: {old_state} -> {new_state}; "\n'}
+[1.019969] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.020047] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.020127] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:633:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.020208] (autonomous_control) StdoutLine: {'line': b'            f"current_lane={self.current_lane}"\n'}
+[1.020302] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.020382] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.020462] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:671:17: Q000 Double quotes found but single quotes preferred\n'}
+[1.020557] (autonomous_control) StdoutLine: {'line': b'                f"Emergency cleared; resuming {previous}."\n'}
+[1.020640] (autonomous_control) StdoutLine: {'line': b'                ^\n'}
+[1.020722] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.020811] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:706:21: Q000 Double quotes found but single quotes preferred\n'}
+[1.020893] (autonomous_control) StdoutLine: {'line': b'                    "Obstacle detected while following LEFT lane. "\n'}
+[1.020973] (autonomous_control) StdoutLine: {'line': b'                    ^\n'}
+[1.021055] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.021134] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:707:21: Q000 Double quotes found but single quotes preferred\n'}
+[1.021215] (autonomous_control) StdoutLine: {'line': b'                    "Starting lane change LEFT -> RIGHT."\n'}
+[1.021294] (autonomous_control) StdoutLine: {'line': b'                    ^\n'}
+[1.021376] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.021456] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:712:21: Q000 Double quotes found but single quotes preferred\n'}
+[1.021540] (autonomous_control) StdoutLine: {'line': b'                    "LEFT lane path is invalid and no usable lane-change "\n'}
+[1.021621] (autonomous_control) StdoutLine: {'line': b'                    ^\n'}
+[1.021710] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.021801] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:713:21: Q000 Double quotes found but single quotes preferred\n'}
+[1.021884] (autonomous_control) StdoutLine: {'line': b'                    "target is available. Stopping."\n'}
+[1.021967] (autonomous_control) StdoutLine: {'line': b'                    ^\n'}
+[1.022047] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.022130] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:718:21: Q000 Double quotes found but single quotes preferred\n'}
+[1.022210] (autonomous_control) StdoutLine: {'line': b'                    "Obstacle in LEFT lane and RIGHT target path is invalid. "\n'}
+[1.022292] (autonomous_control) StdoutLine: {'line': b'                    ^\n'}
+[1.022371] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.022451] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:719:21: Q000 Double quotes found but single quotes preferred\n'}
+[1.022530] (autonomous_control) StdoutLine: {'line': b'                    "Stopping."\n'}
+[1.022614] (autonomous_control) StdoutLine: {'line': b'                    ^\n'}
+[1.022695] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.022786] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:728:21: Q000 Double quotes found but single quotes preferred\n'}
+[1.022869] (autonomous_control) StdoutLine: {'line': b'                    "RIGHT destination path became invalid during "\n'}
+[1.022952] (autonomous_control) StdoutLine: {'line': b'                    ^\n'}
+[1.023038] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.023126] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:729:21: Q000 Double quotes found but single quotes preferred\n'}
+[1.023215] (autonomous_control) StdoutLine: {'line': b'                    "LEFT -> RIGHT change."\n'}
+[1.023300] (autonomous_control) StdoutLine: {'line': b'                    ^\n'}
+[1.023379] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.023462] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:734:21: Q000 Double quotes found but single quotes preferred\n'}
+[1.023547] (autonomous_control) StdoutLine: {'line': b'                    "Right lane reached. Completing LEFT -> RIGHT change."\n'}
+[1.023631] (autonomous_control) StdoutLine: {'line': b'                    ^\n'}
+[1.023712] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.023853] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:744:21: Q000 Double quotes found but single quotes preferred\n'}
+[1.023943] (autonomous_control) StdoutLine: {'line': b'                    "Obstacle detected in RIGHT lane. Starting "\n'}
+[1.024028] (autonomous_control) StdoutLine: {'line': b'                    ^\n'}
+[1.024121] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.024206] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:745:21: Q000 Double quotes found but single quotes preferred\n'}
+[1.024289] (autonomous_control) StdoutLine: {'line': b'                    "RIGHT -> LEFT using the available LEFT path."\n'}
+[1.024382] (autonomous_control) StdoutLine: {'line': b'                    ^\n'}
+[1.024466] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.024551] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:750:21: Q000 Double quotes found but single quotes preferred\n'}
+[1.024636] (autonomous_control) StdoutLine: {'line': b'                    "RIGHT lane path is invalid and no usable left-lane "\n'}
+[1.024742] (autonomous_control) StdoutLine: {'line': b'                    ^\n'}
+[1.024841] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.024927] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:751:21: Q000 Double quotes found but single quotes preferred\n'}
+[1.025017] (autonomous_control) StdoutLine: {'line': b'                    "avoidance path is available. Stopping."\n'}
+[1.025111] (autonomous_control) StdoutLine: {'line': b'                    ^\n'}
+[1.025194] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.025276] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:760:21: Q000 Double quotes found but single quotes preferred\n'}
+[1.025357] (autonomous_control) StdoutLine: {'line': b'                    "LEFT destination path became invalid during "\n'}
+[1.025442] (autonomous_control) StdoutLine: {'line': b'                    ^\n'}
+[1.025524] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.025605] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:761:21: Q000 Double quotes found but single quotes preferred\n'}
+[1.025688] (autonomous_control) StdoutLine: {'line': b'                    "RIGHT -> LEFT change."\n'}
+[1.025778] (autonomous_control) StdoutLine: {'line': b'                    ^\n'}
+[1.025862] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.025943] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:766:21: Q000 Double quotes found but single quotes preferred\n'}
+[1.026025] (autonomous_control) StdoutLine: {'line': b'                    "Left lane reached. Completing RIGHT -> LEFT change."\n'}
+[1.026113] (autonomous_control) StdoutLine: {'line': b'                    ^\n'}
+[1.026196] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.026278] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:786:21: Q000 Double quotes found but single quotes preferred\n'}
+[1.026362] (autonomous_control) StdoutLine: {'line': b'                    "LEFT->RIGHT transition path unavailable; generating "\n'}
+[1.026449] (autonomous_control) StdoutLine: {'line': b'                    ^\n'}
+[1.026536] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.026618] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:787:21: Q000 Double quotes found but single quotes preferred\n'}
+[1.026698] (autonomous_control) StdoutLine: {'line': b'                    "a maneuver from the vehicle origin to the RIGHT path."\n'}
+[1.026789] (autonomous_control) StdoutLine: {'line': b'                    ^\n'}
+[1.026869] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.026952] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:806:21: Q000 Double quotes found but single quotes preferred\n'}
+[1.027032] (autonomous_control) StdoutLine: {'line': b'                    "RIGHT->LEFT transition path unavailable; generating "\n'}
+[1.027114] (autonomous_control) StdoutLine: {'line': b'                    ^\n'}
+[1.027195] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.027281] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:807:21: Q000 Double quotes found but single quotes preferred\n'}
+[1.027364] (autonomous_control) StdoutLine: {'line': b'                    "a maneuver from the vehicle origin to the LEFT path."\n'}
+[1.027447] (autonomous_control) StdoutLine: {'line': b'                    ^\n'}
+[1.027528] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.027609] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:832:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.027690] (autonomous_control) StdoutLine: {'line': b'            "VALID" if self.path_valid(selected) else "INVALID"\n'}
+[1.027777] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.027858] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.027939] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:832:55: Q000 Double quotes found but single quotes preferred\n'}
+[1.028035] (autonomous_control) StdoutLine: {'line': b'            "VALID" if self.path_valid(selected) else "INVALID"\n'}
+[1.028116] (autonomous_control) StdoutLine: {'line': b'                                                      ^\n'}
+[1.028197] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.028278] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:854:16: Q000 Double quotes found but single quotes preferred\n'}
+[1.028363] (autonomous_control) StdoutLine: {'line': b'if __name__ == "__main__":\n'}
+[1.028443] (autonomous_control) StdoutLine: {'line': b'               ^\n'}
+[1.028523] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.028604] (autonomous_control) StdoutLine: {'line': b"./autonomous_control/leatherback_teleop_pygame.py:21:1: F401 'sys' imported but unused\n"}
+[1.028687] (autonomous_control) StdoutLine: {'line': b'import sys\n'}
+[1.028776] (autonomous_control) StdoutLine: {'line': b'^\n'}
+[1.028858] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.028937] (autonomous_control) StdoutLine: {'line': b"./autonomous_control/leatherback_teleop_pygame.py:22:1: I201 Missing newline between import groups. 'import pygame' is identified as Third Party and 'import sys' is identified as Stdlib.\n"}
+[1.029022] (autonomous_control) StdoutLine: {'line': b'import pygame\n'}
+[1.029103] (autonomous_control) StdoutLine: {'line': b'^\n'}
+[1.029183] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.029265] (autonomous_control) StdoutLine: {'line': b"./autonomous_control/leatherback_teleop_pygame.py:26:1: I100 Import statements are in the wrong order. 'from ackermann_msgs.msg import AckermannDriveStamped' should be before 'from rclpy.node import Node'\n"}
+[1.029350] (autonomous_control) StdoutLine: {'line': b'from ackermann_msgs.msg import AckermannDriveStamped\n'}
+[1.029431] (autonomous_control) StdoutLine: {'line': b'^\n'}
+[1.029513] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.029593] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/leatherback_teleop_pygame.py:30:1: CNL100 Class definition does not have a new line.\n'}
+[1.029677] (autonomous_control) StdoutLine: {'line': b'    def __init__(self):\n'}
+[1.029766] (autonomous_control) StdoutLine: {'line': b'^\n'}
+[1.029852] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.029935] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/leatherback_teleop_pygame.py:31:26: Q000 Double quotes found but single quotes preferred\n'}
+[1.030020] (autonomous_control) StdoutLine: {'line': b'        super().__init__("leatherback_teleop")\n'}
+[1.030105] (autonomous_control) StdoutLine: {'line': b'                         ^\n'}
+[1.030190] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.030275] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/leatherback_teleop_pygame.py:33:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.030358] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("ackermann_topic", "/ackermann_cmd")\n'}
+[1.030446] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.030529] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.030610] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/leatherback_teleop_pygame.py:33:51: Q000 Double quotes found but single quotes preferred\n'}
+[1.030701] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("ackermann_topic", "/ackermann_cmd")\n'}
+[1.030793] (autonomous_control) StdoutLine: {'line': b'                                                  ^\n'}
+[1.030875] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.030956] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/leatherback_teleop_pygame.py:36:36: Q000 Double quotes found but single quotes preferred\n'}
+[1.031037] (autonomous_control) StdoutLine: {'line': b'            str(self.get_parameter("ackermann_topic").value),\n'}
+[1.031120] (autonomous_control) StdoutLine: {'line': b'                                   ^\n'}
+[1.031202] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.031282] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/leatherback_teleop_pygame.py:41:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.031365] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("speed", 1.0)\n'}
+[1.031448] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.031531] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.031621] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/leatherback_teleop_pygame.py:42:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.031712] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("steering_angle", 0.35)\n'}
+[1.031804] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.031887] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.031968] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/leatherback_teleop_pygame.py:43:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.032052] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("publish_rate", 20.0)\n'}
+[1.032134] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.032217] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.032300] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/leatherback_teleop_pygame.py:45:53: Q000 Double quotes found but single quotes preferred\n'}
+[1.032382] (autonomous_control) StdoutLine: {'line': b'        self.speed_value = float(self.get_parameter("speed").value)\n'}
+[1.032463] (autonomous_control) StdoutLine: {'line': b'                                                    ^\n'}
+[1.032545] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.032625] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/leatherback_teleop_pygame.py:47:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.032707] (autonomous_control) StdoutLine: {'line': b'            self.get_parameter("steering_angle").value\n'}
+[1.032796] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.032877] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.032965] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/leatherback_teleop_pygame.py:49:49: Q000 Double quotes found but single quotes preferred\n'}
+[1.033047] (autonomous_control) StdoutLine: {'line': b'        publish_rate = float(self.get_parameter("publish_rate").value)\n'}
+[1.033127] (autonomous_control) StdoutLine: {'line': b'                                                ^\n'}
+[1.033209] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.033290] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/leatherback_teleop_pygame.py:52:30: Q000 Double quotes found but single quotes preferred\n'}
+[1.033372] (autonomous_control) StdoutLine: {'line': b'            raise ValueError("publish_rate must be greater than zero")\n'}
+[1.033450] (autonomous_control) StdoutLine: {'line': b'                             ^\n'}
+[1.033531] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.033610] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/leatherback_teleop_pygame.py:65:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.033692] (autonomous_control) StdoutLine: {'line': b'            "Pygame teleoperation started. "\n'}
+[1.033775] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.033850] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.033930] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/leatherback_teleop_pygame.py:66:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.034009] (autonomous_control) StdoutLine: {'line': b'            "W/S: speed | A/D: steering | SPACE: stop | X/ESC: quit"\n'}
+[1.034088] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.034167] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.034247] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/leatherback_teleop_pygame.py:98:31: Q000 Double quotes found but single quotes preferred\n'}
+[1.034328] (autonomous_control) StdoutLine: {'line': b'        msg.header.frame_id = "base_link"\n'}
+[1.034410] (autonomous_control) StdoutLine: {'line': b'                              ^\n'}
+[1.034490] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.034573] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/leatherback_teleop_pygame.py:115:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.034667] (autonomous_control) StdoutLine: {'line': b'    pygame.display.set_caption("Leatherback Robot - Keyboard Teleoperation")\n'}
+[1.034754] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.034837] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.034915] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/leatherback_teleop_pygame.py:160:33: Q000 Double quotes found but single quotes preferred\n'}
+[1.035006] (autonomous_control) StdoutLine: {'line': b'            title = font.render("LEATHERBACK TELEOPERATION", True, (245, 245, 245))\n'}
+[1.035084] (autonomous_control) StdoutLine: {'line': b'                                ^\n'}
+[1.035163] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.035240] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/leatherback_teleop_pygame.py:163:22: Q000 Double quotes found but single quotes preferred\n'}
+[1.035321] (autonomous_control) StdoutLine: {'line': b'            status = "FOCUS: ACTIVE" if window_focused else "FOCUS LOST - CLICK WINDOW"\n'}
+[1.035400] (autonomous_control) StdoutLine: {'line': b'                     ^\n'}
+[1.035480] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.035561] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/leatherback_teleop_pygame.py:163:61: Q000 Double quotes found but single quotes preferred\n'}
+[1.035642] (autonomous_control) StdoutLine: {'line': b'            status = "FOCUS: ACTIVE" if window_focused else "FOCUS LOST - CLICK WINDOW"\n'}
+[1.035723] (autonomous_control) StdoutLine: {'line': b'                                                            ^\n'}
+[1.035809] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.035890] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/leatherback_teleop_pygame.py:168:17: Q000 Double quotes found but single quotes preferred\n'}
+[1.035971] (autonomous_control) StdoutLine: {'line': b'                f"Speed: {node.speed:.2f} m/s",\n'}
+[1.036058] (autonomous_control) StdoutLine: {'line': b'                ^\n'}
+[1.036140] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.036221] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/leatherback_teleop_pygame.py:173:17: Q000 Double quotes found but single quotes preferred\n'}
+[1.036302] (autonomous_control) StdoutLine: {'line': b'                f"Steering: {node.steering:.2f} rad",\n'}
+[1.036381] (autonomous_control) StdoutLine: {'line': b'                ^\n'}
+[1.036462] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.036543] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/leatherback_teleop_pygame.py:181:30: Q000 Double quotes found but single quotes preferred\n'}
+[1.036624] (autonomous_control) StdoutLine: {'line': b'                state_text = "STOP ACTIVE"\n'}
+[1.036705] (autonomous_control) StdoutLine: {'line': b'                             ^\n'}
+[1.036792] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.036872] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/leatherback_teleop_pygame.py:184:30: Q000 Double quotes found but single quotes preferred\n'}
+[1.036954] (autonomous_control) StdoutLine: {'line': b'                state_text = "IDLE"\n'}
+[1.037035] (autonomous_control) StdoutLine: {'line': b'                             ^\n'}
+[1.037118] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.037199] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/leatherback_teleop_pygame.py:187:30: Q000 Double quotes found but single quotes preferred\n'}
+[1.037278] (autonomous_control) StdoutLine: {'line': b'                state_text = "MOVING"\n'}
+[1.037360] (autonomous_control) StdoutLine: {'line': b'                             ^\n'}
+[1.037439] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.037519] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/leatherback_teleop_pygame.py:196:17: Q000 Double quotes found but single quotes preferred\n'}
+[1.037602] (autonomous_control) StdoutLine: {'line': b'                "W: Forward     S: Reverse",\n'}
+[1.037690] (autonomous_control) StdoutLine: {'line': b'                ^\n'}
+[1.037777] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.037858] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/leatherback_teleop_pygame.py:197:17: Q000 Double quotes found but single quotes preferred\n'}
+[1.037941] (autonomous_control) StdoutLine: {'line': b'                "A: Left        D: Right",\n'}
+[1.038022] (autonomous_control) StdoutLine: {'line': b'                ^\n'}
+[1.038102] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.038182] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/leatherback_teleop_pygame.py:198:17: Q000 Double quotes found but single quotes preferred\n'}
+[1.038261] (autonomous_control) StdoutLine: {'line': b'                "Release a key to return that command to zero",\n'}
+[1.038343] (autonomous_control) StdoutLine: {'line': b'                ^\n'}
+[1.038426] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.038507] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/leatherback_teleop_pygame.py:199:17: Q000 Double quotes found but single quotes preferred\n'}
+[1.038587] (autonomous_control) StdoutLine: {'line': b'                "SPACE: Stop    X / ESC: Quit",\n'}
+[1.038671] (autonomous_control) StdoutLine: {'line': b'                ^\n'}
+[1.038760] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.038845] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/leatherback_teleop_pygame.py:220:16: Q000 Double quotes found but single quotes preferred\n'}
+[1.038928] (autonomous_control) StdoutLine: {'line': b'if __name__ == "__main__":\n'}
+[1.039009] (autonomous_control) StdoutLine: {'line': b'               ^\n'}
+[1.039098] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.039187] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/obstacle_detector.py:6:1: I101 Imported names are in the wrong order. Should be Bool, Float32\n'}
+[1.039275] (autonomous_control) StdoutLine: {'line': b'from std_msgs.msg import Float32, Bool\n'}
+[1.039355] (autonomous_control) StdoutLine: {'line': b'^\n'}
+[1.039435] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.039516] (autonomous_control) StdoutLine: {'line': b"./autonomous_control/path_converter.py:5:1: F401 'numpy as np' imported but unused\n"}
+[1.039599] (autonomous_control) StdoutLine: {'line': b'import numpy as np\n'}
+[1.039681] (autonomous_control) StdoutLine: {'line': b'^\n'}
+[1.039848] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.039929] (autonomous_control) StdoutLine: {'line': b"./autonomous_control/path_converter.py:9:1: I100 Import statements are in the wrong order. 'from cv_bridge import CvBridge' should be before 'from rclpy.node import Node'\n"}
+[1.040011] (autonomous_control) StdoutLine: {'line': b'from cv_bridge import CvBridge\n'}
+[1.040091] (autonomous_control) StdoutLine: {'line': b'^\n'}
+[1.040169] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.040248] (autonomous_control) StdoutLine: {'line': b"./autonomous_control/path_converter.py:12:1: I100 Import statements are in the wrong order. 'from sensor_msgs.msg import Image' should be before 'from std_msgs.msg import Float32MultiArray'\n"}
+[1.040329] (autonomous_control) StdoutLine: {'line': b'from sensor_msgs.msg import Image\n'}
+[1.040415] (autonomous_control) StdoutLine: {'line': b'^\n'}
+[1.040495] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.040573] (autonomous_control) StdoutLine: {'line': b"./autonomous_control/path_converter.py:13:1: I100 Import statements are in the wrong order. 'from nav_msgs.msg import Path' should be before 'from sensor_msgs.msg import Image'\n"}
+[1.040653] (autonomous_control) StdoutLine: {'line': b'from nav_msgs.msg import Path\n'}
+[1.040738] (autonomous_control) StdoutLine: {'line': b'^\n'}
+[1.040821] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.040904] (autonomous_control) StdoutLine: {'line': b"./autonomous_control/path_converter.py:14:1: I100 Import statements are in the wrong order. 'from geometry_msgs.msg import PoseStamped' should be before 'from nav_msgs.msg import Path'\n"}
+[1.041004] (autonomous_control) StdoutLine: {'line': b'from geometry_msgs.msg import PoseStamped\n'}
+[1.041085] (autonomous_control) StdoutLine: {'line': b'^\n'}
+[1.041168] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.041249] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/path_converter.py:18:1: D205 1 blank line required between summary line and description\n'}
+[1.041334] (autonomous_control) StdoutLine: {'line': b'    """\n'}
+[1.041418] (autonomous_control) StdoutLine: {'line': b'    Convert image-space lane centerlines into ground-plane paths in base_link\n'}
+[1.041501] (autonomous_control) StdoutLine: {'line': b'    and visualize points every fixed distance along each path.\n'}
+[1.041582] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.041668] (autonomous_control) StdoutLine: {'line': b'    Inputs:\n'}
+[1.041756] (autonomous_control) StdoutLine: {'line': b'      /lane_planning/image_paths : Float32MultiArray\n'}
+[1.041839] (autonomous_control) StdoutLine: {'line': b'      /camera/image_raw          : sensor_msgs/Image\n'}
+[1.041924] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.042002] (autonomous_control) StdoutLine: {'line': b'    Outputs:\n'}
+[1.042087] (autonomous_control) StdoutLine: {'line': b'      /lane_planning/left_path  : nav_msgs/Path\n'}
+[1.042167] (autonomous_control) StdoutLine: {'line': b'      /lane_planning/right_path : nav_msgs/Path\n'}
+[1.042246] (autonomous_control) StdoutLine: {'line': b'      /lane_planning/path_distance_image : sensor_msgs/Image\n'}
+[1.042341] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.042424] (autonomous_control) StdoutLine: {'line': b'    The visualization can also be shown in a local OpenCV window.\n'}
+[1.042509] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.042589] (autonomous_control) StdoutLine: {'line': b'    Input array:\n'}
+[1.042673] (autonomous_control) StdoutLine: {'line': b'      [0] left validity, [1] right validity\n'}
+[1.042761] (autonomous_control) StdoutLine: {'line': b'      then N (u_pixel, y_normalized) left points\n'}
+[1.042849] (autonomous_control) StdoutLine: {'line': b'      then N (u_pixel, y_normalized) right points\n'}
+[1.042934] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.043017] (autonomous_control) StdoutLine: {'line': b'    Assumptions:\n'}
+[1.043097] (autonomous_control) StdoutLine: {'line': b'      base_link +X forward, +Y left, +Z up\n'}
+[1.043178] (autonomous_control) StdoutLine: {'line': b'      camera optical axis points forward (+X)\n'}
+[1.043257] (autonomous_control) StdoutLine: {'line': b'      image right corresponds to vehicle right (-Y)\n'}
+[1.043338] (autonomous_control) StdoutLine: {'line': b'      camera has zero pitch/roll and zero lateral offset\n'}
+[1.043417] (autonomous_control) StdoutLine: {'line': b'    """\n'}
+[1.043500] (autonomous_control) StdoutLine: {'line': b'^\n'}
+[1.043581] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.043662] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/path_converter.py:18:1: D400 First line should end with a period\n'}
+[1.043752] (autonomous_control) StdoutLine: {'line': b'    """\n'}
+[1.043832] (autonomous_control) StdoutLine: {'line': b'    Convert image-space lane centerlines into ground-plane paths in base_link\n'}
+[1.043913] (autonomous_control) StdoutLine: {'line': b'    and visualize points every fixed distance along each path.\n'}
+[1.043994] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.044076] (autonomous_control) StdoutLine: {'line': b'    Inputs:\n'}
+[1.044155] (autonomous_control) StdoutLine: {'line': b'      /lane_planning/image_paths : Float32MultiArray\n'}
+[1.044236] (autonomous_control) StdoutLine: {'line': b'      /camera/image_raw          : sensor_msgs/Image\n'}
+[1.044319] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.044402] (autonomous_control) StdoutLine: {'line': b'    Outputs:\n'}
+[1.044482] (autonomous_control) StdoutLine: {'line': b'      /lane_planning/left_path  : nav_msgs/Path\n'}
+[1.044561] (autonomous_control) StdoutLine: {'line': b'      /lane_planning/right_path : nav_msgs/Path\n'}
+[1.044652] (autonomous_control) StdoutLine: {'line': b'      /lane_planning/path_distance_image : sensor_msgs/Image\n'}
+[1.044737] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.044818] (autonomous_control) StdoutLine: {'line': b'    The visualization can also be shown in a local OpenCV window.\n'}
+[1.044900] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.044980] (autonomous_control) StdoutLine: {'line': b'    Input array:\n'}
+[1.045064] (autonomous_control) StdoutLine: {'line': b'      [0] left validity, [1] right validity\n'}
+[1.045148] (autonomous_control) StdoutLine: {'line': b'      then N (u_pixel, y_normalized) left points\n'}
+[1.045229] (autonomous_control) StdoutLine: {'line': b'      then N (u_pixel, y_normalized) right points\n'}
+[1.045312] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.045394] (autonomous_control) StdoutLine: {'line': b'    Assumptions:\n'}
+[1.045476] (autonomous_control) StdoutLine: {'line': b'      base_link +X forward, +Y left, +Z up\n'}
+[1.045558] (autonomous_control) StdoutLine: {'line': b'      camera optical axis points forward (+X)\n'}
+[1.045638] (autonomous_control) StdoutLine: {'line': b'      image right corresponds to vehicle right (-Y)\n'}
+[1.045721] (autonomous_control) StdoutLine: {'line': b'      camera has zero pitch/roll and zero lateral offset\n'}
+[1.045809] (autonomous_control) StdoutLine: {'line': b'    """\n'}
+[1.045889] (autonomous_control) StdoutLine: {'line': b'^\n'}
+[1.045967] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.046045] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/path_converter.py:347:1: D205 1 blank line required between summary line and description\n'}
+[1.046126] (autonomous_control) StdoutLine: {'line': b'        """\n'}
+[1.046206] (autonomous_control) StdoutLine: {'line': b'        Interpolate path points at 0, spacing, 2*spacing, ... meters\n'}
+[1.046287] (autonomous_control) StdoutLine: {'line': b'        measured along the polyline from its nearest point.\n'}
+[1.046368] (autonomous_control) StdoutLine: {'line': b'        """\n'}
+[1.046448] (autonomous_control) StdoutLine: {'line': b'^\n'}
+[1.046529] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.046608] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/path_converter.py:347:1: D400 First line should end with a period\n'}
+[1.046690] (autonomous_control) StdoutLine: {'line': b'        """\n'}
+[1.046774] (autonomous_control) StdoutLine: {'line': b'        Interpolate path points at 0, spacing, 2*spacing, ... meters\n'}
+[1.046860] (autonomous_control) StdoutLine: {'line': b'        measured along the polyline from its nearest point.\n'}
+[1.046942] (autonomous_control) StdoutLine: {'line': b'        """\n'}
+[1.047021] (autonomous_control) StdoutLine: {'line': b'^\n'}
+[1.047105] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.047184] (autonomous_control) StdoutLine: {'line': b"./autonomous_control/path_generator.py:8:1: I100 Import statements are in the wrong order. 'from cv_bridge import CvBridge' should be before 'from rclpy.node import Node'\n"}
+[1.047264] (autonomous_control) StdoutLine: {'line': b'from cv_bridge import CvBridge\n'}
+[1.047344] (autonomous_control) StdoutLine: {'line': b'^\n'}
+[1.047420] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.047500] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/path_generator.py:131:1: D205 1 blank line required between summary line and description\n'}
+[1.047579] (autonomous_control) StdoutLine: {'line': b'        """\n'}
+[1.047656] (autonomous_control) StdoutLine: {'line': b'        Return left and right paths as arrays of (x_pixel, y_normalized).\n'}
+[1.047817] (autonomous_control) StdoutLine: {'line': b'        A path is only valid when both of its physical boundaries are valid.\n'}
+[1.047926] (autonomous_control) StdoutLine: {'line': b'        """\n'}
+[1.048006] (autonomous_control) StdoutLine: {'line': b'^\n'}
+[1.048087] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.048168] (autonomous_control) StdoutLine: {'line': b"./autonomous_control/pure_Pursuit.py:33:1: I100 Import statements are in the wrong order. 'from nav_msgs.msg import Path' should be before 'from rclpy.node import Node'\n"}
+[1.048264] (autonomous_control) StdoutLine: {'line': b'from nav_msgs.msg import Path\n'}
+[1.048347] (autonomous_control) StdoutLine: {'line': b'^\n'}
+[1.048428] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.048509] (autonomous_control) StdoutLine: {'line': b"./autonomous_control/pure_Pursuit.py:34:1: I100 Import statements are in the wrong order. 'from geometry_msgs.msg import PointStamped' should be before 'from nav_msgs.msg import Path'\n"}
+[1.048595] (autonomous_control) StdoutLine: {'line': b'from geometry_msgs.msg import PointStamped\n'}
+[1.048677] (autonomous_control) StdoutLine: {'line': b'^\n'}
+[1.048767] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.048847] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:42:1: CNL100 Class definition does not have a new line.\n'}
+[1.048930] (autonomous_control) StdoutLine: {'line': b'    def __init__(self):\n'}
+[1.049015] (autonomous_control) StdoutLine: {'line': b'^\n'}
+[1.049101] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.049190] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:43:26: Q000 Double quotes found but single quotes preferred\n'}
+[1.049270] (autonomous_control) StdoutLine: {'line': b'        super().__init__("pure_pursuit")\n'}
+[1.049349] (autonomous_control) StdoutLine: {'line': b'                         ^\n'}
+[1.049429] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.049506] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:47:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.049586] (autonomous_control) StdoutLine: {'line': b'            "path_topic", "/lane_planning/selected_path"\n'}
+[1.049667] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.049803] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.049888] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:47:27: Q000 Double quotes found but single quotes preferred\n'}
+[1.049989] (autonomous_control) StdoutLine: {'line': b'            "path_topic", "/lane_planning/selected_path"\n'}
+[1.050070] (autonomous_control) StdoutLine: {'line': b'                          ^\n'}
+[1.050153] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.050237] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:50:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.050322] (autonomous_control) StdoutLine: {'line': b'            "steering_topic", "/control/steering_angle"\n'}
+[1.050405] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.050494] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.050577] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:50:31: Q000 Double quotes found but single quotes preferred\n'}
+[1.050662] (autonomous_control) StdoutLine: {'line': b'            "steering_topic", "/control/steering_angle"\n'}
+[1.050753] (autonomous_control) StdoutLine: {'line': b'                              ^\n'}
+[1.050839] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.050920] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:53:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.051004] (autonomous_control) StdoutLine: {'line': b'            "target_topic", "/control/pure_pursuit_target"\n'}
+[1.051087] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.051176] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.051267] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:53:29: Q000 Double quotes found but single quotes preferred\n'}
+[1.051365] (autonomous_control) StdoutLine: {'line': b'            "target_topic", "/control/pure_pursuit_target"\n'}
+[1.051447] (autonomous_control) StdoutLine: {'line': b'                            ^\n'}
+[1.051530] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.051616] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:56:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.051696] (autonomous_control) StdoutLine: {'line': b'            "status_topic", "/control/pure_pursuit_status"\n'}
+[1.051784] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.051862] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.051942] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:56:29: Q000 Double quotes found but single quotes preferred\n'}
+[1.052021] (autonomous_control) StdoutLine: {'line': b'            "status_topic", "/control/pure_pursuit_status"\n'}
+[1.052101] (autonomous_control) StdoutLine: {'line': b'                            ^\n'}
+[1.052180] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.052259] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:60:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.052339] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("wheelbase_m", 0.32)\n'}
+[1.052417] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.052498] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.052577] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:61:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.052656] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("rear_axle_offset_m", 0.16)\n'}
+[1.052744] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.052828] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.052909] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:62:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.052988] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("lookahead_distance_m", 0.8)\n'}
+[1.053074] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.053157] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.053242] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:63:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.053323] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("max_steering_angle_rad", 0.5235987756)\n'}
+[1.053405] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.053486] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.053566] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:64:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.053653] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("max_steering_rate_rad_s", 1.0)\n'}
+[1.053741] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.053822] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.053903] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:65:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.053986] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("max_control_dt_s", 0.2)\n'}
+[1.054067] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.054149] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.054231] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:66:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.054314] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("minimum_distance_squared_m2", 1e-9)\n'}
+[1.054394] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.054477] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.054557] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:67:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.054644] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("minimum_segment_length_squared_m2", 1e-12)\n'}
+[1.054747] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.054832] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.054914] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:68:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.054997] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("minimum_forward_distance_m", 0.0)\n'}
+[1.055081] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.055164] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.055247] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:69:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.055331] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("control_rate_hz", 20.0)\n'}
+[1.055412] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.055507] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.055588] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:70:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.055669] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("expected_frame", "base_link")\n'}
+[1.055755] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.055837] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.055915] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:70:50: Q000 Double quotes found but single quotes preferred\n'}
+[1.055997] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("expected_frame", "base_link")\n'}
+[1.056086] (autonomous_control) StdoutLine: {'line': b'                                                 ^\n'}
+[1.056169] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.056251] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:71:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.056330] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("minimum_path_poses", 2)\n'}
+[1.056412] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.056494] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.056574] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:72:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.056657] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("path_timeout_s", 0.5)\n'}
+[1.056748] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.056830] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.056911] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:74:9: E731 do not assign a lambda expression, use a def\n'}
+[1.056992] (autonomous_control) StdoutLine: {'line': b'        get = lambda name: self.get_parameter(name).value\n'}
+[1.057075] (autonomous_control) StdoutLine: {'line': b'        ^\n'}
+[1.057156] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.057240] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:76:35: Q000 Double quotes found but single quotes preferred\n'}
+[1.057322] (autonomous_control) StdoutLine: {'line': b'        self.path_topic = str(get("path_topic"))\n'}
+[1.057405] (autonomous_control) StdoutLine: {'line': b'                                  ^\n'}
+[1.057486] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.057567] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:77:39: Q000 Double quotes found but single quotes preferred\n'}
+[1.057648] (autonomous_control) StdoutLine: {'line': b'        self.steering_topic = str(get("steering_topic"))\n'}
+[1.057734] (autonomous_control) StdoutLine: {'line': b'                                      ^\n'}
+[1.057820] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.057899] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:78:37: Q000 Double quotes found but single quotes preferred\n'}
+[1.058002] (autonomous_control) StdoutLine: {'line': b'        self.target_topic = str(get("target_topic"))\n'}
+[1.058084] (autonomous_control) StdoutLine: {'line': b'                                    ^\n'}
+[1.058165] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.058249] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:79:37: Q000 Double quotes found but single quotes preferred\n'}
+[1.058331] (autonomous_control) StdoutLine: {'line': b'        self.status_topic = str(get("status_topic"))\n'}
+[1.058422] (autonomous_control) StdoutLine: {'line': b'                                    ^\n'}
+[1.058504] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.058585] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:81:36: Q000 Double quotes found but single quotes preferred\n'}
+[1.058669] (autonomous_control) StdoutLine: {'line': b'        self.wheelbase = float(get("wheelbase_m"))\n'}
+[1.058756] (autonomous_control) StdoutLine: {'line': b'                                   ^\n'}
+[1.058841] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.058923] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:82:43: Q000 Double quotes found but single quotes preferred\n'}
+[1.059004] (autonomous_control) StdoutLine: {'line': b'        self.rear_axle_offset = float(get("rear_axle_offset_m"))\n'}
+[1.059086] (autonomous_control) StdoutLine: {'line': b'                                          ^\n'}
+[1.059169] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.059257] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:83:45: Q000 Double quotes found but single quotes preferred\n'}
+[1.059339] (autonomous_control) StdoutLine: {'line': b'        self.lookahead_distance = float(get("lookahead_distance_m"))\n'}
+[1.059420] (autonomous_control) StdoutLine: {'line': b'                                            ^\n'}
+[1.059500] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.059580] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:85:23: Q000 Double quotes found but single quotes preferred\n'}
+[1.059662] (autonomous_control) StdoutLine: {'line': b'            float(get("max_steering_angle_rad"))\n'}
+[1.059749] (autonomous_control) StdoutLine: {'line': b'                      ^\n'}
+[1.059832] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.059918] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:88:23: Q000 Double quotes found but single quotes preferred\n'}
+[1.060000] (autonomous_control) StdoutLine: {'line': b'            float(get("max_steering_rate_rad_s"))\n'}
+[1.060083] (autonomous_control) StdoutLine: {'line': b'                      ^\n'}
+[1.060165] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.060247] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:90:50: Q000 Double quotes found but single quotes preferred\n'}
+[1.060329] (autonomous_control) StdoutLine: {'line': b'        self.max_control_dt = max(0.0, float(get("max_control_dt_s")))\n'}
+[1.060412] (autonomous_control) StdoutLine: {'line': b'                                                 ^\n'}
+[1.060495] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.060576] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:92:28: Q000 Double quotes found but single quotes preferred\n'}
+[1.060657] (autonomous_control) StdoutLine: {'line': b'            0.0, float(get("minimum_distance_squared_m2"))\n'}
+[1.060744] (autonomous_control) StdoutLine: {'line': b'                           ^\n'}
+[1.060826] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.060908] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:95:28: Q000 Double quotes found but single quotes preferred\n'}
+[1.060990] (autonomous_control) StdoutLine: {'line': b'            0.0, float(get("minimum_segment_length_squared_m2"))\n'}
+[1.061071] (autonomous_control) StdoutLine: {'line': b'                           ^\n'}
+[1.061168] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.061249] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:98:17: Q000 Double quotes found but single quotes preferred\n'}
+[1.061329] (autonomous_control) StdoutLine: {'line': b'            get("minimum_forward_distance_m")\n'}
+[1.061410] (autonomous_control) StdoutLine: {'line': b'                ^\n'}
+[1.061493] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.061573] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:100:39: Q000 Double quotes found but single quotes preferred\n'}
+[1.061652] (autonomous_control) StdoutLine: {'line': b'        self.expected_frame = str(get("expected_frame"))\n'}
+[1.061739] (autonomous_control) StdoutLine: {'line': b'                                      ^\n'}
+[1.061822] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.061904] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:102:24: Q000 Double quotes found but single quotes preferred\n'}
+[1.061989] (autonomous_control) StdoutLine: {'line': b'            2, int(get("minimum_path_poses"))\n'}
+[1.062077] (autonomous_control) StdoutLine: {'line': b'                       ^\n'}
+[1.062159] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.062240] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:104:48: Q000 Double quotes found but single quotes preferred\n'}
+[1.062319] (autonomous_control) StdoutLine: {'line': b'        self.path_timeout = max(0.0, float(get("path_timeout_s")))\n'}
+[1.062400] (autonomous_control) StdoutLine: {'line': b'                                               ^\n'}
+[1.062481] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.062561] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:107:30: Q000 Double quotes found but single quotes preferred\n'}
+[1.062641] (autonomous_control) StdoutLine: {'line': b'            raise ValueError("wheelbase_m must be greater than zero")\n'}
+[1.062722] (autonomous_control) StdoutLine: {'line': b'                             ^\n'}
+[1.062809] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.062890] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:109:30: Q000 Double quotes found but single quotes preferred\n'}
+[1.062973] (autonomous_control) StdoutLine: {'line': b'            raise ValueError("lookahead_distance_m must be greater than zero")\n'}
+[1.063057] (autonomous_control) StdoutLine: {'line': b'                             ^\n'}
+[1.063138] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.063223] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:111:30: Q000 Double quotes found but single quotes preferred\n'}
+[1.063308] (autonomous_control) StdoutLine: {'line': b'            raise ValueError("max_steering_angle_rad must be greater than zero")\n'}
+[1.063392] (autonomous_control) StdoutLine: {'line': b'                             ^\n'}
+[1.063475] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.063557] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:113:30: Q000 Double quotes found but single quotes preferred\n'}
+[1.063638] (autonomous_control) StdoutLine: {'line': b'            raise ValueError("max_steering_rate_rad_s must be greater than zero")\n'}
+[1.063720] (autonomous_control) StdoutLine: {'line': b'                             ^\n'}
+[1.063808] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.063893] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:137:38: Q000 Double quotes found but single quotes preferred\n'}
+[1.063975] (autonomous_control) StdoutLine: {'line': b'        rate_hz = max(1.0, float(get("control_rate_hz")))\n'}
+[1.064056] (autonomous_control) StdoutLine: {'line': b'                                     ^\n'}
+[1.064140] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.064225] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:141:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.064322] (autonomous_control) StdoutLine: {'line': b'            "Pure Pursuit started: "\n'}
+[1.064405] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.064486] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.064569] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:142:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.064649] (autonomous_control) StdoutLine: {'line': b'            f"wheelbase={self.wheelbase:.3f} m, "\n'}
+[1.064736] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.064819] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.064903] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:143:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.064983] (autonomous_control) StdoutLine: {'line': b'            f"rear axle offset={self.rear_axle_offset:.3f} m, "\n'}
+[1.065065] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.065146] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.065231] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:144:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.065317] (autonomous_control) StdoutLine: {'line': b'            f"lookahead={self.lookahead_distance:.3f} m, "\n'}
+[1.065400] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.065488] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.065569] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:145:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.065662] (autonomous_control) StdoutLine: {'line': b'            f"max steering={self.max_steering_angle:.4f} rad, "\n'}
+[1.065752] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.065834] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.065916] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:146:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.065999] (autonomous_control) StdoutLine: {'line': b'            f"max steering rate={self.max_steering_rate:.3f} rad/s."\n'}
+[1.066082] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.066169] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.066251] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:149:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.066334] (autonomous_control) StdoutLine: {'line': b'            f"Subscribing to {self.path_topic}; "\n'}
+[1.066416] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.066498] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.066581] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:150:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.066662] (autonomous_control) StdoutLine: {'line': b'            f"publishing steering to {self.steering_topic}."\n'}
+[1.066767] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.066849] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.066928] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:330:33: Q000 Double quotes found but single quotes preferred\n'}
+[1.067009] (autonomous_control) StdoutLine: {'line': b'            self.publish_status("NO_FRESH_PATH")\n'}
+[1.067091] (autonomous_control) StdoutLine: {'line': b'                                ^\n'}
+[1.067173] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.067253] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:336:17: Q000 Double quotes found but single quotes preferred\n'}
+[1.067334] (autonomous_control) StdoutLine: {'line': b'                f"INVALID_FRAME:{self.path.header.frame_id}"\n'}
+[1.067414] (autonomous_control) StdoutLine: {'line': b'                ^\n'}
+[1.067498] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.067579] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:342:33: Q000 Double quotes found but single quotes preferred\n'}
+[1.067670] (autonomous_control) StdoutLine: {'line': b'            self.publish_status("EMPTY_OR_TOO_SHORT_PATH")\n'}
+[1.067759] (autonomous_control) StdoutLine: {'line': b'                                ^\n'}
+[1.067841] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.067926] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:348:33: Q000 Double quotes found but single quotes preferred\n'}
+[1.068012] (autonomous_control) StdoutLine: {'line': b'            self.publish_status("NO_VALID_FORWARD_POINTS")\n'}
+[1.068094] (autonomous_control) StdoutLine: {'line': b'                                ^\n'}
+[1.068176] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.068257] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:354:33: Q000 Double quotes found but single quotes preferred\n'}
+[1.068349] (autonomous_control) StdoutLine: {'line': b'            self.publish_status("NO_LOOKAHEAD_TARGET")\n'}
+[1.068431] (autonomous_control) StdoutLine: {'line': b'                                ^\n'}
+[1.068516] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.068601] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:360:29: Q000 Double quotes found but single quotes preferred\n'}
+[1.068686] (autonomous_control) StdoutLine: {'line': b'        self.publish_status("TRACKING")\n'}
+[1.068775] (autonomous_control) StdoutLine: {'line': b'                            ^\n'}
+[1.068857] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.068941] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:379:16: Q000 Double quotes found but single quotes preferred\n'}
+[1.069025] (autonomous_control) StdoutLine: {'line': b'if __name__ == "__main__":\n'}
+[1.069107] (autonomous_control) StdoutLine: {'line': b'               ^\n'}
+[1.069188] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.069269] (autonomous_control) StdoutLine: {'line': b"./autonomous_control/speed_control.py:34:1: I100 Import statements are in the wrong order. 'from ackermann_msgs.msg import AckermannDriveStamped' should be before 'from std_msgs.msg import Float32, String'\n"}
+[1.069354] (autonomous_control) StdoutLine: {'line': b'from ackermann_msgs.msg import AckermannDriveStamped\n'}
+[1.069440] (autonomous_control) StdoutLine: {'line': b'^\n'}
+[1.069524] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.069608] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:38:1: CNL100 Class definition does not have a new line.\n'}
+[1.069693] (autonomous_control) StdoutLine: {'line': b'    def __init__(self):\n'}
+[1.069787] (autonomous_control) StdoutLine: {'line': b'^\n'}
+[1.069871] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.069954] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:39:26: Q000 Double quotes found but single quotes preferred\n'}
+[1.070038] (autonomous_control) StdoutLine: {'line': b'        super().__init__("speed_controller")\n'}
+[1.070121] (autonomous_control) StdoutLine: {'line': b'                         ^\n'}
+[1.070203] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.070287] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:43:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.070371] (autonomous_control) StdoutLine: {'line': b'            "steering_topic", Parameter.Type.STRING\n'}
+[1.070456] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.070540] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.070623] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:46:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.070706] (autonomous_control) StdoutLine: {'line': b'            "pure_pursuit_status_topic",\n'}
+[1.070795] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.070878] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.070960] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:50:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.071053] (autonomous_control) StdoutLine: {'line': b'            "lane_manager_state_topic",\n'}
+[1.071136] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.071214] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.071295] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:53:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.071379] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("ackermann_topic", Parameter.Type.STRING)\n'}
+[1.071463] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.071545] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.071626] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:56:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.071709] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("max_speed_mps", Parameter.Type.DOUBLE)\n'}
+[1.071800] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.071882] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.071964] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:57:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.072045] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("min_turn_speed_mps", Parameter.Type.DOUBLE)\n'}
+[1.072128] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.072211] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.072293] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:58:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.072375] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("lane_change_speed_mps", Parameter.Type.DOUBLE)\n'}
+[1.072458] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.072538] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.072618] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:60:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.072700] (autonomous_control) StdoutLine: {'line': b'            "max_steering_angle_rad", Parameter.Type.DOUBLE\n'}
+[1.072791] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.072871] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.072952] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:63:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.073034] (autonomous_control) StdoutLine: {'line': b'            "steering_slowdown_gain", Parameter.Type.DOUBLE\n'}
+[1.073116] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.073198] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.073279] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:65:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.073377] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("control_rate_hz", Parameter.Type.DOUBLE)\n'}
+[1.073459] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.073542] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.073622] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:66:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.073703] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("steering_timeout_s", Parameter.Type.DOUBLE)\n'}
+[1.073796] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.073876] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.073958] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:67:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.074041] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("status_timeout_s", Parameter.Type.DOUBLE)\n'}
+[1.074122] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.074211] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.074302] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:68:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.074387] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("state_timeout_s", Parameter.Type.DOUBLE)\n'}
+[1.074476] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.074559] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.074642] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:70:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.074723] (autonomous_control) StdoutLine: {'line': b'            "speed_ramp_rate_mps2", Parameter.Type.DOUBLE\n'}
+[1.074812] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.074893] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.074974] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:73:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.075057] (autonomous_control) StdoutLine: {'line': b'            "steering_ramp_rate_rad_s", Parameter.Type.DOUBLE\n'}
+[1.075138] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.075219] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.075302] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:76:9: E731 do not assign a lambda expression, use a def\n'}
+[1.075384] (autonomous_control) StdoutLine: {'line': b'        get = lambda name: self.get_parameter(name).value\n'}
+[1.075470] (autonomous_control) StdoutLine: {'line': b'        ^\n'}
+[1.075558] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.075642] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:78:39: Q000 Double quotes found but single quotes preferred\n'}
+[1.075733] (autonomous_control) StdoutLine: {'line': b'        self.steering_topic = str(get("steering_topic"))\n'}
+[1.075818] (autonomous_control) StdoutLine: {'line': b'                                      ^\n'}
+[1.075901] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.075983] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:79:40: Q000 Double quotes found but single quotes preferred\n'}
+[1.076065] (autonomous_control) StdoutLine: {'line': b'        self.pp_status_topic = str(get("pure_pursuit_status_topic"))\n'}
+[1.076149] (autonomous_control) StdoutLine: {'line': b'                                       ^\n'}
+[1.076232] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.076312] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:80:41: Q000 Double quotes found but single quotes preferred\n'}
+[1.076391] (autonomous_control) StdoutLine: {'line': b'        self.lane_state_topic = str(get("lane_manager_state_topic"))\n'}
+[1.076473] (autonomous_control) StdoutLine: {'line': b'                                        ^\n'}
+[1.076554] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.076636] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:81:40: Q000 Double quotes found but single quotes preferred\n'}
+[1.076717] (autonomous_control) StdoutLine: {'line': b'        self.ackermann_topic = str(get("ackermann_topic"))\n'}
+[1.076808] (autonomous_control) StdoutLine: {'line': b'                                       ^\n'}
+[1.076888] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.076970] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:83:36: Q000 Double quotes found but single quotes preferred\n'}
+[1.077050] (autonomous_control) StdoutLine: {'line': b'        self.max_speed = float(get("max_speed_mps"))\n'}
+[1.077132] (autonomous_control) StdoutLine: {'line': b'                                   ^\n'}
+[1.077214] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.077298] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:84:41: Q000 Double quotes found but single quotes preferred\n'}
+[1.077388] (autonomous_control) StdoutLine: {'line': b'        self.min_turn_speed = float(get("min_turn_speed_mps"))\n'}
+[1.077473] (autonomous_control) StdoutLine: {'line': b'                                        ^\n'}
+[1.077555] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.077637] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:85:44: Q000 Double quotes found but single quotes preferred\n'}
+[1.077719] (autonomous_control) StdoutLine: {'line': b'        self.lane_change_speed = float(get("lane_change_speed_mps"))\n'}
+[1.077808] (autonomous_control) StdoutLine: {'line': b'                                           ^\n'}
+[1.077888] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.077971] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:87:23: Q000 Double quotes found but single quotes preferred\n'}
+[1.078054] (autonomous_control) StdoutLine: {'line': b'            float(get("max_steering_angle_rad"))\n'}
+[1.078136] (autonomous_control) StdoutLine: {'line': b'                      ^\n'}
+[1.078220] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.078301] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:90:28: Q000 Double quotes found but single quotes preferred\n'}
+[1.078385] (autonomous_control) StdoutLine: {'line': b'            0.0, float(get("steering_slowdown_gain"))\n'}
+[1.078463] (autonomous_control) StdoutLine: {'line': b'                           ^\n'}
+[1.078544] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.078625] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:93:43: Q000 Double quotes found but single quotes preferred\n'}
+[1.078708] (autonomous_control) StdoutLine: {'line': b'        self.steering_timeout = float(get("steering_timeout_s"))\n'}
+[1.078799] (autonomous_control) StdoutLine: {'line': b'                                          ^\n'}
+[1.078881] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.078963] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:94:41: Q000 Double quotes found but single quotes preferred\n'}
+[1.079048] (autonomous_control) StdoutLine: {'line': b'        self.status_timeout = float(get("status_timeout_s"))\n'}
+[1.079134] (autonomous_control) StdoutLine: {'line': b'                                        ^\n'}
+[1.079219] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.079299] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:95:40: Q000 Double quotes found but single quotes preferred\n'}
+[1.079381] (autonomous_control) StdoutLine: {'line': b'        self.state_timeout = float(get("state_timeout_s"))\n'}
+[1.079462] (autonomous_control) StdoutLine: {'line': b'                                       ^\n'}
+[1.079543] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.079624] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:96:42: Q000 Double quotes found but single quotes preferred\n'}
+[1.079706] (autonomous_control) StdoutLine: {'line': b'        self.speed_ramp_rate = float(get("speed_ramp_rate_mps2"))\n'}
+[1.079800] (autonomous_control) StdoutLine: {'line': b'                                         ^\n'}
+[1.079884] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.079966] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:97:45: Q000 Double quotes found but single quotes preferred\n'}
+[1.080046] (autonomous_control) StdoutLine: {'line': b'        self.steering_ramp_rate = float(get("steering_ramp_rate_rad_s"))\n'}
+[1.080130] (autonomous_control) StdoutLine: {'line': b'                                            ^\n'}
+[1.080227] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.080308] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:100:30: Q000 Double quotes found but single quotes preferred\n'}
+[1.080566] (autonomous_control) StdoutLine: {'line': b'            raise ValueError("max_speed_mps cannot be negative")\n'}
+[1.081802] (autonomous_control) StdoutLine: {'line': b'                             ^\n'}
+[1.081942] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.082048] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:102:30: Q000 Double quotes found but single quotes preferred\n'}
+[1.082151] (autonomous_control) StdoutLine: {'line': b'            raise ValueError("min_turn_speed_mps cannot be negative")\n'}
+[1.082247] (autonomous_control) StdoutLine: {'line': b'                             ^\n'}
+[1.082342] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.082431] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:104:30: Q000 Double quotes found but single quotes preferred\n'}
+[1.082527] (autonomous_control) StdoutLine: {'line': b'            raise ValueError("lane_change_speed_mps cannot be negative")\n'}
+[1.082622] (autonomous_control) StdoutLine: {'line': b'                             ^\n'}
+[1.082720] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.082821] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:106:30: Q000 Double quotes found but single quotes preferred\n'}
+[1.082915] (autonomous_control) StdoutLine: {'line': b'            raise ValueError("max_steering_angle_rad must be positive")\n'}
+[1.083002] (autonomous_control) StdoutLine: {'line': b'                             ^\n'}
+[1.083093] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.083181] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:108:30: Q000 Double quotes found but single quotes preferred\n'}
+[1.083274] (autonomous_control) StdoutLine: {'line': b'            raise ValueError("speed_ramp_rate_mps2 must be positive")\n'}
+[1.083365] (autonomous_control) StdoutLine: {'line': b'                             ^\n'}
+[1.083454] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.083540] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:110:30: Q000 Double quotes found but single quotes preferred\n'}
+[1.083625] (autonomous_control) StdoutLine: {'line': b'            raise ValueError("steering_ramp_rate_rad_s must be positive")\n'}
+[1.083712] (autonomous_control) StdoutLine: {'line': b'                             ^\n'}
+[1.083806] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.083894] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:115:26: Q000 Double quotes found but single quotes preferred\n'}
+[1.083981] (autonomous_control) StdoutLine: {'line': b'        self.pp_status = ""\n'}
+[1.084078] (autonomous_control) StdoutLine: {'line': b'                         ^\n'}
+[1.084174] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.084263] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:118:27: Q000 Double quotes found but single quotes preferred\n'}
+[1.084354] (autonomous_control) StdoutLine: {'line': b'        self.lane_state = ""\n'}
+[1.084445] (autonomous_control) StdoutLine: {'line': b'                          ^\n'}
+[1.084535] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.084627] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:150:38: Q000 Double quotes found but single quotes preferred\n'}
+[1.084718] (autonomous_control) StdoutLine: {'line': b'        rate_hz = max(1.0, float(get("control_rate_hz")))\n'}
+[1.085349] (autonomous_control) StdoutLine: {'line': b'                                     ^\n'}
+[1.085448] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.085533] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:154:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.085620] (autonomous_control) StdoutLine: {'line': b'            "Speed Controller started. "\n'}
+[1.085711] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.085805] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.085887] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:155:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.085969] (autonomous_control) StdoutLine: {'line': b'            f"Max speed={self.max_speed:.2f} m/s, "\n'}
+[1.086062] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.086145] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.086239] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:156:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.086324] (autonomous_control) StdoutLine: {'line': b'            f"turn minimum={self.min_turn_speed:.2f} m/s, "\n'}
+[1.086407] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.086494] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.086579] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:157:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.086668] (autonomous_control) StdoutLine: {'line': b'            f"lane-change speed={self.lane_change_speed:.2f} m/s."\n'}
+[1.086764] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.086853] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.086937] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:160:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.087019] (autonomous_control) StdoutLine: {'line': b'            f"Subscribing to {self.steering_topic}, "\n'}
+[1.087106] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.087190] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.087273] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:161:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.087360] (autonomous_control) StdoutLine: {'line': b'            f"{self.pp_status_topic}, {self.lane_state_topic}; "\n'}
+[1.087447] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.087531] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.087614] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:162:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.087699] (autonomous_control) StdoutLine: {'line': b'            f"publishing to {self.ackermann_topic}."\n'}
+[1.087791] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.087877] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.087963] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:171:39: Q000 Double quotes found but single quotes preferred\n'}
+[1.088051] (autonomous_control) StdoutLine: {'line': b'            self.get_logger().warning("Ignoring non-finite steering command.")\n'}
+[1.088139] (autonomous_control) StdoutLine: {'line': b'                                      ^\n'}
+[1.088223] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.088306] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:205:25: Q000 Double quotes found but single quotes preferred\n'}
+[1.088390] (autonomous_control) StdoutLine: {'line': b'            return 0.0, "STOP_STALE_STEERING"\n'}
+[1.088474] (autonomous_control) StdoutLine: {'line': b'                        ^\n'}
+[1.088558] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.088640] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:207:50: Q000 Double quotes found but single quotes preferred\n'}
+[1.088723] (autonomous_control) StdoutLine: {'line': b'        if not status_fresh or self.pp_status != "TRACKING":\n'}
+[1.088813] (autonomous_control) StdoutLine: {'line': b'                                                 ^\n'}
+[1.088896] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.088977] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:208:25: Q000 Double quotes found but single quotes preferred\n'}
+[1.089073] (autonomous_control) StdoutLine: {'line': b'            return 0.0, "STOP_PURE_PURSUIT_NOT_TRACKING"\n'}
+[1.089160] (autonomous_control) StdoutLine: {'line': b'                        ^\n'}
+[1.089245] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.089330] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:213:25: Q000 Double quotes found but single quotes preferred\n'}
+[1.089421] (autonomous_control) StdoutLine: {'line': b'            return 0.0, "STOP_STALE_LANE_MANAGER"\n'}
+[1.089506] (autonomous_control) StdoutLine: {'line': b'                        ^\n'}
+[1.089589] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.089671] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:215:12: Q000 Double quotes found but single quotes preferred\n'}
+[1.089761] (autonomous_control) StdoutLine: {'line': b'        if "EMERGENCY_STOP" in self.lane_state:\n'}
+[1.089842] (autonomous_control) StdoutLine: {'line': b'           ^\n'}
+[1.089926] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.090010] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:216:25: Q000 Double quotes found but single quotes preferred\n'}
+[1.090102] (autonomous_control) StdoutLine: {'line': b'            return 0.0, "EMERGENCY_STOP"\n'}
+[1.090186] (autonomous_control) StdoutLine: {'line': b'                        ^\n'}
+[1.090271] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.090355] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:238:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.090441] (autonomous_control) StdoutLine: {'line': b'            "CHANGE_TO_LEFT" in self.lane_state\n'}
+[1.090526] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.090613] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.090696] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:239:16: Q000 Double quotes found but single quotes preferred\n'}
+[1.090809] (autonomous_control) StdoutLine: {'line': b'            or "CHANGE_TO_RIGHT" in self.lane_state\n'}
+[1.090893] (autonomous_control) StdoutLine: {'line': b'               ^\n'}
+[1.090981] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.091070] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:242:22: Q000 Double quotes found but single quotes preferred\n'}
+[1.091153] (autonomous_control) StdoutLine: {'line': b'            reason = "LANE_CHANGE"\n'}
+[1.091239] (autonomous_control) StdoutLine: {'line': b'                     ^\n'}
+[1.091323] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.091415] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:244:22: Q000 Double quotes found but single quotes preferred\n'}
+[1.091500] (autonomous_control) StdoutLine: {'line': b'            reason = "TRACKING"\n'}
+[1.091583] (autonomous_control) StdoutLine: {'line': b'                     ^\n'}
+[1.091667] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.091786] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:255:31: Q000 Double quotes found but single quotes preferred\n'}
+[1.091873] (autonomous_control) StdoutLine: {'line': b'        msg.header.frame_id = "base_link"\n'}
+[1.091962] (autonomous_control) StdoutLine: {'line': b'                              ^\n'}
+[1.092050] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.092134] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:272:30: Q000 Double quotes found but single quotes preferred\n'}
+[1.092218] (autonomous_control) StdoutLine: {'line': b'        if reason.startswith("STOP") or reason == "EMERGENCY_STOP":\n'}
+[1.092307] (autonomous_control) StdoutLine: {'line': b'                             ^\n'}
+[1.092399] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.092489] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:272:51: Q000 Double quotes found but single quotes preferred\n'}
+[1.092573] (autonomous_control) StdoutLine: {'line': b'        if reason.startswith("STOP") or reason == "EMERGENCY_STOP":\n'}
+[1.092657] (autonomous_control) StdoutLine: {'line': b'                                                  ^\n'}
+[1.092759] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.092844] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/speed_control.py:315:16: Q000 Double quotes found but single quotes preferred\n'}
+[1.092958] (autonomous_control) StdoutLine: {'line': b'if __name__ == "__main__":\n'}
+[1.093053] (autonomous_control) StdoutLine: {'line': b'               ^\n'}
+[1.093136] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.093213] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/topic_csv_logger.py:17:1: CNL100 Class definition does not have a new line.\n'}
+[1.093293] (autonomous_control) StdoutLine: {'line': b'    def __init__(self):\n'}
+[1.093374] (autonomous_control) StdoutLine: {'line': b'^\n'}
+[1.093453] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.093531] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/topic_csv_logger.py:18:26: Q000 Double quotes found but single quotes preferred\n'}
+[1.093610] (autonomous_control) StdoutLine: {'line': b'        super().__init__("topic_csv_logger")\n'}
+[1.093689] (autonomous_control) StdoutLine: {'line': b'                         ^\n'}
+[1.093777] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.093856] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/topic_csv_logger.py:21:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.093942] (autonomous_control) StdoutLine: {'line': b'            "csv_file_path",\n'}
+[1.094033] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.094119] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.094200] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/topic_csv_logger.py:22:13: Q000 Double quotes found but single quotes preferred\n'}
+[1.094281] (autonomous_control) StdoutLine: {'line': b'            "~/Study/Projects/Autonomous/ros2_ws/data/ros2_topic_data.csv",\n'}
+[1.094363] (autonomous_control) StdoutLine: {'line': b'            ^\n'}
+[1.094441] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.094524] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/topic_csv_logger.py:24:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.094612] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("discovery_period_s", 1.0)\n'}
+[1.094697] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.094787] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.094870] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/topic_csv_logger.py:25:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.094952] (autonomous_control) StdoutLine: {'line': b'        self.declare_parameter("flush_period_s", 1.0)\n'}
+[1.095038] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.095122] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.095204] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/topic_csv_logger.py:27:50: Q000 Double quotes found but single quotes preferred\n'}
+[1.095293] (autonomous_control) StdoutLine: {'line': b'        configured_path = str(self.get_parameter("csv_file_path").value)\n'}
+[1.095376] (autonomous_control) StdoutLine: {'line': b'                                                 ^\n'}
+[1.095462] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.095543] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/topic_csv_logger.py:35:50: Q000 Double quotes found but single quotes preferred\n'}
+[1.095636] (autonomous_control) StdoutLine: {'line': b'        self.csv_file = open(self.csv_file_path, "a", newline="", encoding="utf-8")\n'}
+[1.095724] (autonomous_control) StdoutLine: {'line': b'                                                 ^\n'}
+[1.095814] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.095899] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/topic_csv_logger.py:35:63: Q000 Double quotes found but single quotes preferred\n'}
+[1.095983] (autonomous_control) StdoutLine: {'line': b'        self.csv_file = open(self.csv_file_path, "a", newline="", encoding="utf-8")\n'}
+[1.096069] (autonomous_control) StdoutLine: {'line': b'                                                              ^\n'}
+[1.096172] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.096253] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/topic_csv_logger.py:35:76: Q000 Double quotes found but single quotes preferred\n'}
+[1.096340] (autonomous_control) StdoutLine: {'line': b'        self.csv_file = open(self.csv_file_path, "a", newline="", encoding="utf-8")\n'}
+[1.096424] (autonomous_control) StdoutLine: {'line': b'                                                                           ^\n'}
+[1.096509] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.096592] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/topic_csv_logger.py:39:18: Q000 Double quotes found but single quotes preferred\n'}
+[1.096676] (autonomous_control) StdoutLine: {'line': b'                ["received_at_utc", "topic", "message_type", "message_json"]\n'}
+[1.096768] (autonomous_control) StdoutLine: {'line': b'                 ^\n'}
+[1.096852] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.096933] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/topic_csv_logger.py:39:37: Q000 Double quotes found but single quotes preferred\n'}
+[1.097017] (autonomous_control) StdoutLine: {'line': b'                ["received_at_utc", "topic", "message_type", "message_json"]\n'}
+[1.097101] (autonomous_control) StdoutLine: {'line': b'                                    ^\n'}
+[1.097185] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.097268] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/topic_csv_logger.py:39:46: Q000 Double quotes found but single quotes preferred\n'}
+[1.097351] (autonomous_control) StdoutLine: {'line': b'                ["received_at_utc", "topic", "message_type", "message_json"]\n'}
+[1.097449] (autonomous_control) StdoutLine: {'line': b'                                             ^\n'}
+[1.097535] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.097618] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/topic_csv_logger.py:39:62: Q000 Double quotes found but single quotes preferred\n'}
+[1.097701] (autonomous_control) StdoutLine: {'line': b'                ["received_at_utc", "topic", "message_type", "message_json"]\n'}
+[1.097790] (autonomous_control) StdoutLine: {'line': b'                                                             ^\n'}
+[1.097874] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.097958] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/topic_csv_logger.py:44:52: Q000 Double quotes found but single quotes preferred\n'}
+[1.098042] (autonomous_control) StdoutLine: {'line': b'        period = max(0.1, float(self.get_parameter("discovery_period_s").value))\n'}
+[1.098125] (autonomous_control) StdoutLine: {'line': b'                                                   ^\n'}
+[1.098210] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.098295] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/topic_csv_logger.py:47:43: Q000 Double quotes found but single quotes preferred\n'}
+[1.098378] (autonomous_control) StdoutLine: {'line': b'            0.1, float(self.get_parameter("flush_period_s").value)\n'}
+[1.098465] (autonomous_control) StdoutLine: {'line': b'                                          ^\n'}
+[1.098550] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.098636] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/topic_csv_logger.py:51:32: Q000 Double quotes found but single quotes preferred\n'}
+[1.098723] (autonomous_control) StdoutLine: {'line': b'        self.get_logger().info(f"Recording discovered topics to {self.csv_file_path}")\n'}
+[1.098811] (autonomous_control) StdoutLine: {'line': b'                               ^\n'}
+[1.098899] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.098983] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/topic_csv_logger.py:60:37: Q000 Double quotes found but single quotes preferred\n'}
+[1.099069] (autonomous_control) StdoutLine: {'line': b'            self.get_logger().debug(f"Could not inspect QoS for {topic_name}: {error}")\n'}
+[1.099155] (autonomous_control) StdoutLine: {'line': b'                                    ^\n'}
+[1.099246] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.099331] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/topic_csv_logger.py:71:17: E731 do not assign a lambda expression, use a def\n'}
+[1.099420] (autonomous_control) StdoutLine: {'line': b'                callback = lambda message, topic=topic_name, type_name=message_type_name: (\n'}
+[1.099509] (autonomous_control) StdoutLine: {'line': b'                ^\n'}
+[1.099595] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.099682] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/topic_csv_logger.py:81:21: Q000 Double quotes found but single quotes preferred\n'}
+[1.099771] (autonomous_control) StdoutLine: {'line': b'                    f"Subscribed to {topic_name} ({message_type_name})"\n'}
+[1.099857] (autonomous_control) StdoutLine: {'line': b'                    ^\n'}
+[1.099940] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.100025] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/topic_csv_logger.py:85:21: Q000 Double quotes found but single quotes preferred\n'}
+[1.100108] (autonomous_control) StdoutLine: {'line': b'                    f"Could not subscribe to {topic_name} ({message_type_name}): "\n'}
+[1.100194] (autonomous_control) StdoutLine: {'line': b'                    ^\n'}
+[1.100277] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.100360] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/topic_csv_logger.py:86:21: Q000 Double quotes found but single quotes preferred\n'}
+[1.100446] (autonomous_control) StdoutLine: {'line': b'                    f"{error}"\n'}
+[1.100530] (autonomous_control) StdoutLine: {'line': b'                    ^\n'}
+[1.100614] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.100696] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/topic_csv_logger.py:93:29: Q000 Double quotes found but single quotes preferred\n'}
+[1.100792] (autonomous_control) StdoutLine: {'line': b'                separators=(",", ":"),\n'}
+[1.100877] (autonomous_control) StdoutLine: {'line': b'                            ^\n'}
+[1.100966] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.101049] (-) TimerEvent: {}
+[1.101069] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/topic_csv_logger.py:93:34: Q000 Double quotes found but single quotes preferred\n'}
+[1.101152] (autonomous_control) StdoutLine: {'line': b'                separators=(",", ":"),\n'}
+[1.101242] (autonomous_control) StdoutLine: {'line': b'                                 ^\n'}
+[1.101328] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.101416] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/topic_csv_logger.py:97:40: Q000 Double quotes found but single quotes preferred\n'}
+[1.101502] (autonomous_control) StdoutLine: {'line': b'            message_json = json.dumps({"serialization_error": str(error)})\n'}
+[1.101587] (autonomous_control) StdoutLine: {'line': b'                                       ^\n'}
+[1.101669] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.101770] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/topic_csv_logger.py:127:16: Q000 Double quotes found but single quotes preferred\n'}
+[1.101855] (autonomous_control) StdoutLine: {'line': b'if __name__ == "__main__":\n'}
+[1.101939] (autonomous_control) StdoutLine: {'line': b'               ^\n'}
+[1.102024] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.102103] (autonomous_control) StdoutLine: {'line': b'4     CNL100 Class definition does not have a new line.\n'}
+[1.102186] (autonomous_control) StdoutLine: {'line': b'3     D205 1 blank line required between summary line and description\n'}
+[1.102271] (autonomous_control) StdoutLine: {'line': b'2     D400 First line should end with a period\n'}
+[1.102352] (autonomous_control) StdoutLine: {'line': b'4     E731 do not assign a lambda expression, use a def\n'}
+[1.102439] (autonomous_control) StdoutLine: {'line': b"2     F401 'sys' imported but unused\n"}
+[1.102530] (autonomous_control) StdoutLine: {'line': b"11    I100 Import statements are in the wrong order. 'from nav_msgs.msg import Path' should be before 'from rclpy.node import Node'\n"}
+[1.102613] (autonomous_control) StdoutLine: {'line': b'1     I101 Imported names are in the wrong order. Should be Bool, Float32\n'}
+[1.102696] (autonomous_control) StdoutLine: {'line': b"1     I201 Missing newline between import groups. 'import pygame' is identified as Third Party and 'import sys' is identified as Stdlib.\n"}
+[1.102788] (autonomous_control) StdoutLine: {'line': b'259   Q000 Double quotes found but single quotes preferred\n'}
+[1.102871] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.102953] (autonomous_control) StdoutLine: {'line': b'14 files checked\n'}
+[1.103038] (autonomous_control) StdoutLine: {'line': b'287 errors\n'}
+[1.103119] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.103202] (autonomous_control) StdoutLine: {'line': b"'C'-type errors: 4\n"}
+[1.103282] (autonomous_control) StdoutLine: {'line': b"'D'-type errors: 5\n"}
+[1.103365] (autonomous_control) StdoutLine: {'line': b"'E'-type errors: 4\n"}
+[1.103444] (autonomous_control) StdoutLine: {'line': b"'F'-type errors: 2\n"}
+[1.103526] (autonomous_control) StdoutLine: {'line': b"'I'-type errors: 13\n"}
+[1.103609] (autonomous_control) StdoutLine: {'line': b"'Q'-type errors: 259\n"}
+[1.103689] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.103779] (autonomous_control) StdoutLine: {'line': b'Checked files:\n'}
+[1.103861] (autonomous_control) StdoutLine: {'line': b'\n'}
+[1.103944] (autonomous_control) StdoutLine: {'line': b'* ./setup.py\n'}
+[1.104028] (autonomous_control) StdoutLine: {'line': b'* ./test/test_copyright.py\n'}
+[1.104109] (autonomous_control) StdoutLine: {'line': b'* ./test/test_flake8.py\n'}
+[1.104191] (autonomous_control) StdoutLine: {'line': b'* ./test/test_pep257.py\n'}
+[1.104275] (autonomous_control) StdoutLine: {'line': b'* ./launch/autonomous_lane_pipeline.launch.py\n'}
+[1.104358] (autonomous_control) StdoutLine: {'line': b'* ./autonomous_control/topic_csv_logger.py\n'}
+[1.104439] (autonomous_control) StdoutLine: {'line': b'* ./autonomous_control/lane_manager.py\n'}
+[1.104524] (autonomous_control) StdoutLine: {'line': b'* ./autonomous_control/speed_control.py\n'}
+[1.104607] (autonomous_control) StdoutLine: {'line': b'* ./autonomous_control/pure_Pursuit.py\n'}
+[1.104689] (autonomous_control) StdoutLine: {'line': b'* ./autonomous_control/path_converter.py\n'}
+[1.104781] (autonomous_control) StdoutLine: {'line': b'* ./autonomous_control/obstacle_detector.py\n'}
+[1.104864] (autonomous_control) StdoutLine: {'line': b'* ./autonomous_control/__init__.py\n'}
+[1.104949] (autonomous_control) StdoutLine: {'line': b'* ./autonomous_control/leatherback_teleop_pygame.py\n'}
+[1.105032] (autonomous_control) StdoutLine: {'line': b'* ./autonomous_control/path_generator.py\n'}
+[1.105116] (autonomous_control) StdoutLine: {'line': b'_________________________________ test_pep257 __________________________________\n'}
+[1.105199] (autonomous_control) StdoutLine: {'line': b'test/test_pep257.py:23: in test_pep257\n'}
+[1.105295] (autonomous_control) StdoutLine: {'line': b"    assert rc == 0, 'Found code style errors / warnings'\n"}
+[1.105381] (autonomous_control) StdoutLine: {'line': b'E   AssertionError: Found code style errors / warnings\n'}
+[1.105467] (autonomous_control) StdoutLine: {'line': b'E   assert 1 == 0\n'}
+[1.105554] (autonomous_control) StdoutLine: {'line': b'----------------------------- Captured stdout call -----------------------------\n'}
+[1.105637] (autonomous_control) StdoutLine: {'line': b'checking ./autonomous_control/__init__.py\n'}
+[1.105731] (autonomous_control) StdoutLine: {'line': b'checking ./autonomous_control/lane_manager.py\n'}
+[1.105824] (autonomous_control) StdoutLine: {'line': b'checking ./autonomous_control/leatherback_teleop_pygame.py\n'}
+[1.105911] (autonomous_control) StdoutLine: {'line': b'checking ./autonomous_control/obstacle_detector.py\n'}
+[1.105992] (autonomous_control) StdoutLine: {'line': b'checking ./autonomous_control/path_converter.py\n'}
+[1.106082] (autonomous_control) StdoutLine: {'line': b'checking ./autonomous_control/path_generator.py\n'}
+[1.106166] (autonomous_control) StdoutLine: {'line': b'checking ./autonomous_control/pure_Pursuit.py\n'}
+[1.106251] (autonomous_control) StdoutLine: {'line': b'checking ./autonomous_control/speed_control.py\n'}
+[1.106333] (autonomous_control) StdoutLine: {'line': b'checking ./autonomous_control/topic_csv_logger.py\n'}
+[1.106422] (autonomous_control) StdoutLine: {'line': b'checking ./launch/autonomous_lane_pipeline.launch.py\n'}
+[1.106510] (autonomous_control) StdoutLine: {'line': b'checking ./setup.py\n'}
+[1.106598] (autonomous_control) StdoutLine: {'line': b'checking ./test/test_copyright.py\n'}
+[1.106680] (autonomous_control) StdoutLine: {'line': b'checking ./test/test_flake8.py\n'}
+[1.106774] (autonomous_control) StdoutLine: {'line': b'checking ./test/test_pep257.py\n'}
+[1.106859] (autonomous_control) StdoutLine: {'line': b'checking test/test_copyright.py\n'}
+[1.106944] (autonomous_control) StdoutLine: {'line': b'checking test/test_flake8.py\n'}
+[1.107027] (autonomous_control) StdoutLine: {'line': b'checking test/test_pep257.py\n'}
+[1.107107] (autonomous_control) StdoutLine: {'line': b'----------------------------- Captured stderr call -----------------------------\n'}
+[1.107191] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:2 at module level: D213: Multi-line docstring summary should start at the second line\n'}
+[1.107276] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:333 in public method `update_current_lane_from_paths`: D213: Multi-line docstring summary should start at the second line\n'}
+[1.107361] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:456 in public method `make_lane_change_path`: D213: Multi-line docstring summary should start at the second line\n'}
+[1.107446] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/lane_manager.py:560 in public method `make_escape_path_to_lane`: D213: Multi-line docstring summary should start at the second line\n'}
+[1.107536] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/path_converter.py:18 in public class `PathConverter`: D205: 1 blank line required between summary line and description (found 0)\n'}
+[1.107622] (autonomous_control) StdoutLine: {'line': b"./autonomous_control/path_converter.py:18 in public class `PathConverter`: D400: First line should end with a period (not 'k')\n"}
+[1.107705] (autonomous_control) StdoutLine: {'line': b"./autonomous_control/path_converter.py:18 in public class `PathConverter`: D415: First line should end with a period, question mark, or exclamation point (not 'k')\n"}
+[1.107799] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/path_converter.py:347 in public method `sample_path_every_distance`: D205: 1 blank line required between summary line and description (found 0)\n'}
+[1.107883] (autonomous_control) StdoutLine: {'line': b"./autonomous_control/path_converter.py:347 in public method `sample_path_every_distance`: D400: First line should end with a period (not 's')\n"}
+[1.107966] (autonomous_control) StdoutLine: {'line': b"./autonomous_control/path_converter.py:347 in public method `sample_path_every_distance`: D415: First line should end with a period, question mark, or exclamation point (not 's')\n"}
+[1.108051] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/path_generator.py:131 in public method `extract_paths`: D205: 1 blank line required between summary line and description (found 0)\n'}
+[1.108133] (autonomous_control) StdoutLine: {'line': b'./autonomous_control/pure_Pursuit.py:164 in public method `get_rear_axle_path_points`: D213: Multi-line docstring summary should start at the second line\n'}
+[1.108218] (autonomous_control) StdoutLine: {'line': b'12 errors\n'}
+[1.108302] (autonomous_control) StdoutLine: {'line': b'- generated xml file: /home/ibrahim-el-dawy/Study/Projects/Autonomous/ros2_ws/build/autonomous_control/pytest.xml -\n'}
+[1.108389] (autonomous_control) StdoutLine: {'line': b'=========================== short test summary info ============================\n'}
+[1.108474] (autonomous_control) StdoutLine: {'line': b'FAILED test/test_flake8.py::test_flake8 - AssertionError: Found 287 code styl...\n'}
+[1.108559] (autonomous_control) StdoutLine: {'line': b'FAILED test/test_pep257.py::test_pep257 - AssertionError: Found code style er...\n'}
+[1.108640] (autonomous_control) StdoutLine: {'line': b'========================= 2 failed, 1 skipped in 0.44s =========================\n'}
+[1.108733] (autonomous_control) CommandEnded: {'returncode': 1}
+[1.109154] (autonomous_control) TestFailure: {'identifier': 'autonomous_control'}
+[1.109185] (autonomous_control) JobEnded: {'identifier': 'autonomous_control', 'rc': 0}
+[1.109620] (-) EventReactorShutdown: {}
