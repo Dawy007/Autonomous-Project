@@ -1,0 +1,25 @@
+# ROS 2 build outputs & logs
+**/build/
+**/install/
+**/log/
+
+# ROS 2 bags & large binary archives
+*.mcap
+*.db3
+*.bag
+*.bag2
+*.7z
+**/*bag*/
+/leatherback_cam_15hz/
+
+# Exported data generated from bag recordings
+/ros2_ws/data/
+
+# Python & VS Code caches
+__pycache__/
+*.py[cod]
+**/.vscode/browse.vc.db*
+**/.vscode/ipch/
+
+# Isaac Sim temporary backups
+*.usd.backup
