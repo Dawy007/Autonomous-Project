@@ -758,18 +758,17 @@ class LaneManager(Node):
                     "Starting lane change LEFT -> RIGHT."
                 )
                 self.set_state(self.CHANGE_TO_RIGHT)
-            elif not left_ok:
-                self.get_logger().error(
-                    "LEFT lane path is invalid and no usable lane-change "
-                    "target is available. Stopping."
-                )
-                self.enter_emergency_stop()
             elif obstacle and not right_ok and not in_cooldown:
                 self.get_logger().error(
                     "Obstacle in LEFT lane and RIGHT target path is invalid. "
                     "Stopping."
                 )
                 self.enter_emergency_stop()
+            elif not left_ok:
+                self.get_logger().warning(
+                    "LEFT lane path temporarily unavailable; holding the "
+                    "last steering command while perception recovers."
+                )
 
         elif self.state == self.CHANGE_TO_RIGHT:
             # The source-lane path may disappear once the vehicle approaches
@@ -801,12 +800,17 @@ class LaneManager(Node):
                     "RIGHT -> LEFT using the available LEFT path."
                 )
                 self.set_state(self.CHANGE_TO_LEFT)
-            elif not right_ok:
+            elif obstacle and not left_ok and not in_cooldown:
                 self.get_logger().error(
-                    "RIGHT lane path is invalid and no usable left-lane "
-                    "avoidance path is available. Stopping."
+                    "Obstacle in RIGHT lane and LEFT target path is invalid. "
+                    "Stopping."
                 )
                 self.enter_emergency_stop()
+            elif not right_ok:
+                self.get_logger().warning(
+                    "RIGHT lane path temporarily unavailable; holding the "
+                    "last steering command while perception recovers."
+                )
 
         elif self.state == self.CHANGE_TO_LEFT:
             # The right/source path is allowed to be missing: the visible
