@@ -143,7 +143,7 @@ Visualization Manager:
     - Class: rviz_default_plugins/Odometry
       Enabled: true
       Keep: 1
-      Name: Isaac Odometry
+      Name: Estimated Odometry
       Position Tolerance: 0.1
       Angle Tolerance: 0.1
       Shape:
@@ -155,7 +155,7 @@ Visualization Manager:
         Head Radius: 0.04
         Value: Axes
       Topic:
-        Value: /odom
+        Value: /estimated_odom
         datatype: nav_msgs/msg/Odometry
         QoS:
           Depth: 10

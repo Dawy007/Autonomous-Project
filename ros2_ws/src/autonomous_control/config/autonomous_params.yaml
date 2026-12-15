@@ -37,8 +37,15 @@
   ros__parameters:
     # Vehicle odometry published by Isaac Sim (nav_msgs/msg/Odometry).
     # To use another topic, change ONLY this line.
-    # Used by: pure_pursuit (lookahead) and speed_controller (speed feedback).
-    odom_topic: /odom
+    # Isaac raw odometry is integrated by odom_pose_estimator. All downstream
+    # consumers use this estimated output topic.
+    odom_topic: /estimated_odom
+
+odom_pose_estimator:
+  ros__parameters:
+    input_odom_topic: /odom
+    estimated_odom_topic: /estimated_odom
+    maximum_integration_dt_s: 0.25
 
 
 # =============================================================================
@@ -299,7 +306,7 @@ speed_controller:
 
 vehicle_visualizer:
   ros__parameters:
-    odom_topic: /odom
+    odom_topic: /estimated_odom
     ackermann_topic: /ackermann_cmd
     obstacle_distance_topic: /obstacle_distance
     obstacle_topic: /obstacle_detected

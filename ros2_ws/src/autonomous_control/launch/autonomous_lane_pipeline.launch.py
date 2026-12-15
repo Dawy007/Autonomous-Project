@@ -24,6 +24,14 @@ def generate_launch_description():
     with open(model_file, encoding='utf-8') as model_stream:
         robot_description = model_stream.read()
 
+    odom_pose_estimator = Node(
+        package='autonomous_control',
+        executable='odom_pose_estimator',
+        name='odom_pose_estimator',
+        parameters=[params_file],
+        output='log',
+    )
+
     lane_preprocessing = Node(
         package='autonomous_perception',
         executable='lane_preprocessing',
@@ -114,6 +122,7 @@ def generate_launch_description():
     )
 
     return LaunchDescription([
+        odom_pose_estimator,
         robot_state_publisher,
         vehicle_visualizer,
         rviz,

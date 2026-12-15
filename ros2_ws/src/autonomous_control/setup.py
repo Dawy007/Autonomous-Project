@@ -45,6 +45,7 @@ setup(
             'leatherback_teleop = autonomous_control.leatherback_teleop:main',
             'leatherback_teleop_pygame = autonomous_control.leatherback_teleop_pygame:main',
             'obstacle_detector = autonomous_control.obstacle_detector:main',
+            'odom_pose_estimator = autonomous_control.odom_pose_estimator:main',
             'path_generator = autonomous_control.path_generator:main',
             'path_converter = autonomous_control.path_converter:main',
             'lane_manager = autonomous_control.lane_manager:main',
