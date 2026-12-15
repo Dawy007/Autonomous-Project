@@ -35,10 +35,11 @@ import rclpy
 from rclpy.node import Node
 
 from nav_msgs.msg import Path
-from geometry_msgs.msg import PointStamped
+from geometry_msgs.msg import Point, PointStamped
 from std_msgs.msg import Float32, String
 from nav_msgs.msg import Odometry
 from rclpy.qos import qos_profile_sensor_data
+from visualization_msgs.msg import Marker
 
 
 Point2D = Tuple[float, float]
@@ -60,6 +61,12 @@ class PurePursuit(Node):
         )
         self.declare_parameter(
             "status_topic", "/control/pure_pursuit_status"
+        )
+        self.declare_parameter(
+            "lookahead_marker_topic", "/visualization/lookahead"
+        )
+        self.declare_parameter(
+            "visualization_frame_id", "viz_base_link"
         )
 
         # Vehicle geometry and controller settings
@@ -88,6 +95,7 @@ class PurePursuit(Node):
         self.declare_parameter("expected_frame", "base_link")
         self.declare_parameter("minimum_path_poses", 2)
         self.declare_parameter("path_timeout_s", 0.5)
+        self.declare_parameter("path_hold_timeout_s", 1.0)
 
         get = lambda name: self.get_parameter(name).value
 
@@ -95,6 +103,8 @@ class PurePursuit(Node):
         self.steering_topic = str(get("steering_topic"))
         self.target_topic = str(get("target_topic"))
         self.status_topic = str(get("status_topic"))
+        self.lookahead_marker_topic = str(get("lookahead_marker_topic"))
+        self.visualization_frame_id = str(get("visualization_frame_id"))
 
         self.wheelbase = float(get("wheelbase_m"))
         self.rear_axle_offset = float(get("rear_axle_offset_m"))
@@ -110,6 +120,8 @@ class PurePursuit(Node):
         self.odom_timeout = max(0.0, float(get("odom_timeout_s")))
         self.current_speed = 0.0
         self.last_speed_time: Optional[float] = None
+        self.odom_frame_id = "odom"
+        self.odom_pose: Optional[Tuple[float, float, float, float]] = None
         self.active_lookahead = self.lookahead_distance
         self.max_steering_angle = abs(
             float(get("max_steering_angle_rad"))
@@ -132,6 +144,9 @@ class PurePursuit(Node):
             2, int(get("minimum_path_poses"))
         )
         self.path_timeout = max(0.0, float(get("path_timeout_s")))
+        self.path_hold_timeout = max(
+            0.0, float(get("path_hold_timeout_s"))
+        )
 
         if self.wheelbase <= 0.0:
             raise ValueError("wheelbase_m must be greater than zero")
@@ -150,6 +165,7 @@ class PurePursuit(Node):
 
         self.path: Optional[Path] = None
         self.last_path_time: Optional[float] = None
+        self.last_tracking_time: Optional[float] = None
         self.current_steering = 0.0
         self.last_control_time = self.get_clock().now()
 
@@ -175,6 +191,9 @@ class PurePursuit(Node):
         )
         self.status_pub = self.create_publisher(
             String, self.status_topic, 10
+        )
+        self.lookahead_marker_pub = self.create_publisher(
+            Marker, self.lookahead_marker_topic, 10
         )
 
         rate_hz = max(1.0, float(get("control_rate_hz")))
@@ -209,6 +228,26 @@ class PurePursuit(Node):
             return
         self.current_speed = speed
         self.last_speed_time = self.get_clock().now().nanoseconds * 1e-9
+
+        position = msg.pose.pose.position
+        orientation = msg.pose.pose.orientation
+        yaw = math.atan2(
+            2.0 * (
+                orientation.w * orientation.z
+                + orientation.x * orientation.y
+            ),
+            1.0 - 2.0 * (
+                orientation.y * orientation.y
+                + orientation.z * orientation.z
+            ),
+        )
+        self.odom_frame_id = msg.header.frame_id or "odom"
+        self.odom_pose = (
+            float(position.x),
+            float(position.y),
+            float(position.z),
+            yaw,
+        )
 
     def update_lookahead(self):
         """Set the lookahead distance from the measured (odometry) speed."""
@@ -385,6 +424,20 @@ class PurePursuit(Node):
         msg.data = float(steering)
         self.steering_pub.publish(msg)
 
+    def handle_invalid_path(self, status: str):
+        now = self.get_clock().now().nanoseconds * 1e-9
+        can_hold_last_command = (
+            self.last_tracking_time is not None
+            and now - self.last_tracking_time <= self.path_hold_timeout
+        )
+        if can_hold_last_command:
+            self.publish_steering(self.current_steering)
+            self.publish_status("TRACKING")
+            return
+
+        self.publish_steering(0.0)
+        self.publish_status(status)
+
     def publish_target(self, target: Point2D):
         """Publish target in the original center-origin path frame for RViz."""
         msg = PointStamped()
@@ -401,39 +454,83 @@ class PurePursuit(Node):
 
         self.target_pub.publish(msg)
 
+    def publish_lookahead_circle(self):
+        marker = Marker()
+        marker.header.frame_id = (
+            self.odom_frame_id
+            if self.odom_pose is not None
+            else self.visualization_frame_id
+        )
+        marker.header.stamp = self.get_clock().now().to_msg()
+        marker.frame_locked = self.odom_pose is None
+        marker.ns = "pure_pursuit"
+        marker.id = 0
+        marker.type = Marker.LINE_STRIP
+        marker.action = Marker.ADD
+        marker.pose.orientation.w = 1.0
+        marker.scale.x = 0.035
+        marker.color.r = 1.0
+        marker.color.g = 0.62
+        marker.color.b = 0.05
+        marker.color.a = 1.0
+
+        if self.odom_pose is None:
+            base_x = 0.0
+            base_y = 0.0
+            base_z = 0.0
+            base_yaw = 0.0
+        else:
+            base_x, base_y, base_z, base_yaw = self.odom_pose
+
+        yaw_cosine = math.cos(base_yaw)
+        yaw_sine = math.sin(base_yaw)
+
+        segments = 96
+        for index in range(segments + 1):
+            angle = 2.0 * math.pi * index / segments
+            local_x = (
+                -self.rear_axle_offset
+                + self.active_lookahead * math.cos(angle)
+            )
+            local_y = self.active_lookahead * math.sin(angle)
+            point = Point()
+            point.x = base_x + yaw_cosine * local_x - yaw_sine * local_y
+            point.y = base_y + yaw_sine * local_x + yaw_cosine * local_y
+            point.z = base_z + 0.025
+            marker.points.append(point)
+
+        self.lookahead_marker_pub.publish(marker)
+
     def control_loop(self):
         self.update_lookahead()
+        self.publish_lookahead_circle()
 
         if not self.path_is_fresh():
-            self.publish_steering(0.0)
-            self.publish_status("NO_FRESH_PATH")
+            self.handle_invalid_path("NO_FRESH_PATH")
             return
 
         if self.path.header.frame_id != self.expected_frame:
-            self.publish_steering(0.0)
-            self.publish_status(
+            self.handle_invalid_path(
                 f"INVALID_FRAME:{self.path.header.frame_id}"
             )
             return
 
         if len(self.path.poses) < self.minimum_path_poses:
-            self.publish_steering(0.0)
-            self.publish_status("EMPTY_OR_TOO_SHORT_PATH")
+            self.handle_invalid_path("EMPTY_OR_TOO_SHORT_PATH")
             return
 
         points = self.get_rear_axle_path_points()
         if len(points) < self.minimum_path_poses:
-            self.publish_steering(0.0)
-            self.publish_status("NO_VALID_FORWARD_POINTS")
+            self.handle_invalid_path("NO_VALID_FORWARD_POINTS")
             return
 
         target = self.find_lookahead_target(points)
         if target is None:
-            self.publish_steering(0.0)
-            self.publish_status("NO_LOOKAHEAD_TARGET")
+            self.handle_invalid_path("NO_LOOKAHEAD_TARGET")
             return
 
         requested_steering = self.calculate_steering(target)
+        self.last_tracking_time = self.get_clock().now().nanoseconds * 1e-9
         self.publish_steering(requested_steering)
         self.publish_target(target)
         self.publish_status("TRACKING")

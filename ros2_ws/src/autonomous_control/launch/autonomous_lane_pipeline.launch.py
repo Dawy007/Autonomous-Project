@@ -8,11 +8,21 @@ from launch_ros.actions import Node
 
 
 def generate_launch_description():
+    package_share = get_package_share_directory('autonomous_control')
     params_file = os.path.join(
-        get_package_share_directory('autonomous_control'),
+        package_share,
         'config',
         'autonomous_params.yaml',
     )
+    model_file = os.path.join(
+        package_share, 'urdf', 'visualization_car.urdf'
+    )
+    rviz_file = os.path.join(
+        package_share, 'rviz', 'autonomous_car.rviz'
+    )
+
+    with open(model_file, encoding='utf-8') as model_stream:
+        robot_description = model_stream.read()
 
     lane_preprocessing = Node(
         package='autonomous_perception',
@@ -77,7 +87,36 @@ def generate_launch_description():
         parameters=[params_file],
         output='log',
     )
+
+    vehicle_visualizer = Node(
+        package='autonomous_control',
+        executable='vehicle_visualizer',
+        name='vehicle_visualizer',
+        parameters=[params_file],
+        output='log',
+    )
+
+    robot_state_publisher = Node(
+        package='robot_state_publisher',
+        executable='robot_state_publisher',
+        name='visualization_robot_state_publisher',
+        parameters=[{'robot_description': robot_description}],
+        remappings=[('joint_states', '/visualization/joint_states')],
+        output='log',
+    )
+
+    rviz = Node(
+        package='rviz2',
+        executable='rviz2',
+        name='autonomous_vehicle_rviz',
+        arguments=['-d', rviz_file],
+        output='log',
+    )
+
     return LaunchDescription([
+        robot_state_publisher,
+        vehicle_visualizer,
+        rviz,
         lane_preprocessing,
         RegisterEventHandler(
             OnProcessStart(

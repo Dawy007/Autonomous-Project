@@ -1,0 +1,195 @@
+Panels:
+  - Class: rviz_common/Displays
+    Help Height: 78
+    Name: Displays
+    Property Tree Widget:
+      Expanded:
+        - /Global Options1
+        - /Grid1
+        - /Car Model1
+        - /Camera Boundaries and Centers1
+        - /Planner Paths1
+        - /Vehicle Telemetry and Obstacle1
+        - /Pure Pursuit Lookahead1
+      Splitter Ratio: 0.5
+    Tree Height: 600
+  - Class: rviz_common/Views
+    Name: Views
+    Expanded: true
+    Splitter Ratio: 0.5
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Alpha: 0.45
+      Cell Size: 0.25
+      Class: rviz_default_plugins/Grid
+      Color: 120; 130; 140
+      Enabled: true
+      Line Style:
+        Line Width: 0.03
+        Value: Lines
+      Name: Ground Grid
+      Normal Cell Count: 0
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0
+      Plane: XY
+      Plane Cell Count: 32
+      Reference Frame: <Fixed Frame>
+      Value: true
+    - Alpha: 1
+      Class: rviz_default_plugins/RobotModel
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+      Enabled: true
+      Name: Car Model
+      TF Prefix: ""
+      Update Interval: 0
+      Visual Enabled: true
+      Collision Enabled: false
+    - Class: rviz_default_plugins/TF
+      Enabled: false
+      Frame Timeout: 15
+      Marker Scale: 0.25
+      Name: TF Frames
+      Show Arrows: true
+      Show Axes: true
+      Show Names: false
+      Value: true
+    - Class: rviz_default_plugins/Marker
+      Enabled: true
+      Name: Odometry Points
+      Namespaces:
+        odom_trail: true
+      Topic:
+        Value: /visualization/odom_points
+        datatype: visualization_msgs/msg/Marker
+        QoS:
+          Depth: 10
+          Durability Policy: Volatile
+          History Policy: Keep Last
+          Reliability Policy: Reliable
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: Camera Boundaries and Centers
+      Namespaces:
+        camera_boundaries: true
+        camera_lane_centers: true
+      Topic:
+        Value: /visualization/camera_lanes
+        datatype: visualization_msgs/msg/MarkerArray
+        QoS:
+          Depth: 10
+          Durability Policy: Volatile
+          History Policy: Keep Last
+          Reliability Policy: Reliable
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: Planner Paths
+      Namespaces:
+        planner_paths: true
+      Topic:
+        Value: /visualization/planner_paths
+        datatype: visualization_msgs/msg/MarkerArray
+        QoS:
+          Depth: 10
+          Durability Policy: Volatile
+          History Policy: Keep Last
+          Reliability Policy: Reliable
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: Vehicle Telemetry and Obstacle
+      Namespaces:
+        vehicle_telemetry: true
+      Topic:
+        Value: /visualization/vehicle_state
+        datatype: visualization_msgs/msg/MarkerArray
+        QoS:
+          Depth: 10
+          Durability Policy: Volatile
+          History Policy: Keep Last
+          Reliability Policy: Reliable
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: Mapped Obstacles
+      Namespaces:
+        obstacle_map: true
+      Topic:
+        Value: /visualization/obstacle_map
+        datatype: visualization_msgs/msg/MarkerArray
+        QoS:
+          Depth: 10
+          Durability Policy: Volatile
+          History Policy: Keep Last
+          Reliability Policy: Reliable
+    - Class: rviz_default_plugins/Marker
+      Enabled: true
+      Name: Pure Pursuit Lookahead
+      Namespaces:
+        pure_pursuit: true
+      Topic:
+        Value: /visualization/lookahead
+        datatype: visualization_msgs/msg/Marker
+        QoS:
+          Depth: 10
+          Durability Policy: Volatile
+          History Policy: Keep Last
+          Reliability Policy: Reliable
+    - Class: rviz_default_plugins/Odometry
+      Enabled: true
+      Keep: 1
+      Name: Isaac Odometry
+      Position Tolerance: 0.1
+      Angle Tolerance: 0.1
+      Shape:
+        Axes Length: 0.25
+        Axes Radius: 0.025
+        Shaft Length: 0.25
+        Shaft Radius: 0.025
+        Head Length: 0.08
+        Head Radius: 0.04
+        Value: Axes
+      Topic:
+        Value: /odom
+        datatype: nav_msgs/msg/Odometry
+        QoS:
+          Depth: 10
+          Durability Policy: Volatile
+          History Policy: Keep Last
+          Reliability Policy: Best Effort
+  Enabled: true
+  Global Options:
+    Background Color: 35; 40; 45
+    Fixed Frame: odom
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/Interact
+      Hide Inactive Objects: true
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 5.0
+      Enable Stereo Rendering:
+        Stereo Eye Separation: 0.06
+        Stereo Focal Distance: 1
+        Swap Stereo Eyes: false
+        Value: false
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 0
+      Name: Orbit
+      Near Clip Distance: 0.01
+      Pitch: 0.85
+      Target Frame: viz_base_link
+      Yaw: 0.7
+    Saved: ~

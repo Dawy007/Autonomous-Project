@@ -20,6 +20,14 @@ setup(
             os.path.join('share', package_name, 'config'),
             ['config/autonomous_params.yaml'],
         ),
+        (
+            os.path.join('share', package_name, 'urdf'),
+            ['urdf/visualization_car.urdf'],
+        ),
+        (
+            os.path.join('share', package_name, 'rviz'),
+            ['rviz/autonomous_car.rviz'],
+        ),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
@@ -43,6 +51,7 @@ setup(
             'pure_pursuit = autonomous_control.pure_Pursuit:main',
             'speed_control = autonomous_control.speed_control:main',
             'topic_csv_logger = autonomous_control.topic_csv_logger:main',
+            'vehicle_visualizer = autonomous_control.vehicle_visualizer:main',
         ],
     },
 )

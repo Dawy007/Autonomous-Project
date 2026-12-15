@@ -134,6 +134,9 @@ path_converter:
     roi_top_ratio: 0.52          # must match: lane_preprocessing
     roi_bottom_ratio: 0.98       # must match: lane_preprocessing
     frame_id: base_link
+    visualization_frame_id: viz_base_link
+    boundaries_topic: /lane_perception/boundaries
+    lane_markers_topic: /visualization/camera_lanes
 
     # ---- Camera intrinsics (reference image size and lens) -----------------
     calibration_image_width: 1920
@@ -150,6 +153,8 @@ path_converter:
     # ---- Usable distance range [m] -----------------------------------------
     minimum_forward_distance: 0.05
     maximum_forward_distance: 15.0
+    path_backward_extension_m: 0.45
+    path_extension_point_spacing_m: 0.05
 
     # ---- Visualization -----------------------------------------------------
     sample_spacing_m: 0.20
@@ -220,6 +225,8 @@ pure_pursuit:
     steering_topic: /control/steering_angle            # output -> speed_controller
     target_topic: /control/pure_pursuit_target         # output (for RViz)
     status_topic: /control/pure_pursuit_status         # output -> speed_controller
+    lookahead_marker_topic: /visualization/lookahead
+    visualization_frame_id: viz_base_link
 
     # ---- Vehicle geometry [m] ----------------------------------------------
     wheelbase_m: 0.23
@@ -243,6 +250,7 @@ pure_pursuit:
     # ---- Internals ---------------------------------------------------------
     control_rate_hz: 20.0
     path_timeout_s: 0.5
+    path_hold_timeout_s: 9.0
     expected_frame: base_link               # must match: lane_manager
     minimum_path_poses: 2
     minimum_forward_distance_m: 0.0
@@ -288,6 +296,31 @@ speed_controller:
 
     # ---- Internals ---------------------------------------------------------
     control_rate_hz: 20.0
+
+vehicle_visualizer:
+  ros__parameters:
+    odom_topic: /odom
+    ackermann_topic: /ackermann_cmd
+    obstacle_distance_topic: /obstacle_distance
+    obstacle_topic: /obstacle_detected
+    obstacle_threshold_m: 1.5
+    obstacle_sensor_forward_offset_m: 0.185819
+    obstacle_sensor_lateral_offset_m: 0.000191
+    obstacle_minimum_readings: 3
+    obstacle_merge_radius_m: 0.35
+    obstacle_radius_m: 0.15
+    obstacle_height_m: 0.30
+    obstacle_ground_z_m: 0.0
+    obstacle_map_file_path: '~/Study/Projects/Autonomous/Autonomous-Project/ros2_ws/data/obstacle_map.json'
+    clear_obstacle_map_on_start: true
+    obstacle_map_topic: /visualization/obstacle_map
+    wheelbase_m: 0.23
+    track_width_m: 0.18824
+    wheel_radius_m: 0.025
+    visualization_frame: viz_base_link
+    joint_states_topic: /visualization/joint_states
+    vehicle_markers_topic: /visualization/vehicle_state
+    planner_markers_topic: /visualization/planner_paths
 
 
 # =============================================================================

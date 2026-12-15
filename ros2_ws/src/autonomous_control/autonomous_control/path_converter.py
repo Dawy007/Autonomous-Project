@@ -11,7 +11,8 @@ from cv_bridge import CvBridge
 from std_msgs.msg import Float32MultiArray
 from sensor_msgs.msg import Image
 from nav_msgs.msg import Path
-from geometry_msgs.msg import PoseStamped
+from geometry_msgs.msg import Point, PoseStamped
+from visualization_msgs.msg import Marker, MarkerArray
 
 
 class PathConverter(Node):
@@ -50,6 +51,7 @@ class PathConverter(Node):
         self.declare_parameter('roi_top_ratio', 0.52)
         self.declare_parameter('roi_bottom_ratio', 0.98)
         self.declare_parameter('frame_id', 'base_link')
+        self.declare_parameter('visualization_frame_id', 'viz_base_link')
 
         # Reference render-product dimensions used to calculate intrinsics.
         self.declare_parameter('calibration_image_width', 1920)
@@ -66,6 +68,8 @@ class PathConverter(Node):
 
         self.declare_parameter('minimum_forward_distance', 0.05)
         self.declare_parameter('maximum_forward_distance', 15.0)
+        self.declare_parameter('path_backward_extension_m', 0.45)
+        self.declare_parameter('path_extension_point_spacing_m', 0.05)
 
         # Visualization.
         self.declare_parameter('sample_spacing_m', 0.20)
@@ -81,6 +85,12 @@ class PathConverter(Node):
         self.declare_parameter(
             'path_distance_image_topic',
             '/lane_planning/path_distance_image',
+        )
+        self.declare_parameter(
+            'boundaries_topic', '/lane_perception/boundaries'
+        )
+        self.declare_parameter(
+            'lane_markers_topic', '/visualization/camera_lanes'
         )
 
         self.image_paths_topic = str(
@@ -105,6 +115,15 @@ class PathConverter(Node):
             self.get_parameter('roi_bottom_ratio').value
         )
         self.frame_id = str(self.get_parameter('frame_id').value)
+        self.visualization_frame_id = str(
+            self.get_parameter('visualization_frame_id').value
+        )
+        self.boundaries_topic = str(
+            self.get_parameter('boundaries_topic').value
+        )
+        self.lane_markers_topic = str(
+            self.get_parameter('lane_markers_topic').value
+        )
 
         self.calibration_width = int(
             self.get_parameter('calibration_image_width').value
@@ -135,6 +154,16 @@ class PathConverter(Node):
         )
         self.max_forward = float(
             self.get_parameter('maximum_forward_distance').value
+        )
+        self.path_backward_extension = max(
+            0.0,
+            float(self.get_parameter('path_backward_extension_m').value),
+        )
+        self.path_extension_point_spacing = max(
+            0.01,
+            float(
+                self.get_parameter('path_extension_point_spacing_m').value
+            ),
         )
 
         self.sample_spacing = float(
@@ -186,6 +215,7 @@ class PathConverter(Node):
 
         self.bridge = CvBridge()
         self.latest_camera_image = None
+        self.latest_boundary_data = None
         self.latest_left_path = None
         self.latest_right_path = None
         self.left_valid = False
@@ -213,6 +243,15 @@ class PathConverter(Node):
         )
         self.visualization_pub = self.create_publisher(
             Image, self.path_distance_image_topic, 5
+        )
+        self.lane_markers_pub = self.create_publisher(
+            MarkerArray, self.lane_markers_topic, 10
+        )
+        self.boundaries_sub = self.create_subscription(
+            Float32MultiArray,
+            self.boundaries_topic,
+            self.boundaries_callback,
+            10,
         )
 
         self.get_logger().info('Path Converter initialized.')
@@ -253,6 +292,87 @@ class PathConverter(Node):
         self.roi_top = int(height * self.roi_top_ratio)
         self.roi_bottom = int(height * self.roi_bottom_ratio)
         self.roi_height = self.roi_bottom - self.roi_top
+
+    def boundaries_callback(self, msg):
+        if len(msg.data) != 21:
+            return
+        self.latest_boundary_data = np.asarray(msg.data, dtype=np.float64)
+        self.publish_lane_markers()
+
+    def publish_lane_markers(self):
+        data = self.latest_boundary_data
+        if data is None:
+            return
+
+        marker_specs = []
+        boundary_colors = (
+            (1.0, 0.25, 0.18),
+            (1.0, 0.78, 0.12),
+            (0.18, 0.62, 1.0),
+        )
+        for index, name in enumerate(('B1', 'B2', 'B3')):
+            marker_specs.append((
+                index,
+                'camera_boundaries',
+                name,
+                data[index] >= 0.5,
+                data[6 + 3 * index:9 + 3 * index],
+                0.012,
+                boundary_colors[index],
+            ))
+
+        marker_specs.extend((
+            (
+                0,
+                'camera_lane_centers',
+                'left center',
+                data[0] >= 0.5 and data[1] >= 0.5,
+                data[15:18],
+                0.03,
+                (0.15, 1.0, 0.35),
+            ),
+            (
+                1,
+                'camera_lane_centers',
+                'right center',
+                data[1] >= 0.5 and data[2] >= 0.5,
+                data[18:21],
+                0.03,
+                (1.0, 0.22, 0.82),
+            ),
+        ))
+
+        marker_array = MarkerArray()
+        for marker_id, namespace, label, valid, coefficients, line_width, color in marker_specs:
+            marker = Marker()
+            marker.header.frame_id = self.visualization_frame_id
+            marker.header.stamp = self.get_clock().now().to_msg()
+            marker.ns = namespace
+            marker.id = marker_id
+            marker.type = Marker.LINE_STRIP
+            marker.action = Marker.ADD if valid else Marker.DELETE
+            marker.pose.orientation.w = 1.0
+            marker.scale.x = line_width
+            marker.color.r, marker.color.g, marker.color.b = color
+            marker.color.a = 1.0
+            marker.text = label
+
+            if valid and np.all(np.isfinite(coefficients)):
+                for y_normalized in np.linspace(0.0, 1.0, self.n):
+                    u = float(np.polyval(coefficients, y_normalized))
+                    point_xy = self.image_point_to_vehicle(u, y_normalized)
+                    if point_xy is None:
+                        continue
+                    point = Point()
+                    point.x, point.y = point_xy
+                    point.z = 0.015
+                    marker.points.append(point)
+
+            if len(marker.points) < 2:
+                marker.action = Marker.DELETE
+            marker_array.markers.append(marker)
+
+        self.lane_markers_pub.publish(marker_array)
 
     def image_point_to_vehicle(self, u, y_normalized):
         """Project a ground pixel into the vehicle frame."""
@@ -340,8 +460,43 @@ class PathConverter(Node):
 
         if len(result.poses) < 2:
             result.poses.clear()
+        elif self.path_backward_extension > 0.0:
+            result.poses = self.extend_path_backwards(result.poses)
 
         return result
+
+    def extend_path_backwards(self, poses):
+        """Extrapolate the near path tangent behind the closest camera point."""
+        nearest = poses[0].pose.position
+        next_point = poses[1].pose.position
+        tangent_x = float(next_point.x - nearest.x)
+        tangent_y = float(next_point.y - nearest.y)
+        tangent_length = math.hypot(tangent_x, tangent_y)
+        if tangent_length <= 1e-6:
+            return poses
+
+        tangent_x /= tangent_length
+        tangent_y /= tangent_length
+        sample_count = int(math.ceil(
+            self.path_backward_extension
+            / self.path_extension_point_spacing
+        ))
+        extended_poses = []
+
+        for sample_index in range(sample_count, 0, -1):
+            distance = min(
+                sample_index * self.path_extension_point_spacing,
+                self.path_backward_extension,
+            )
+            pose = PoseStamped()
+            pose.header = poses[0].header
+            pose.pose.position.x = nearest.x - tangent_x * distance
+            pose.pose.position.y = nearest.y - tangent_y * distance
+            pose.pose.position.z = nearest.z
+            pose.pose.orientation = poses[0].pose.orientation
+            extended_poses.append(pose)
+
+        return extended_poses + poses
 
     def sample_path_every_distance(self, path_msg):
         """
