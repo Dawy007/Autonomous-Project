@@ -8,7 +8,7 @@ import os
 
 import rclpy
 from rclpy.node import Node
-from rclpy.qos import QoSProfile
+from rclpy.qos import QoSProfile, QoSReliabilityPolicy
 from rosidl_runtime_py.convert import message_to_ordereddict
 from rosidl_runtime_py.utilities import get_message
 
@@ -19,13 +19,20 @@ class TopicCsvLogger(Node):
 
         self.declare_parameter(
             "csv_file_path",
-            "~/Study/Projects/Autonomous/ros2_ws/data/ros2_topic_data.csv",
+            "~/Study/Projects/Autonomous/Autonomous-Project/ros2_ws/data/ros2_topic_data.csv",
         )
+        self.declare_parameter("excluded_topic_prefixes", ["/camera/"])
         self.declare_parameter("discovery_period_s", 1.0)
         self.declare_parameter("flush_period_s", 1.0)
 
         configured_path = str(self.get_parameter("csv_file_path").value)
         self.csv_file_path = os.path.abspath(os.path.expanduser(configured_path))
+        self.excluded_topic_prefixes = tuple(
+            str(prefix)
+            for prefix in self.get_parameter(
+                "excluded_topic_prefixes"
+            ).value
+        )
         os.makedirs(os.path.dirname(self.csv_file_path), exist_ok=True)
 
         file_exists = (
@@ -50,22 +57,30 @@ class TopicCsvLogger(Node):
         self.discover_topics()
         self.get_logger().info(f"Recording discovered topics to {self.csv_file_path}")
 
-    def publisher_qos(self, topic_name):
-        """Match the first publisher's offered QoS, including sensor best effort."""
-        try:
-            publishers = self.get_publishers_info_by_topic(topic_name)
-            if publishers:
-                return publishers[0].qos_profile
-        except Exception as error:  # graph may change during discovery
-            self.get_logger().debug(f"Could not inspect QoS for {topic_name}: {error}")
-        return QoSProfile(depth=10)
+    @staticmethod
+    def subscription_qos():
+        """Best effort is compatible with both reliable and sensor publishers."""
+        return QoSProfile(
+            depth=10,
+            reliability=QoSReliabilityPolicy.BEST_EFFORT,
+        )
 
     def discover_topics(self):
         for topic_name, message_types in self.get_topic_names_and_types():
-            if topic_name in self.topic_subscriptions or not message_types:
+            if (
+                topic_name in self.topic_subscriptions
+                or not message_types
+                or topic_name.startswith(self.excluded_topic_prefixes)
+            ):
                 continue
 
             message_type_name = message_types[0]
+            if message_type_name in (
+                "sensor_msgs/msg/Image",
+                "sensor_msgs/msg/CompressedImage",
+            ):
+                continue
+
             try:
                 message_class = get_message(message_type_name)
                 callback = lambda message, topic=topic_name, type_name=message_type_name: (
@@ -75,7 +90,7 @@ class TopicCsvLogger(Node):
                     message_class,
                     topic_name,
                     callback,
-                    self.publisher_qos(topic_name),
+                    self.subscription_qos(),
                 )
                 self.get_logger().info(
                     f"Subscribed to {topic_name} ({message_type_name})"

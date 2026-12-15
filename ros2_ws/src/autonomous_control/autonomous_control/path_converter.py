@@ -55,14 +55,14 @@ class PathConverter(Node):
         self.declare_parameter('calibration_image_width', 1920)
         self.declare_parameter('calibration_image_height', 1080)
 
-        self.declare_parameter('focal_length_mm', 11.02)
-        self.declare_parameter('horizontal_aperture_mm', 20.955)
-        self.declare_parameter('vertical_aperture_mm', 11.787)
+        self.declare_parameter('focal_length_mm', 2.8)
+        self.declare_parameter('horizontal_aperture_mm', 4.8)
+        self.declare_parameter('vertical_aperture_mm', 2.7)
 
-        # Camera position relative to vehicle center, in meters.
-        self.declare_parameter('camera_forward_offset', 0.132)
+        # Camera position relative to base_link, in meters.
+        self.declare_parameter('camera_forward_offset', 0.20752)
         self.declare_parameter('camera_lateral_offset', 0.0)
-        self.declare_parameter('camera_height', 0.195)
+        self.declare_parameter('camera_height', 0.2)
 
         self.declare_parameter('minimum_forward_distance', 0.05)
         self.declare_parameter('maximum_forward_distance', 15.0)

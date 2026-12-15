@@ -6,8 +6,9 @@ Coordinate assumptions:
   - Incoming Path points are expressed relative to the geometric center
     of the vehicle, halfway between the front and rear axles.
   - +X is forward, +Y is left.
-  - Wheelbase = 0.32 m.
-  - Rear axle is 0.16 m behind the vehicle-center origin.
+    - Wheelbase = 0.23 m.
+    - Rear axle is 0.115 m behind the vehicle-center origin.
+    - Track width = 0.18824 m.
 
 Input:
   /lane_planning/selected_path (nav_msgs/Path)
@@ -62,8 +63,9 @@ class PurePursuit(Node):
         )
 
         # Vehicle geometry and controller settings
-        self.declare_parameter("wheelbase_m", 0.32)
-        self.declare_parameter("rear_axle_offset_m", 0.16)
+        self.declare_parameter("wheelbase_m", 0.23)
+        self.declare_parameter("rear_axle_offset_m", 0.115)
+        self.declare_parameter("track_width_m", 0.18824)
         self.declare_parameter("lookahead_distance_m", 0.8)
         # Speed-adaptive lookahead:
         #   Ld = clamp(min + gain * |speed|, min, max)
@@ -96,6 +98,7 @@ class PurePursuit(Node):
 
         self.wheelbase = float(get("wheelbase_m"))
         self.rear_axle_offset = float(get("rear_axle_offset_m"))
+        self.track_width = float(get("track_width_m"))
         self.lookahead_distance = float(get("lookahead_distance_m"))
         self.adaptive_lookahead = bool(get("adaptive_lookahead_enabled"))
         self.odom_topic = str(get("odom_topic"))
@@ -132,6 +135,8 @@ class PurePursuit(Node):
 
         if self.wheelbase <= 0.0:
             raise ValueError("wheelbase_m must be greater than zero")
+        if self.track_width <= 0.0:
+            raise ValueError("track_width_m must be greater than zero")
         if self.lookahead_distance <= 0.0:
             raise ValueError("lookahead_distance_m must be greater than zero")
         if self.lookahead_min <= 0.0 or self.lookahead_max < self.lookahead_min:
@@ -179,6 +184,7 @@ class PurePursuit(Node):
             "Pure Pursuit started: "
             f"wheelbase={self.wheelbase:.3f} m, "
             f"rear axle offset={self.rear_axle_offset:.3f} m, "
+            f"track width={self.track_width:.5f} m, "
             f"lookahead={self.lookahead_distance:.3f} m, "
             f"max steering={self.max_steering_angle:.4f} rad, "
             f"max steering rate={self.max_steering_rate:.3f} rad/s."
@@ -235,10 +241,9 @@ class PurePursuit(Node):
     def get_rear_axle_path_points(self) -> List[Point2D]:
         """Convert center-origin path points to rear-axle coordinates.
 
-        A rear axle 0.16 m behind the center means the rear-axle origin,
-        expressed in center coordinates, is (-0.16, 0). Therefore a target
-        point transforms to rear-axle coordinates as:
-            x_rear = x_center + 0.16
+        The rear-axle origin is (-rear_axle_offset, 0) in center coordinates.
+        Therefore a target point transforms to rear-axle coordinates as:
+            x_rear = x_center + rear_axle_offset
             y_rear = y_center
         """
         points: List[Point2D] = []

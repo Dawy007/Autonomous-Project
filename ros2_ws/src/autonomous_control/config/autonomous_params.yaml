@@ -138,14 +138,14 @@ path_converter:
     # ---- Camera intrinsics (reference image size and lens) -----------------
     calibration_image_width: 1920
     calibration_image_height: 1080
-    focal_length_mm: 11.02
-    horizontal_aperture_mm: 20.955
-    vertical_aperture_mm: 11.787
+    focal_length_mm: 2.8
+    horizontal_aperture_mm: 4.8
+    vertical_aperture_mm: 2.7
 
-    # ---- Camera pose relative to the vehicle center [m] --------------------
-    camera_forward_offset: 0.132
+    # ---- Camera pose relative to base_link [m] -----------------------------
+    camera_forward_offset: 0.20752
     camera_lateral_offset: 0.0
-    camera_height: 0.195
+    camera_height: 0.2
 
     # ---- Usable distance range [m] -----------------------------------------
     minimum_forward_distance: 0.05
@@ -168,7 +168,7 @@ obstacle_detector:
     obstacle_topic: /obstacle_detected     # output (must match: lane_manager)
 
     # ---- Tuning ------------------------------------------------------------
-    obstacle_threshold: 3.0       # [m] closer than this = obstacle
+    obstacle_threshold: 2.0       # [m] closer than this = obstacle
     no_return_distance_m: 0.02    # [m] readings <= this mean "no echo" = clear
     sensor_timeout: 0.5           # [s] no data for this long = sensor fault
     check_period_s: 0.02          # [s] timeout check period
@@ -222,8 +222,9 @@ pure_pursuit:
     status_topic: /control/pure_pursuit_status         # output -> speed_controller
 
     # ---- Vehicle geometry [m] ----------------------------------------------
-    wheelbase_m: 0.32
-    rear_axle_offset_m: 0.16
+    wheelbase_m: 0.23
+    rear_axle_offset_m: 0.115
+    track_width_m: 0.18824
 
     # ---- Steering limits ---------------------------------------------------
     max_steering_angle_rad: 0.5235987756    # 30 deg; must match: speed_controller
@@ -233,9 +234,9 @@ pure_pursuit:
     # adaptive ON : Ld = clamp(lookahead_min + gain * measured_speed, min, max)
     # adaptive OFF: Ld = lookahead_distance_m
     adaptive_lookahead_enabled: true
-    lookahead_distance_m: 0.8               # fixed value (adaptive OFF)
-    lookahead_min_m: 0.5
-    lookahead_max_m: 1.2
+    lookahead_distance_m: 1.2              # fixed value (adaptive OFF)
+    lookahead_min_m: 1.0
+    lookahead_max_m: 2.0
     lookahead_speed_gain_s: 0.5             # [m per m/s]
     odom_timeout_s: 0.5                     # stale odometry -> shortest lookahead
 
@@ -258,10 +259,10 @@ speed_controller:
     ackermann_topic: /ackermann_cmd                           # output (ONLY autonomous publisher)
 
     # ---- Speed profile [m/s] -----------------------------------------------
-    max_speed_mps: 2.0
-    min_turn_speed_mps: 1.0
-    lane_change_speed_mps: 1.0
-    steering_slowdown_gain: 0.65            # 0 = no slowdown, 1 = full
+    max_speed_mps: 0.8
+    min_turn_speed_mps: 0.8
+    lane_change_speed_mps: 0.8
+    steering_slowdown_gain: 0.0
     max_steering_angle_rad: 0.5235987756    # must match: pure_pursuit
 
     # ---- Ramps (smooth speed setpoint) -------------------------------------
@@ -278,7 +279,7 @@ speed_controller:
     speed_kp: 0.5                           # proportional gain
     speed_ki: 0.3                           # integral gain
     speed_integral_limit_mps: 0.3           # anti-windup limit
-    speed_command_headroom_mps: 0.2         # command may exceed max_speed by this
+    speed_command_headroom_mps: 0.0         # keep command within max_speed
 
     # ---- Safety timeouts [s] -----------------------------------------------
     steering_timeout_s: 0.5
@@ -294,7 +295,8 @@ speed_controller:
 # =============================================================================
 topic_csv_logger:
   ros__parameters:
-    csv_file_path: '~/Study/Projects/Autonomous/ros2_ws/data/ros2_topic_data.csv'
+    csv_file_path: '~/Study/Projects/Autonomous/Autonomous-Project/ros2_ws/data/ros2_topic_data.csv'
+    excluded_topic_prefixes: ['/camera/']
     discovery_period_s: 1.0
     flush_period_s: 1.0
 
