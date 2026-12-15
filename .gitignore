@@ -15,3 +15,12 @@ __pycache__/
 
 # Isaac Sim temporary backups
 *.usd.backup
+
+# Generated ROS 2 workspace artifacts
+**/build/
+**/install/
+**/log/
+**/data/*.csv
+
+# Commit the unpacked URDF assets, not the archive
+/RC_Car_Assembly_ultrasonic_camera_URDF.zip

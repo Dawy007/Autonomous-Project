@@ -1,3 +1,0 @@
-[console_scripts]
-camera_viewer = autonomous_perception.camera_viewer:main
-lane_preprocessing = autonomous_perception.lane_preprocessing:main

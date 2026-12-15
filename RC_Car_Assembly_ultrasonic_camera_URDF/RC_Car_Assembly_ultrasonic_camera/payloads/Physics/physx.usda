@@ -1,0 +1,76 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.1.2"
+    }
+    defaultPrim = "RC_Car_Assembly_ultrasonic_camera"
+    doc = """Generated from Composed Stage of root layer /tmp/tmpz7rqvd3a/RC_Car_Assembly_ultrasonic_camera.usdc
+
+
+Generated from Composed Stage of root layer /tmp/urdf_import_RC_Car_Assembly_ultrasonic_camera_o7ib5n3i/usdex_RC_Car_Assembly_ultrasonic_camera/RC_Car_Assembly_ultrasonic_camera.usdc
+
+
+Generated from Composed Stage of root layer /tmp/urdf_import_RC_Car_Assembly_ultrasonic_camera_o7ib5n3i/temp_RC_Car_Assembly_ultrasonic_camera/RC_Car_Assembly_ultrasonic_camera.usd
+
+
+Generated from Composed Stage of root layer /home/ibrahim-el-dawy/Study/Projects/Autonomous/Autonomous-Project/RC_Car_Assembly_ultrasonic_camera_URDF/RC_Car_Assembly_ultrasonic_camera/payloads/base.usd
+"""
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    subLayers = [
+        @./physics.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "RC_Car_Assembly_ultrasonic_camera"
+{
+    over "Physics"
+    {
+        over "front_left_wheel_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+        }
+
+        over "front_right_wheel_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+        }
+
+        over "rear_left_wheel_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+        }
+
+        over "rear_right_wheel_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+        }
+
+        over "ultrasonic_height_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:maxJointVelocity = 11.459156
+        }
+
+        over "webcam_height_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:maxJointVelocity = 11.459156
+        }
+
+        over "webcam_tilt_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:maxJointVelocity = 57.29578
+        }
+    }
+}
+

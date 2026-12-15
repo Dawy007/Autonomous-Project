@@ -18,7 +18,7 @@ class ObstacleDetector(Node):
     def __init__(self):
         super().__init__("obstacle_detector")
 
-        self.declare_parameter("obstacle_threshold", 2.0)
+        self.declare_parameter("obstacle_threshold", 1.5)
         self.declare_parameter("sensor_timeout", 0.5)
         self.declare_parameter("distance_topic", "/obstacle_distance")
         self.declare_parameter("obstacle_topic", "/obstacle_detected")

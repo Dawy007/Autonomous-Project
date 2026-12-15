@@ -1,0 +1,244 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.1.2"
+    }
+    defaultPrim = "RC_Car_Assembly_ultrasonic_camera"
+    doc = """Generated from Composed Stage of root layer /tmp/tmpkrxjdr8l/RC_Car_Assembly_ultrasonic_camera.usdc
+
+
+Generated from Composed Stage of root layer /tmp/urdf_import_RC_Car_Assembly_ultrasonic_camera_tbtadvfe/usdex_RC_Car_Assembly_ultrasonic_camera/RC_Car_Assembly_ultrasonic_camera.usdc
+
+
+Generated from Composed Stage of root layer /tmp/urdf_import_RC_Car_Assembly_ultrasonic_camera_tbtadvfe/temp_RC_Car_Assembly_ultrasonic_camera/RC_Car_Assembly_ultrasonic_camera.usd
+
+
+Generated from Composed Stage of root layer /home/ibrahim-el-dawy/Study/Projects/Autonomous/Autonomous-Project/RC_Car_Assembly_ultrasonic_camera_URDF/RC_Car_Assembly_ultrasonic_camera_1/payloads/base.usd
+"""
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+over "RC_Car_Assembly_ultrasonic_camera"
+{
+    over "Geometry"
+    {
+        over "base_link" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsArticulationRootAPI", "NewtonArticulationRootAPI", "PhysicsMassAPI"]
+        )
+        {
+            bool newton:selfCollisionEnabled = 0
+            point3f physics:centerOfMass = (0, 0, 0)
+            float3 physics:diagonalInertia = (0.00705667, 0.01068167, 0.01532167)
+            float physics:mass = 1.45
+            quatf physics:principalAxes = (1, 0, 0, 0)
+
+            over "front_left_wheel_link" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.00002871, 0.00002871, 0.00005009)
+                float physics:mass = 0.065
+                quatf physics:principalAxes = (0.70710677, 0.70710677, 0, 0)
+            }
+
+            over "front_right_wheel_link" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.00002871, 0.00002871, 0.00005009)
+                float physics:mass = 0.065
+                quatf physics:principalAxes = (0.70710677, 0.70710677, 0, 0)
+            }
+
+            over "rear_left_wheel_link" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.00002871, 0.00002871, 0.00005009)
+                float physics:mass = 0.065
+                quatf physics:principalAxes = (0.70710677, 0.70710677, 0, 0)
+            }
+
+            over "rear_right_wheel_link" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.00002871, 0.00002871, 0.00005009)
+                float physics:mass = 0.065
+                quatf physics:principalAxes = (0.70710677, 0.70710677, 0, 0)
+            }
+
+            over "ultrasonic_yoke_link" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.00000788, 0.00000986, 0.00001379)
+                float physics:mass = 0.035
+                quatf physics:principalAxes = (6.123234e-17, 0.70710677, 0.70710677, 0)
+            }
+
+            over "webcam_slider_link" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.00000454, 0.00000594, 0.00000594)
+                float physics:mass = 0.025
+                quatf physics:principalAxes = (0.5, 0.5, 0.5, 0.5)
+
+                over "webcam_tilt_link" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0, 0, 0)
+                    float3 physics:diagonalInertia = (0.00007544, 0.00009262, 0.00011106)
+                    float physics:mass = 0.095
+                    quatf physics:principalAxes = (1, 0, 0, 0)
+                }
+            }
+        }
+    }
+
+    over "Physics"
+    {
+        def PhysicsRevoluteJoint "front_left_wheel_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            prepend rel physics:body0 = </RC_Car_Assembly_ultrasonic_camera/Geometry/base_link>
+            custom rel physics:body1
+            prepend rel physics:body1 = </RC_Car_Assembly_ultrasonic_camera/Geometry/base_link/front_left_wheel_link>
+            point3f physics:localPos0 = (0.115589, 0.094121, 0.0255)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsRevoluteJoint "front_right_wheel_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            prepend rel physics:body0 = </RC_Car_Assembly_ultrasonic_camera/Geometry/base_link>
+            custom rel physics:body1
+            prepend rel physics:body1 = </RC_Car_Assembly_ultrasonic_camera/Geometry/base_link/front_right_wheel_link>
+            point3f physics:localPos0 = (0.11441, -0.094121, 0.0255)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsRevoluteJoint "rear_left_wheel_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            prepend rel physics:body0 = </RC_Car_Assembly_ultrasonic_camera/Geometry/base_link>
+            custom rel physics:body1
+            prepend rel physics:body1 = </RC_Car_Assembly_ultrasonic_camera/Geometry/base_link/rear_left_wheel_link>
+            point3f physics:localPos0 = (-0.115001, 0.094122, 0.025498)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsRevoluteJoint "rear_right_wheel_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            prepend rel physics:body0 = </RC_Car_Assembly_ultrasonic_camera/Geometry/base_link>
+            custom rel physics:body1
+            prepend rel physics:body1 = </RC_Car_Assembly_ultrasonic_camera/Geometry/base_link/rear_right_wheel_link>
+            point3f physics:localPos0 = (-0.114999, -0.094122, 0.025498)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsPrismaticJoint "ultrasonic_height_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:linear", "PhysicsJointStateAPI:linear"]
+        )
+        {
+            float drive:linear:physics:maxForce = 10
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            prepend rel physics:body0 = </RC_Car_Assembly_ultrasonic_camera/Geometry/base_link>
+            custom rel physics:body1
+            prepend rel physics:body1 = </RC_Car_Assembly_ultrasonic_camera/Geometry/base_link/ultrasonic_yoke_link>
+            point3f physics:localPos0 = (0.155819, 0.000191, 0.037522)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -0.02
+            float physics:upperLimit = 0.03
+            custom float urdf:limit:effort = 10
+            custom float urdf:limit:velocity = 0.2
+        }
+
+        def PhysicsPrismaticJoint "webcam_height_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:linear", "PhysicsJointStateAPI:linear"]
+        )
+        {
+            float drive:linear:physics:maxForce = 10
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            prepend rel physics:body0 = </RC_Car_Assembly_ultrasonic_camera/Geometry/base_link>
+            custom rel physics:body1
+            prepend rel physics:body1 = </RC_Car_Assembly_ultrasonic_camera/Geometry/base_link/webcam_slider_link>
+            point3f physics:localPos0 = (0.109, 0, 0.12)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -0.02
+            float physics:upperLimit = 0.02
+            custom float urdf:limit:effort = 10
+            custom float urdf:limit:velocity = 0.2
+        }
+
+        def PhysicsRevoluteJoint "webcam_tilt_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 5
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            prepend rel physics:body0 = </RC_Car_Assembly_ultrasonic_camera/Geometry/base_link/webcam_slider_link>
+            custom rel physics:body1
+            prepend rel physics:body1 = </RC_Car_Assembly_ultrasonic_camera/Geometry/base_link/webcam_slider_link/webcam_tilt_link>
+            point3f physics:localPos0 = (0.017, 0, 0.036)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 60.000027
+            custom float urdf:limit:effort = 5
+            custom float urdf:limit:velocity = 1
+        }
+
+        def PhysicsFixedJoint "root_joint"
+        {
+            custom rel physics:body0
+            prepend rel physics:body0 = </RC_Car_Assembly_ultrasonic_camera>
+            custom rel physics:body1
+            prepend rel physics:body1 = </RC_Car_Assembly_ultrasonic_camera/Geometry/base_link>
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+    }
+}
+

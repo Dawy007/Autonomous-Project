@@ -291,10 +291,15 @@ class LaneManager(Node):
         return math.sqrt(min_distance_sq)
 
     def classify_initial_lane(self) -> Optional[str]:
-        """Classify the initial lane when both paths clearly distinguish it."""
-        if not self.path_valid(self.left_path):
-            return None
-        if not self.path_valid(self.right_path):
+        """Classify from both paths or follow the sole valid lane center."""
+        left_valid = self.path_valid(self.left_path)
+        right_valid = self.path_valid(self.right_path)
+
+        if left_valid and not right_valid:
+            return "LEFT"
+        if right_valid and not left_valid:
+            return "RIGHT"
+        if not left_valid or not right_valid:
             return None
         if self.left_path.header.frame_id != self.right_path.header.frame_id:
             return None

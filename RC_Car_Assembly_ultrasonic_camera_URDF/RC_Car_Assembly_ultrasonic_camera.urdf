@@ -1,0 +1,242 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="RC_Car_Assembly_ultrasonic_camera">
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="1.450000" />
+      <inertia ixx="0.00705667" ixy="0" ixz="0" iyy="0.01068167" iyz="0" izz="0.01532167" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/base_link.stl" scale="1 1 1" />
+      </geometry>
+      <material name="base_link_mat">
+        <color rgba="0.70 0.72 0.75 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/base_link.stl" scale="1 1 1" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="front_left_wheel_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="0.065000" />
+      <inertia ixx="0.00002871" ixy="0" ixz="0" iyy="0.00005009" iyz="0" izz="0.00002871" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/front_left_wheel_link.stl" scale="1 1 1" />
+      </geometry>
+      <material name="front_left_wheel_link_mat">
+        <color rgba="0.15 0.18 0.22 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/front_left_wheel_link.stl" scale="1 1 1" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="front_right_wheel_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="0.065000" />
+      <inertia ixx="0.00002871" ixy="0" ixz="0" iyy="0.00005009" iyz="0" izz="0.00002871" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/front_right_wheel_link.stl" scale="1 1 1" />
+      </geometry>
+      <material name="front_right_wheel_link_mat">
+        <color rgba="0.15 0.18 0.22 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/front_right_wheel_link.stl" scale="1 1 1" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="rear_left_wheel_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="0.065000" />
+      <inertia ixx="0.00002871" ixy="0" ixz="0" iyy="0.00005009" iyz="0" izz="0.00002871" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/rear_left_wheel_link.stl" scale="1 1 1" />
+      </geometry>
+      <material name="rear_left_wheel_link_mat">
+        <color rgba="0.15 0.18 0.22 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/rear_left_wheel_link.stl" scale="1 1 1" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="rear_right_wheel_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="0.065000" />
+      <inertia ixx="0.00002871" ixy="0" ixz="0" iyy="0.00005009" iyz="0" izz="0.00002871" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/rear_right_wheel_link.stl" scale="1 1 1" />
+      </geometry>
+      <material name="rear_right_wheel_link_mat">
+        <color rgba="0.15 0.18 0.22 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/rear_right_wheel_link.stl" scale="1 1 1" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="ultrasonic_yoke_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="0.035000" />
+      <inertia ixx="0.00000986" ixy="0" ixz="0" iyy="0.00000788" iyz="0" izz="0.00001379" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ultrasonic_yoke_link.stl" scale="1 1 1" />
+      </geometry>
+      <material name="ultrasonic_yoke_link_mat">
+        <color rgba="0.25 0.55 0.85 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ultrasonic_yoke_link.stl" scale="1 1 1" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="webcam_slider_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="0.025000" />
+      <inertia ixx="0.00000594" ixy="0" ixz="0" iyy="0.00000594" iyz="0" izz="0.00000454" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/webcam_slider_link.stl" scale="1 1 1" />
+      </geometry>
+      <material name="webcam_slider_link_mat">
+        <color rgba="0.55 0.58 0.62 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/webcam_slider_link.stl" scale="1 1 1" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="webcam_tilt_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="0.095000" />
+      <inertia ixx="0.00007544" ixy="0" ixz="0" iyy="0.00009262" iyz="0" izz="0.00011106" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/webcam_tilt_link.stl" scale="1 1 1" />
+      </geometry>
+      <material name="webcam_tilt_link_mat">
+        <color rgba="0.20 0.22 0.25 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/webcam_tilt_link.stl" scale="1 1 1" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="front_left_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="front_left_wheel_link" />
+    <origin xyz="0.115589 0.094121 0.025500" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <joint name="front_right_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="front_right_wheel_link" />
+    <origin xyz="0.114410 -0.094121 0.025500" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <joint name="rear_left_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="rear_left_wheel_link" />
+    <origin xyz="-0.115001 0.094122 0.025498" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <joint name="rear_right_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="rear_right_wheel_link" />
+    <origin xyz="-0.114999 -0.094122 0.025498" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <joint name="ultrasonic_height_joint" type="prismatic">
+    <parent link="base_link" />
+    <child link="ultrasonic_yoke_link" />
+    <origin xyz="0.155819 0.000191 0.037522" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.020" upper="0.030" effort="10.0" velocity="0.2" />
+  </joint>
+  <joint name="webcam_height_joint" type="prismatic">
+    <parent link="base_link" />
+    <child link="webcam_slider_link" />
+    <origin xyz="0.109000 0.000000 0.120000" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.020" upper="0.020" effort="10.0" velocity="0.2" />
+  </joint>
+  <joint name="webcam_tilt_joint" type="revolute">
+    <parent link="webcam_slider_link" />
+    <child link="webcam_tilt_link" />
+    <origin xyz="0.017000 0.000000 0.036000" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="0.0" upper="1.047198" effort="5.0" velocity="1.0" />
+  </joint>
+  <link name="ultrasonic_sensor_frame" />
+  <joint name="ultrasonic_sensor_frame_joint" type="fixed">
+    <parent link="ultrasonic_yoke_link" />
+    <child link="ultrasonic_sensor_frame" />
+    <origin xyz="0.030000 0.000000 0.000000" rpy="0 0 0" />
+  </joint>
+  <link name="camera_link" />
+  <joint name="camera_link_joint" type="fixed">
+    <parent link="webcam_tilt_link" />
+    <child link="camera_link" />
+    <origin xyz="0.084000 0.000000 0.044000" rpy="0 0 0" />
+  </joint>
+  <link name="camera_optical_frame" />
+  <joint name="camera_optical_joint" type="fixed">
+    <parent link="camera_link" />
+    <child link="camera_optical_frame" />
+    <origin xyz="0 0 0" rpy="-1.570796 0 -1.570796" />
+  </joint>
+</robot>

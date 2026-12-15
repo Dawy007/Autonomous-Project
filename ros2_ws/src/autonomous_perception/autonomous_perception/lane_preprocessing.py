@@ -1135,16 +1135,47 @@ class LanePreprocessing(Node):
                 self.invalid_boundary()
             ]
 
-        # Initialize physical identities only after three distinct, good
-        # tracks are visible. Initializing from two detections is unsafe:
-        # if the middle tape is temporarily occluded, the outer tape can be
-        # incorrectly assigned to B2 and every later lane center is wrong.
+        # With two detections, assign the pair as one visible lane's
+        # boundaries. With three or more, initialize all three identities
+        # from a well-separated triple to avoid confusing an outer boundary
+        # with the middle boundary.
         identities_initialized = any(
             curve is not None for curve in self.identity_curves
         )
 
         if not identities_initialized:
+            y_ref = 0.70
+            min_gap = self.current_width * 0.025
+            max_gap = self.current_width * 0.70
+
             if len(candidates) < 3:
+                if len(candidates) == 2:
+                    pair = sorted(
+                        candidates,
+                        key=lambda item: float(np.polyval(
+                            item['coefficients'], y_ref
+                        ))
+                    )
+                    pair_x = [
+                        float(np.polyval(item['coefficients'], y_ref))
+                        for item in pair
+                    ]
+                    gap = pair_x[1] - pair_x[0]
+
+                    if min_gap <= gap <= max_gap:
+                        selected_pair = [dict(item) for item in pair]
+                        if sum(pair_x) * 0.5 < self.current_width * 0.5:
+                            return [
+                                selected_pair[0],
+                                selected_pair[1],
+                                self.invalid_boundary()
+                            ]
+                        return [
+                            self.invalid_boundary(),
+                            selected_pair[0],
+                            selected_pair[1]
+                        ]
+
                 return [
                     self.invalid_boundary(),
                     self.invalid_boundary(),
@@ -1157,9 +1188,6 @@ class LanePreprocessing(Node):
             # first three candidates returned by the tracker.
             best_triple = None
             best_score = -float('inf')
-            min_gap = self.current_width * 0.025
-            max_gap = self.current_width * 0.70
-            y_ref = 0.70
 
             for i in range(len(candidates) - 2):
                 for j in range(i + 1, len(candidates) - 1):

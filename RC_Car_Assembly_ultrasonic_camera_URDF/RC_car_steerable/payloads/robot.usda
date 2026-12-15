@@ -1,0 +1,170 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.1.2"
+    }
+    defaultPrim = "RC_Car_Assembly_ultrasonic_camera_steerable"
+    doc = """Generated from Composed Stage of root layer /tmp/tmppn7nky4m/RC_Car_Assembly_ultrasonic_camera_steerable.usdc
+
+
+Generated from Composed Stage of root layer /tmp/urdf_import_RC_car_steerable_hpy8fnxz/usdex_RC_car_steerable/RC_Car_Assembly_ultrasonic_camera_steerable.usdc
+
+
+Generated from Composed Stage of root layer /tmp/urdf_import_RC_car_steerable_hpy8fnxz/temp_RC_car_steerable/RC_car_steerable.usd
+"""
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+over "RC_Car_Assembly_ultrasonic_camera_steerable" (
+    prepend apiSchemas = ["IsaacRobotAPI"]
+)
+{
+    prepend rel isaac:physics:robotJoints = [
+        </RC_Car_Assembly_ultrasonic_camera_steerable/Physics/front_left_steer_joint>,
+        </RC_Car_Assembly_ultrasonic_camera_steerable/Physics/front_right_steer_joint>,
+        </RC_Car_Assembly_ultrasonic_camera_steerable/Physics/rear_left_wheel_joint>,
+        </RC_Car_Assembly_ultrasonic_camera_steerable/Physics/rear_right_wheel_joint>,
+        </RC_Car_Assembly_ultrasonic_camera_steerable/Physics/ultrasonic_height_joint>,
+        </RC_Car_Assembly_ultrasonic_camera_steerable/Physics/webcam_height_joint>,
+        </RC_Car_Assembly_ultrasonic_camera_steerable/Physics/front_left_wheel_joint>,
+        </RC_Car_Assembly_ultrasonic_camera_steerable/Physics/front_right_wheel_joint>,
+        </RC_Car_Assembly_ultrasonic_camera_steerable/Physics/webcam_tilt_joint>,
+    ]
+    prepend rel isaac:physics:robotLinks = [
+        </RC_Car_Assembly_ultrasonic_camera_steerable/Geometry/base_link>,
+        </RC_Car_Assembly_ultrasonic_camera_steerable/Geometry/base_link/front_left_steer_link>,
+        </RC_Car_Assembly_ultrasonic_camera_steerable/Geometry/base_link/front_left_steer_link/front_left_wheel_link>,
+        </RC_Car_Assembly_ultrasonic_camera_steerable/Geometry/base_link/front_right_steer_link>,
+        </RC_Car_Assembly_ultrasonic_camera_steerable/Geometry/base_link/front_right_steer_link/front_right_wheel_link>,
+        </RC_Car_Assembly_ultrasonic_camera_steerable/Geometry/base_link/rear_left_wheel_link>,
+        </RC_Car_Assembly_ultrasonic_camera_steerable/Geometry/base_link/rear_right_wheel_link>,
+        </RC_Car_Assembly_ultrasonic_camera_steerable/Geometry/base_link/ultrasonic_yoke_link>,
+        </RC_Car_Assembly_ultrasonic_camera_steerable/Geometry/base_link/webcam_slider_link>,
+        </RC_Car_Assembly_ultrasonic_camera_steerable/Geometry/base_link/webcam_slider_link/webcam_tilt_link>,
+    ]
+    token isaac:robotType = "Wheeled"
+
+    over "Geometry"
+    {
+        over "base_link" (
+            prepend apiSchemas = ["IsaacLinkAPI"]
+        )
+        {
+            over "front_left_steer_link" (
+                prepend apiSchemas = ["IsaacLinkAPI"]
+            )
+            {
+                over "front_left_wheel_link" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                }
+            }
+
+            over "front_right_steer_link" (
+                prepend apiSchemas = ["IsaacLinkAPI"]
+            )
+            {
+                over "front_right_wheel_link" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                }
+            }
+
+            over "rear_left_wheel_link" (
+                prepend apiSchemas = ["IsaacLinkAPI"]
+            )
+            {
+            }
+
+            over "rear_right_wheel_link" (
+                prepend apiSchemas = ["IsaacLinkAPI"]
+            )
+            {
+            }
+
+            over "ultrasonic_yoke_link" (
+                prepend apiSchemas = ["IsaacLinkAPI"]
+            )
+            {
+                over "ultrasonic_sensor_frame" (
+                    prepend apiSchemas = ["IsaacSiteAPI"]
+                )
+                {
+                }
+            }
+
+            over "webcam_slider_link" (
+                prepend apiSchemas = ["IsaacLinkAPI"]
+            )
+            {
+                over "webcam_tilt_link" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                }
+            }
+        }
+    }
+
+    over "Physics"
+    {
+        over "front_left_steer_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "front_left_wheel_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "front_right_steer_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "front_right_wheel_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "rear_left_wheel_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "rear_right_wheel_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "ultrasonic_height_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "webcam_height_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "webcam_tilt_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+    }
+}
+

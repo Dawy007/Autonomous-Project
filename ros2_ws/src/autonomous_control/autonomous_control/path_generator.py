@@ -314,31 +314,43 @@ class PathGenerator(Node):
 
         if self.latest_boundary_data is None:
             status = 'Waiting for boundary data'
+        elif left_valid != right_valid:
+            status = 'Center line: VALID'
         else:
             status = (
                 f'Left path: {"VALID" if left_valid else "INVALID"} | '
                 f'Right path: {"VALID" if right_valid else "INVALID"}'
             )
 
-        # Draw candidate lane centerlines over the existing perception image.
-        # BGR colors: cyan for left path, magenta for right path.
-        self.draw_path(
-            output,
-            left_path,
-            roi_top,
-            roi_height,
-            (255, 255, 0),
-            'LEFT PATH'
-        )
+        if left_valid != right_valid:
+            center_path = left_path if left_valid else right_path
+            self.draw_path(
+                output,
+                center_path,
+                roi_top,
+                roi_height,
+                (0, 255, 0),
+                'CENTER LINE'
+            )
+        else:
+            # BGR colors: cyan for left path, magenta for right path.
+            self.draw_path(
+                output,
+                left_path,
+                roi_top,
+                roi_height,
+                (255, 255, 0),
+                'LEFT PATH'
+            )
 
-        self.draw_path(
-            output,
-            right_path,
-            roi_top,
-            roi_height,
-            (255, 0, 255),
-            'RIGHT PATH'
-        )
+            self.draw_path(
+                output,
+                right_path,
+                roi_top,
+                roi_height,
+                (255, 0, 255),
+                'RIGHT PATH'
+            )
 
         cv2.putText(
             output,
