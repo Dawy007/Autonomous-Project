@@ -170,6 +170,32 @@ ros2 launch autonomous_control autonomous_lane_pipeline.launch.py
 
 Start Isaac Sim and publish the required camera, odometry, and obstacle-distance topics before expecting the vehicle pipeline to operate. Tune topics and controller/perception settings in `src/autonomous_control/config/autonomous_params.yaml`.
 
+## Real car and Gazebo model
+
+The same pipeline also runs on the real car (Raspberry Pi 4B) and on a Gazebo model of it.
+
+| Package / folder | Contents |
+|---|---|
+| `ros2_ws/src/rc_car_hardware` | Pi drivers (motors + encoders, steering servo, ultrasonic, camera, IMU) and `autonomy.launch.py` for the team pipeline on the car |
+| `ros2_ws/src/rc_car_localization` | wheel odometry + MPU6050 gyro fused by an EKF (`robot_localization`) -> `/odometry/filtered`; `ISAAC_SIM_IMU.md` for adding the IMU in Isaac Sim |
+| `ros2_ws/src/rc_car_description` | URDF of the real car from the CAD (sensors at their mounting points), Gazebo worlds for Task 1 and Task 2 |
+| `ros2_ws/src/team_sim_bridge` | runs this pipeline on the Gazebo model, scores runs (tape contact, lane error, box clearance), test scripts |
+| `tools/` | Pi setup and bench-test scripts, Arduino IMU test, `find-pi.ps1` |
+| `docs/wiring/`, `docs/hardware/` | wiring diagram, Raspberry Pi guide |
+
+```bash
+# Gazebo (laptop):
+ros2 launch team_sim_bridge autonomy.launch.py [track:=task1]
+# Real car (Pi):
+ros2 launch rc_car_hardware hardware.launch.py
+ros2 launch rc_car_localization localization.launch.py use_sim_time:=false publish_tf:=true
+ros2 launch rc_car_hardware autonomy.launch.py            # dry run; dry_run:=false to drive
+```
+
+Settings added for the car (defaults keep the previous behaviour): `lane_preprocessing.publish_debug_images`,
+`path_generator.draw_path_image`; `path_converter` skips its visualization work when `publish_visualization`
+is false. `obstacle_detector.obstacle_threshold` is now 2.0 m (Gazebo: 1.5 m fails Task 2, 2.0 m passes).
+
 ## ROS bags and large files
 
 ROS bags and other large files that cannot be uploaded to GitHub are available in the [Google Drive folder](https://drive.google.com/drive/folders/1EmJf8H8wta75omdWdYyUTumoh3N_2NfD?usp=drive_link).
