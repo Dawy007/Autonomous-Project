@@ -1,0 +1,174 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+    Help Height: 0
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 0.2
+      Plane Cell Count: 80
+      Color: 160; 160; 164
+    - Class: rviz_default_plugins/RobotModel
+      Name: Car
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/TF
+      Name: Frames
+      Enabled: true
+      Show Names: false
+      Show Arrows: false
+      Marker Scale: 0.12
+      Frames:
+        All Enabled: false
+        base_footprint: {Value: true}
+        camera_link: {Value: true}
+        imu_link: {Value: true}
+        ultrasonic_sensor_frame: {Value: true}
+    - Class: rviz_default_plugins/LaserScan
+      Name: Ultrasonic
+      Enabled: true
+      Topic:
+        Value: /ultrasonic/scan
+        Reliability Policy: Best Effort
+      Style: Spheres
+      Size (m): 0.04
+      Color Transformer: FlatColor
+      Color: 255; 80; 0
+    - Class: rviz_imu_plugin/Imu
+      Name: IMU
+      Enabled: true
+      Topic:
+        Value: /imu
+        Reliability Policy: Best Effort
+      Box properties:
+        Enable box: false
+      Axes properties:
+        Enable axes: true
+        Axes scale: 0.15
+      Acceleration properties:
+        Enable acceleration: true
+        Acc. vector scale: 0.03
+        Acc. vector color: 255; 0; 255
+    - Class: rviz_default_plugins/Odometry
+      Name: Gazebo plugin odometry
+      Enabled: false
+      Topic:
+        Value: /odom
+      Keep: 400
+      Position Tolerance: 0.05
+      Angle Tolerance: 0.2
+      Shape:
+        Value: Arrow
+        Color: 30; 120; 220
+        Shaft Length: 0.08
+        Shaft Radius: 0.006
+        Head Length: 0.03
+        Head Radius: 0.015
+      Covariance:
+        Value: false
+    - Class: rviz_default_plugins/Image
+      Name: Lane detection (debug image)
+      Enabled: true
+      Topic:
+        Value: /lane_perception/debug_image
+        Reliability Policy: Best Effort
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Track and status
+      Enabled: true
+      Topic:
+        Value: /visualization/overlay
+    - Class: rviz_default_plugins/Path
+      Name: Left lane path
+      Enabled: true
+      Topic:
+        Value: /lane_planning/left_path
+      Line Style: Billboards
+      Line Width: 0.015
+      Color: 60; 140; 255
+      Alpha: 0.9
+    - Class: rviz_default_plugins/Path
+      Name: Right lane path
+      Enabled: true
+      Topic:
+        Value: /lane_planning/right_path
+      Line Style: Billboards
+      Line Width: 0.015
+      Color: 0; 200; 90
+      Alpha: 0.9
+    - Class: rviz_default_plugins/Path
+      Name: Selected path (what the car follows)
+      Enabled: true
+      Topic:
+        Value: /lane_planning/selected_path
+      Line Style: Billboards
+      Line Width: 0.035
+      Color: 255; 40; 70
+      Alpha: 1
+    - Class: rviz_default_plugins/PointStamped
+      Name: Pure Pursuit target
+      Enabled: true
+      Topic:
+        Value: /control/pure_pursuit_target
+      Radius: 0.05
+      Color: 255; 220; 0
+      History Length: 1
+    - Class: rviz_default_plugins/Odometry
+      Name: EKF (wheels + IMU)
+      Enabled: true
+      Topic:
+        Value: /odometry/filtered
+      Keep: 300
+      Position Tolerance: 0.1
+      Angle Tolerance: 0.3
+      Shape:
+        Value: Arrow
+        Color: 255; 40; 70
+        Shaft Length: 0.08
+        Shaft Radius: 0.006
+        Head Length: 0.03
+        Head Radius: 0.015
+      Covariance:
+        Value: false
+    - Class: rviz_default_plugins/Odometry
+      Name: Ground truth
+      Enabled: true
+      Topic:
+        Value: /ground_truth/odom
+      Keep: 300
+      Position Tolerance: 0.1
+      Angle Tolerance: 0.3
+      Shape:
+        Value: Arrow
+        Color: 230; 230; 230
+        Shaft Length: 0.05
+        Shaft Radius: 0.004
+        Head Length: 0.02
+        Head Radius: 0.01
+      Covariance:
+        Value: false
+  Global Options:
+    Fixed Frame: odom
+    Background Color: 40; 42; 46
+    Frame Rate: 30
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/ThirdPersonFollower
+      Name: Follow the car
+      Target Frame: base_footprint
+      Distance: 2.6
+      Focal Point: {X: 0.6, Y: 0, Z: 0}
+      Pitch: 0.55
+      Yaw: 3.14159
+Window Geometry:
+  Width: 1500
+  Height: 900
