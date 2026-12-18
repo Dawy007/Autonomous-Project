@@ -1,0 +1,32 @@
+# Tools for the real car
+
+## `find-pi.ps1` (Windows laptop)
+
+Finds the car's Raspberry Pi on the phone hotspot, by its mDNS name (`jarvis.local`) or, if that
+fails, by scanning the network for its MAC address, and updates the `pi-ip` entry in `~/.ssh/config`.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\find-pi.ps1     # add -Scan to skip the name lookup
+```
+
+## `raspberry_pi/` (copy to `~/hw_tests` on the Pi)
+
+| File | Purpose |
+|---|---|
+| `setup_pwm_wifi.sh` | one-time (`sudo`): Wi-Fi power saving off, hardware PWM usable without sudo |
+| `stop_drivers.sh` | stop everything the car runs (drivers, model, EKF, team pipeline), motors to 0 |
+| `stop_pipeline.sh` | stop only the team pipeline |
+| `servo_manual.py` | set the steering servo angle by hand (hardware PWM, GPIO12) |
+| `ultrasonic_test.py` | HC-SR04 bench test: median, spread, missed echoes |
+| `imu_axis_guided.py` | guided IMU axis test (nose up, right side down, turn left/right) |
+
+Lessons from bring-up:
+- On a fresh PWM channel write `period` first: this kernel rejects `duty_cycle`/`enable` while it is 0.
+- Never use `lgpio` on GPIO12: claiming the pin switches it out of PWM mode until a reboot.
+- The Hiwonder board only drives through its speed register (51), after motor type (reg 20 = 3),
+  polarity (reg 21 = 0) and a 2 s wait.
+
+## `arduino/mpu6050_nano_test/`
+
+Stand-alone MPU6050 health check on an Arduino Nano (prints acceleration, gyro and a verdict).
+Used to confirm a faulty IMU independently of the Pi.
