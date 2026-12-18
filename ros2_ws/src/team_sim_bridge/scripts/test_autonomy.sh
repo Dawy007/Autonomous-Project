@@ -11,13 +11,13 @@ else source "$WS/install/setup.bash"; fi
 bash "$HERE/stop_sim.sh" >/dev/null
 ros2 launch team_sim_bridge autonomy.launch.py gazebo_gui:=false track:=$TRACK odom_source:=$ODOM ${EXTRA_PARAMS:+extra_params:=$EXTRA_PARAMS} > /tmp/auto.log 2>&1 &
 sleep 4
-timeout 500 ros2 run team_sim_bridge evaluate_run --ros-args -p use_sim_time:=true -p track:=$TRACK > /tmp/eval.log 2>&1 &
+timeout -k 5 500 ros2 run team_sim_bridge evaluate_run --ros-args -p use_sim_time:=true -p track:=$TRACK > /tmp/eval.log 2>&1 &
 EVAL=$!
 [ -n "$RECORD_PATHS" ] && (python3 "$HERE/record_paths.py" 70 > /tmp/paths.log 2>&1 &)
 sleep 22
 echo "--- topic rates (wall clock)"
 for t in /odometry/filtered /visualization/overlay /lane_perception/debug_image /lane_planning/selected_path /control/pure_pursuit_target; do
-  printf "%s: " $t; timeout 7 ros2 topic hz $t 2>/dev/null | grep -m1 average || echo none; done
+  printf "%s: " $t; timeout -k 2 7 ros2 topic hz $t 2>/dev/null | grep -m1 average || echo none; done
 echo "pure_pursuit odom_topic: $(ros2 param get /pure_pursuit odom_topic)"
 wait $EVAL
 tail -14 /tmp/eval.log
