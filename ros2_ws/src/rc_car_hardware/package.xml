@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>rc_car_hardware</name>
+  <version>0.1.0</version>
+  <description>Raspberry Pi drivers for the MCT443 RC car: motors and encoders (Hiwonder I2C driver), steering servo (hardware PWM).</description>
+  <maintainer email="mct443-team@example.com">MCT443 team</maintainer>
+  <license>MIT</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>ackermann_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>python3-smbus2</exec_depend>
+  <exec_depend>python3-lgpio</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>cv_bridge</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+  <exec_depend>v4l-utils</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>xacro</exec_depend>
+  <exec_depend>rc_car_description</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

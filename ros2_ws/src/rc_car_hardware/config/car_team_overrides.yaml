@@ -1,0 +1,46 @@
+# Settings layered on top of the team's autonomous_params.yaml when their pipeline drives the REAL car.
+# Only values that differ on the car are listed here; everything else comes from the team's file.
+/**:
+  ros__parameters:
+    use_sim_time: false
+    odom_topic: /odometry/filtered        # our wheel + IMU EKF (rc_car_localization), not Isaac's /odom
+
+lane_preprocessing:
+  ros__parameters:
+    display_enabled: false                # no screen on the Pi
+    publish_debug_images: false           # CPU: no mask / debug images / Hough lines
+
+path_generator:
+  ros__parameters:
+    draw_path_image: false                # CPU: no path image; paths published from the boundaries
+
+path_converter:
+  ros__parameters:
+    show_window: false
+    publish_visualization: false         # the distance-marker image costs a lot of CPU on the Pi
+    # Kisonli PC-2: 90 deg diagonal at 16:9 = 82.15 deg horizontal. The team model is a 2.8 mm lens,
+    # so the equivalent sensor is 2 * 2.8 * tan(41.075 deg) = 4.873 mm wide, 2.741 mm high (16:9).
+    focal_length_mm: 2.8
+    horizontal_aperture_mm: 4.873
+    vertical_aperture_mm: 2.741
+    # Camera position relative to base_link (middle of the wheelbase): from our URDF/TF.
+    # The projection assumes a LEVEL camera (no pitch). MEASURE camera_height on the car:
+    # the lens centre's height above the FLOOR, in metres.
+    camera_forward_offset: 0.220
+    camera_height: 0.176                  # placeholder from CAD - replace with the measured value
+
+obstacle_detector:
+  ros__parameters:
+    # Team default 1.5 m starts the lane change too late: in Gazebo (2026-12-19) the box then hides
+    # the tapes mid-change and the left lane is lost (FAIL). 1.8 m: finishes but touches the left
+    # outer tape. 2.0 m: PASS (0 touches, 13.8 / 7.5 cm from the boxes). Safe for this layout:
+    # the other lane's box is never within 2 m ahead (boxes at 4 m right, 8 m left).
+    obstacle_threshold: 2.0
+    check_period_s: 0.05                  # CPU: sensor-timeout check at 20 Hz instead of 50 Hz
+
+speed_controller:
+  ros__parameters:
+    # first real-car runs: slow. Raise towards 0.8 once Task 1 works at this speed.
+    max_speed_mps: 0.3
+    min_turn_speed_mps: 0.3
+    lane_change_speed_mps: 0.3
