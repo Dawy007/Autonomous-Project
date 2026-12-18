@@ -44,6 +44,9 @@ class PathGenerator(Node):
         self.declare_parameter('roi_top_ratio', 0.52)
         self.declare_parameter('roi_bottom_ratio', 0.98)
         self.declare_parameter('number_of_path_points', 50)
+        # False: do not subscribe to the debug image or draw the path image (saves CPU on the
+        # car's Raspberry Pi); the lane paths are then published from boundary_callback instead.
+        self.declare_parameter('draw_path_image', True)
         self.declare_parameter(
             'boundaries_topic', '/lane_perception/boundaries'
         )
@@ -89,12 +92,15 @@ class PathGenerator(Node):
             10
         )
 
-        self.debug_image_sub = self.create_subscription(
-            Image,
-            self.debug_image_topic,
-            self.image_callback,
-            10
-        )
+        self.debug_image_sub = None
+        self.draw_path_image = bool(self.get_parameter('draw_path_image').value)
+        if self.draw_path_image:
+            self.debug_image_sub = self.create_subscription(
+                Image,
+                self.debug_image_topic,
+                self.image_callback,
+                10
+            )
 
         self.path_image_pub = self.create_publisher(
             Image,
@@ -126,6 +132,13 @@ class PathGenerator(Node):
             msg.data,
             dtype=np.float64
         )
+
+        # Normally the paths are published from image_callback, driven by the debug image.
+        # Without the path image (draw_path_image: false) publish them here, on every new
+        # boundary message.
+        if not self.draw_path_image:
+            left_path, right_path, left_valid, right_valid = self.extract_paths()
+            self.publish_path_data(left_path, right_path, left_valid, right_valid)
 
     def extract_paths(self):
         """

@@ -102,11 +102,15 @@ class LanePreprocessing(Node):
             ],
             'center_colors_bgr': [255, 255, 0, 255, 0, 255],
             'display_enabled': False,
+            # False: skip drawing and publishing the mask / debug images (saves CPU on the
+            # car's Raspberry Pi). Boundary detection and /lane_perception/boundaries are unchanged.
+            'publish_debug_images': True,
         }
         for name, default in parameter_defaults.items():
             self.declare_parameter(name, default)
         get = lambda name: self.get_parameter(name).value
         self.display_enabled = bool(get('display_enabled'))
+        self.publish_debug_images = bool(get('publish_debug_images'))
 
         self.roi_top_ratio = float(get('roi_top_ratio'))
         self.roi_bottom_ratio = float(get('roi_bottom_ratio'))
@@ -329,9 +333,12 @@ class LanePreprocessing(Node):
         # 3. HOUGH LINE DETECTION
         # -------------------------------------------------
 
-        hough_segments = self.detect_hough_lines(
-            binary
-        )
+        # Hough segments are only drawn in the debug image; skip them when it is not produced.
+        hough_segments = []
+        if self.publish_debug_images or self.display_enabled:
+            hough_segments = self.detect_hough_lines(
+                binary
+            )
 
         # -------------------------------------------------
         # 4. SCANLINE DETECTION
@@ -396,30 +403,33 @@ class LanePreprocessing(Node):
         # 11. VISUALIZATION
         # -------------------------------------------------
 
-        debug = self.draw_results(
-            frame,
-            roi_top,
-            binary,
-            scan_results,
-            tracks,
-            hough_segments,
-            boundaries,
-            lane_centers
-        )
+        debug = None
+        if self.publish_debug_images or self.display_enabled:
+            debug = self.draw_results(
+                frame,
+                roi_top,
+                binary,
+                scan_results,
+                tracks,
+                hough_segments,
+                boundaries,
+                lane_centers
+            )
 
         # -------------------------------------------------
         # 12. PUBLISH ROS MESSAGES
         # -------------------------------------------------
 
-        self.publish_mask(
-            binary,
-            msg
-        )
+        if self.publish_debug_images:
+            self.publish_mask(
+                binary,
+                msg
+            )
 
-        self.publish_debug_image(
-            debug,
-            msg
-        )
+            self.publish_debug_image(
+                debug,
+                msg
+            )
 
         self.publish_boundary_data(
             boundaries,
