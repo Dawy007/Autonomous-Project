@@ -1,0 +1,391 @@
+<?xml version="1.0"?>
+<!--
+  MCT443 RC car, from the team's SolidWorks export (urdf/RC_car_steerable.original.urdf).
+
+  Changes from the original export:
+    1. The adjustable mounts (camera height, camera tilt, ultrasonic height) are FIXED joints
+       set by xacro arguments, so nothing flops under gravity in Gazebo.
+    2. imu_link added (MPU6050) at the centre of the car (midway between the axles, on the
+       centre line), 20 mm above the chassis plate (z = 0.025 m from base_link).
+    3. Wheel collisions are cylinders (r 0.034 m, w 0.032 m) instead of meshes: smooth rolling.
+    4. Steering links have a realistic mass/inertia (0.02 kg) instead of near-zero values.
+    5. Mesh paths use package:// (CAD meshes in meshes/). use_meshes:=false shows simple
+       shapes with the same dimensions instead.
+    6. Gazebo: Ackermann steering + odometry, joint states, camera, IMU, ultrasonic (narrow lidar).
+
+  Frames follow REP 103: x forward, y left, z up. Root base_footprint is on the ground;
+  base_link is 8.5 mm above it.
+    7. base_footprint root link added; odom -> base_footprint -> base_link.
+    8. Hardware data (2026-12): 65x26 mm wheels, 250 rpm @12 V motors (34:1, 374 counts/rev
+       per channel), 3S 18650 battery (11.1 V), Kisonli PC-2 camera 90 deg diagonal 16:9,
+       IMU x backward / y right / z up (180 deg yaw), measured total mass 1.8 kg.
+-->
+<robot name="rc_car" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ===================== arguments ===================== -->
+  <xacro:arg name="use_meshes" default="true"/>
+  <xacro:arg name="mesh_detail" default="low"/>                <!-- low: meshes/low (about 18 % of the triangles); full: original CAD -->
+  <xacro:arg name="camera_tilt_deg" default="20.0"/>          <!-- 0..60, positive = looking down -->
+  <xacro:arg name="camera_height_offset" default="0.0"/>      <!-- -0.020..+0.020 m slider -->
+  <xacro:arg name="ultrasonic_height_offset" default="0.0"/>  <!-- -0.020..+0.030 m slider -->
+  <xacro:arg name="camera_hfov_deg" default="82.15"/>         <!-- Kisonli PC-2: 90 deg diagonal at 16:9 = 82.15 deg horizontal -->
+  <xacro:arg name="max_speed" default="0.85"/>
+  <xacro:arg name="camera_rate" default="30"/>                  <!-- Hz; lower it on slow machines -->                <!-- m/s: 250 rpm no-load at 12 V, 65 mm wheel -->
+
+  <xacro:property name="use_meshes" value="$(arg use_meshes)"/>
+  <xacro:property name="mesh_detail" value="$(arg mesh_detail)"/>
+  <xacro:property name="camera_tilt_deg" value="$(arg camera_tilt_deg)"/>
+  <xacro:property name="camera_height_offset" value="$(arg camera_height_offset)"/>
+  <xacro:property name="ultrasonic_height_offset" value="$(arg ultrasonic_height_offset)"/>
+  <xacro:property name="camera_hfov_deg" value="$(arg camera_hfov_deg)"/>
+  <xacro:property name="max_speed" value="$(arg max_speed)"/>
+  <xacro:property name="camera_rate" value="$(arg camera_rate)"/>
+
+  <!-- ===================== dimensions (from the CAD export) ===================== -->
+  <!-- Real wheel: 65 x 26 mm rubber (the CAD wheel is 68 x 32.5 mm; its mesh is scaled to match) -->
+  <xacro:property name="wheel_radius" value="0.0325"/>
+  <xacro:property name="wheel_width" value="0.026"/>
+  <xacro:property name="wheel_mesh_scale" value="${0.065/0.068} ${0.026/0.0325} ${0.065/0.068}"/>
+  <xacro:property name="wheel_mass" value="0.065"/>
+  <xacro:property name="wheel_base" value="0.230"/>
+  <xacro:property name="track" value="0.188242"/>
+  <xacro:property name="steer_limit" value="0.610865"/>        <!-- 35 deg at the wheels = 40 deg at the servo (ratio 0.875) -->
+  <xacro:property name="mesh_dir" value="${'package://rc_car_description/meshes/low' if mesh_detail == 'low' else 'package://rc_car_description/meshes'}"/>
+
+  <!-- ===================== macros ===================== -->
+  <xacro:macro name="mesh_or" params="name *fallback scale:='1 1 1'">
+    <xacro:if value="${use_meshes}">
+      <geometry><mesh filename="${mesh_dir}/${name}.stl" scale="${scale}"/></geometry>
+    </xacro:if>
+    <xacro:unless value="${use_meshes}">
+      <xacro:insert_block name="fallback"/>
+    </xacro:unless>
+  </xacro:macro>
+
+  <xacro:macro name="wheel" params="name">
+    <link name="${name}">
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="${wheel_mass}"/>
+        <!-- solid cylinder about its spin axis (y) and the two other axes -->
+        <inertia ixx="${wheel_mass*(3*wheel_radius**2 + wheel_width**2)/12}" ixy="0" ixz="0"
+                 iyy="${wheel_mass*wheel_radius**2/2}" iyz="0"
+                 izz="${wheel_mass*(3*wheel_radius**2 + wheel_width**2)/12}"/>
+      </inertial>
+      <visual>
+        <xacro:if value="${use_meshes}">
+          <origin xyz="0 0 0" rpy="0 0 0"/>
+        </xacro:if>
+        <xacro:unless value="${use_meshes}">
+          <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
+        </xacro:unless>
+        <xacro:mesh_or name="${name}" scale="${wheel_mesh_scale}">
+          <geometry><cylinder radius="${wheel_radius}" length="${wheel_width}"/></geometry>
+        </xacro:mesh_or>
+        <material name="tyre"><color rgba="0.15 0.18 0.22 1.0"/></material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
+        <geometry><cylinder radius="${wheel_radius}" length="${wheel_width}"/></geometry>
+      </collision>
+    </link>
+    <gazebo reference="${name}">
+      <mu1>1.0</mu1>
+      <mu2>1.0</mu2>
+    </gazebo>
+  </xacro:macro>
+
+  <xacro:macro name="steer_link" params="name">
+    <link name="${name}">
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="0.02"/>
+        <inertia ixx="2e-6" ixy="0" ixz="0" iyy="2e-6" iyz="0" izz="2e-6"/>
+      </inertial>
+    </link>
+  </xacro:macro>
+
+  <!-- ===================== root: on the ground under the car ===================== -->
+  <!-- base_footprint has no mass (KDL cannot use a root link with inertia); odometry
+       is reported for this frame. base_link sits 7 mm above it (wheel radius 32.5 mm,
+       wheel centres 25.5 mm above base_link). -->
+  <link name="base_footprint"/>
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 ${wheel_radius - 0.0255}" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ===================== chassis ===================== -->
+  <link name="base_link">
+    <inertial>
+      <!-- 1.34 kg = measured 1.8 kg total minus wheels, steering links, sensors, camera.
+           Includes motors, Pi, 4 x 18650 cells and the shell. Centre of mass assumed at the
+           middle of the 0.28 x 0.18 x 0.14 m body (z = 0.07); weigh/balance the car to refine. -->
+      <origin xyz="0.008 0 0.07" rpy="0 0 0"/>
+      <mass value="1.34"/>
+      <inertia ixx="${1.34*(0.18**2+0.14**2)/12}" ixy="0" ixz="0" iyy="${1.34*(0.28**2+0.14**2)/12}" iyz="0" izz="${1.34*(0.28**2+0.18**2)/12}"/>
+    </inertial>
+    <visual>
+      <xacro:if value="${use_meshes}"><origin xyz="0 0 0" rpy="0 0 0"/></xacro:if>
+      <xacro:unless value="${use_meshes}"><origin xyz="0 0 0.045" rpy="0 0 0"/></xacro:unless>
+      <xacro:mesh_or name="base_link">
+        <geometry><box size="0.262 0.180 0.005"/></geometry>
+      </xacro:mesh_or>
+      <material name="chassis"><color rgba="0.70 0.72 0.75 1.0"/></material>
+    </visual>
+    <!-- simplified body: clears the ground (ground is at z = -0.0085) -->
+    <collision>
+      <origin xyz="0 0 0.05" rpy="0 0 0"/>
+      <geometry><box size="0.26 0.15 0.04"/></geometry>
+    </collision>
+  </link>
+
+  <!-- ===================== steering + wheels ===================== -->
+  <xacro:steer_link name="front_left_steer_link"/>
+  <joint name="front_left_steer_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="front_left_steer_link"/>
+    <origin xyz="0.115589 0.094121 0.025500" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="${-steer_limit}" upper="${steer_limit}" effort="5.0" velocity="6.0"/>
+  </joint>
+  <xacro:wheel name="front_left_wheel_link"/>
+  <joint name="front_left_wheel_joint" type="continuous">
+    <parent link="front_left_steer_link"/>
+    <child link="front_left_wheel_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <xacro:steer_link name="front_right_steer_link"/>
+  <joint name="front_right_steer_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="front_right_steer_link"/>
+    <origin xyz="0.114410 -0.094121 0.025500" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="${-steer_limit}" upper="${steer_limit}" effort="5.0" velocity="6.0"/>
+  </joint>
+  <xacro:wheel name="front_right_wheel_link"/>
+  <joint name="front_right_wheel_joint" type="continuous">
+    <parent link="front_right_steer_link"/>
+    <child link="front_right_wheel_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <xacro:wheel name="rear_left_wheel_link"/>
+  <joint name="rear_left_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="rear_left_wheel_link"/>
+    <origin xyz="-0.115001 0.094122 0.025498" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <xacro:wheel name="rear_right_wheel_link"/>
+  <joint name="rear_right_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="rear_right_wheel_link"/>
+    <origin xyz="-0.114999 -0.094122 0.025498" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <!-- ===================== ultrasonic (HC-SR04) ===================== -->
+  <link name="ultrasonic_yoke_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.035"/>
+      <inertia ixx="0.00000986" ixy="0" ixz="0" iyy="0.00000788" iyz="0" izz="0.00001379"/>
+    </inertial>
+    <visual>
+      <xacro:if value="${use_meshes}"><origin xyz="0 0 0" rpy="0 0 0"/></xacro:if>
+      <xacro:unless value="${use_meshes}"><origin xyz="0.02 0 0" rpy="0 0 0"/></xacro:unless>
+      <xacro:mesh_or name="ultrasonic_yoke_link">
+        <geometry><box size="0.02 0.045 0.02"/></geometry>
+      </xacro:mesh_or>
+      <material name="ultrasonic"><color rgba="0.25 0.55 0.85 1.0"/></material>
+    </visual>
+  </link>
+  <joint name="ultrasonic_height_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="ultrasonic_yoke_link"/>
+    <origin xyz="0.155819 0.000191 ${0.037522 + ultrasonic_height_offset}" rpy="0 0 0"/>
+  </joint>
+  <link name="ultrasonic_sensor_frame"/>
+  <joint name="ultrasonic_sensor_frame_joint" type="fixed">
+    <parent link="ultrasonic_yoke_link"/>
+    <child link="ultrasonic_sensor_frame"/>
+    <origin xyz="0.030 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ===================== camera (Kisonli PC-2 on slider + tilt head; CAD shows a C260) ===================== -->
+  <link name="webcam_slider_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.025"/>
+      <inertia ixx="0.00000594" ixy="0" ixz="0" iyy="0.00000594" iyz="0" izz="0.00000454"/>
+    </inertial>
+    <visual>
+      <xacro:if value="${use_meshes}"><origin xyz="0 0 0" rpy="0 0 0"/></xacro:if>
+      <xacro:unless value="${use_meshes}"><origin xyz="0 0 0.018" rpy="0 0 0"/></xacro:unless>
+      <xacro:mesh_or name="webcam_slider_link">
+        <geometry><box size="0.02 0.02 0.036"/></geometry>
+      </xacro:mesh_or>
+      <material name="mount"><color rgba="0.55 0.58 0.62 1.0"/></material>
+    </visual>
+  </link>
+  <joint name="webcam_height_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="webcam_slider_link"/>
+    <origin xyz="0.109 0 ${0.120 + camera_height_offset}" rpy="0 0 0"/>
+  </joint>
+
+  <link name="webcam_tilt_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.100"/>
+      <inertia ixx="0.00007941" ixy="0" ixz="0" iyy="0.00009750" iyz="0" izz="0.00011691"/>
+    </inertial>
+    <visual>
+      <xacro:if value="${use_meshes}"><origin xyz="0 0 0" rpy="0 0 0"/></xacro:if>
+      <xacro:unless value="${use_meshes}"><origin xyz="0.07 0 0.044" rpy="0 0 0"/></xacro:unless>
+      <xacro:mesh_or name="webcam_tilt_link">
+        <geometry><box size="0.03 0.08 0.03"/></geometry>
+      </xacro:mesh_or>
+      <material name="camera"><color rgba="0.20 0.22 0.25 1.0"/></material>
+    </visual>
+  </link>
+  <joint name="webcam_tilt_joint" type="fixed">
+    <parent link="webcam_slider_link"/>
+    <child link="webcam_tilt_link"/>
+    <origin xyz="0.017 0 0.036" rpy="0 ${camera_tilt_deg * pi / 180.0} 0"/>
+  </joint>
+
+  <link name="camera_link"/>
+  <joint name="camera_link_joint" type="fixed">
+    <parent link="webcam_tilt_link"/>
+    <child link="camera_link"/>
+    <origin xyz="0.084 0 0.044" rpy="0 0 0"/>
+  </joint>
+  <link name="camera_optical_frame"/>
+  <joint name="camera_optical_joint" type="fixed">
+    <parent link="camera_link"/>
+    <child link="camera_optical_frame"/>
+    <origin xyz="0 0 0" rpy="${-pi/2} 0 ${-pi/2}"/>
+  </joint>
+
+  <!-- ===================== IMU (MPU6050) ===================== -->
+  <!-- Centre of the car (x, y = 0: midway between the axles), 20 mm above the 5 mm chassis plate
+       (plate top is 5 mm above base_link), so z = 0.025 m.
+       Mounted with +x BACKWARD, +y RIGHT, +z up: base_link turned 180 deg about z (yaw = pi).
+       At rest accel z ~ +9.8; turning left gives gyro z > 0; accelerating forward gives accel x < 0. -->
+  <link name="imu_link"/>
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+    <origin xyz="0 0 0.025" rpy="0 0 ${pi}"/>
+  </joint>
+
+  <!-- ===================== Gazebo (Harmonic) ===================== -->
+  <gazebo>
+    <!-- rear-wheel drive + front Ackermann steering; listens to /cmd_vel (Twist) -->
+    <plugin filename="gz-sim-ackermann-steering-system" name="gz::sim::systems::AckermannSteering">
+      <left_joint>rear_left_wheel_joint</left_joint>
+      <right_joint>rear_right_wheel_joint</right_joint>
+      <left_steering_joint>front_left_steer_joint</left_steering_joint>
+      <right_steering_joint>front_right_steer_joint</right_steering_joint>
+      <kingpin_width>${track}</kingpin_width>
+      <steering_limit>${steer_limit}</steering_limit>
+      <!-- steering joint P gain: the default (1) lags about 1 s; 10 gives about 0.1 s, close to the
+           MG996R servo (about 0.17 s per 60 deg). A slow steering model makes the car overshoot. -->
+      <steer_p_gain>10.0</steer_p_gain>
+      <wheel_base>${wheel_base}</wheel_base>
+      <wheel_separation>${track}</wheel_separation>
+      <wheel_radius>${wheel_radius}</wheel_radius>
+      <min_velocity>${-max_speed}</min_velocity>
+      <max_velocity>${max_speed}</max_velocity>
+      <min_acceleration>-3.0</min_acceleration>
+      <max_acceleration>3.0</max_acceleration>
+      <topic>/cmd_vel</topic>
+      <odom_topic>/odom</odom_topic>
+      <tf_topic>/model/rc_car/tf</tf_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_footprint</child_frame_id>
+      <odom_publish_frequency>30</odom_publish_frequency>
+    </plugin>
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>/joint_states</topic>
+    </plugin>
+    <!-- ground truth for testing localization: true pose of base_footprint in the world,
+         published on /ground_truth/odom (not used by the car's own software) -->
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <odom_frame>world</odom_frame>
+      <robot_base_frame>base_footprint</robot_base_frame>
+      <odom_topic>/ground_truth/odom</odom_topic>
+      <tf_topic>/ground_truth/tf</tf_topic>
+      <dimensions>2</dimensions>
+      <odom_publish_frequency>50</odom_publish_frequency>
+    </plugin>
+  </gazebo>
+
+  <gazebo reference="camera_link">
+    <sensor name="camera" type="camera">
+      <always_on>1</always_on>
+      <update_rate>${camera_rate}</update_rate>
+      <topic>/camera/image_raw</topic>
+      <gz_frame_id>camera_optical_frame</gz_frame_id>
+      <camera>
+        <!-- Kisonli PC-2: 1920x1080 30 fps, 90 deg DIAGONAL FOV, 16:9 -> 82.15 deg horizontal.
+             Simulated at 640x360 (same aspect ratio, cheaper to process). Calibrate the real camera. -->
+        <horizontal_fov>${camera_hfov_deg * pi / 180.0}</horizontal_fov>
+        <image><width>640</width><height>360</height><format>R8G8B8</format></image>
+        <clip><near>0.02</near><far>20</far></clip>
+        <camera_info_topic>/camera/camera_info</camera_info_topic>
+      </camera>
+    </sensor>
+  </gazebo>
+
+  <gazebo reference="imu_link">
+    <sensor name="imu" type="imu">
+      <always_on>1</always_on>
+      <update_rate>100</update_rate>
+      <topic>/imu</topic>
+      <gz_frame_id>imu_link</gz_frame_id>
+      <imu>
+        <angular_velocity>
+          <x><noise type="gaussian"><mean>0</mean><stddev>0.002</stddev></noise></x>
+          <y><noise type="gaussian"><mean>0</mean><stddev>0.002</stddev></noise></y>
+          <z><noise type="gaussian"><mean>0</mean><stddev>0.002</stddev></noise></z>
+        </angular_velocity>
+        <linear_acceleration>
+          <x><noise type="gaussian"><mean>0</mean><stddev>0.02</stddev></noise></x>
+          <y><noise type="gaussian"><mean>0</mean><stddev>0.02</stddev></noise></y>
+          <z><noise type="gaussian"><mean>0</mean><stddev>0.02</stddev></noise></z>
+        </linear_acceleration>
+      </imu>
+    </sensor>
+  </gazebo>
+
+  <!-- HC-SR04 modelled as a narrow lidar fan: 15 deg wide, 2 cm to 4 m -->
+  <gazebo reference="ultrasonic_sensor_frame">
+    <sensor name="ultrasonic" type="gpu_lidar">
+      <always_on>1</always_on>
+      <update_rate>20</update_rate>
+      <topic>/ultrasonic/scan</topic>
+      <gz_frame_id>ultrasonic_sensor_frame</gz_frame_id>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>9</samples>
+            <resolution>1</resolution>
+            <min_angle>-0.1309</min_angle>
+            <max_angle>0.1309</max_angle>
+          </horizontal>
+        </scan>
+        <range><min>0.02</min><max>4.0</max><resolution>0.003</resolution></range>
+        <noise><type>gaussian</type><mean>0</mean><stddev>0.005</stddev></noise>
+      </lidar>
+    </sensor>
+  </gazebo>
+
+</robot>
