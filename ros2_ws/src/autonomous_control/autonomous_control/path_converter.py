@@ -297,7 +297,8 @@ class PathConverter(Node):
         if len(msg.data) != 21:
             return
         self.latest_boundary_data = np.asarray(msg.data, dtype=np.float64)
-        self.publish_lane_markers()
+        if self.publish_visualization:          # RViz markers only (saves CPU on the car when off)
+            self.publish_lane_markers()
 
     def publish_lane_markers(self):
         data = self.latest_boundary_data
@@ -684,6 +685,12 @@ class PathConverter(Node):
                 self.show_window = False
 
     def camera_callback(self, msg):
+        # Without visualization only the image size is needed (for the intrinsics), and it is in
+        # the message header: skip converting every frame (saves CPU on the car's Raspberry Pi).
+        if not self.publish_visualization and not self.show_window:
+            if msg.width != self.image_width or msg.height != self.image_height:
+                self.update_intrinsics_for_image(msg.width, msg.height)
+            return
         try:
             image = self.bridge.imgmsg_to_cv2(
                 msg, desired_encoding='bgr8'

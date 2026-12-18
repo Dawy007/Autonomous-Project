@@ -1,0 +1,14 @@
+# Gazebo check of the car's CPU-saving settings (lane_preprocessing, path_generator, path_converter) + the 2.0 m threshold
+lane_preprocessing:
+  ros__parameters:
+    publish_debug_images: false
+path_generator:
+  ros__parameters:
+    draw_path_image: false
+path_converter:
+  ros__parameters:
+    publish_visualization: false
+obstacle_detector:
+  ros__parameters:
+    obstacle_threshold: 2.0
+    check_period_s: 0.05

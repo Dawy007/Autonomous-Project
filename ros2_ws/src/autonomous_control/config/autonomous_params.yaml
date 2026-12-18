@@ -180,7 +180,9 @@ obstacle_detector:
     obstacle_topic: /obstacle_detected     # output (must match: lane_manager)
 
     # ---- Tuning ------------------------------------------------------------
-    obstacle_threshold: 1.5       # [m] closer than this = obstacle
+    # [m] closer than this = obstacle. 2.0 m: in Gazebo 1.5 m starts the lane change too late (the box
+    # hides the tapes mid-change and the target lane is lost); 1.8 m touches the outer tape; 2.0 m passes.
+    obstacle_threshold: 2.0
     no_return_distance_m: 0.02    # [m] readings <= this mean "no echo" = clear
     sensor_timeout: 0.5           # [s] no data for this long = sensor fault
     check_period_s: 0.02          # [s] timeout check period
@@ -310,7 +312,7 @@ vehicle_visualizer:
     ackermann_topic: /ackermann_cmd
     obstacle_distance_topic: /obstacle_distance
     obstacle_topic: /obstacle_detected
-    obstacle_threshold_m: 1.5
+    obstacle_threshold_m: 2.0     # keep equal to obstacle_detector.obstacle_threshold
     obstacle_sensor_forward_offset_m: 0.185819
     obstacle_sensor_lateral_offset_m: 0.000191
     obstacle_minimum_readings: 3

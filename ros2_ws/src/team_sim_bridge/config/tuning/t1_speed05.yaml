@@ -1,0 +1,5 @@
+speed_controller:
+  ros__parameters:
+    max_speed_mps: 0.5
+    min_turn_speed_mps: 0.5
+    lane_change_speed_mps: 0.5

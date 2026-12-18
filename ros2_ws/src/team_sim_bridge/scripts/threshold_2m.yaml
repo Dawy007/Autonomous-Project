@@ -1,0 +1,4 @@
+# bisect test: the obstacle threshold of team commit 95c6b82 (newer commits use 1.5 m)
+obstacle_detector:
+  ros__parameters:
+    obstacle_threshold: 2.0

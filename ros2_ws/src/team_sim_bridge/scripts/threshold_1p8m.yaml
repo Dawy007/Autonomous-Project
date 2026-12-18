@@ -1,0 +1,4 @@
+# compromise: change early enough (>= ~1.8 m) but stay below ~1.9 m, where the other lane's box enters the +-7.5 deg beam
+obstacle_detector:
+  ros__parameters:
+    obstacle_threshold: 1.8
