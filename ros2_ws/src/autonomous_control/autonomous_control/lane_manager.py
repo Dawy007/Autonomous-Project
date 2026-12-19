@@ -108,6 +108,10 @@ class LaneManager(Node):
         # an obstacle stops the car (EMERGENCY_STOP, resumes when clear)
         # instead of starting another lane change. Task 2: 2.
         self.declare_parameter("max_lane_changes", 0)
+        # After a lane change starts, ignore the obstacle signal until it has
+        # cleared once, so the box that caused the change (still seen while
+        # passing it) is not taken for a new obstacle. False = off.
+        self.declare_parameter("obstacle_rearm_after_change", False)
         self.declare_parameter("publish_rate_hz", 10.0)
         self.declare_parameter("minimum_path_poses", 3)
         self.declare_parameter("expected_frame", "base_link")
@@ -146,6 +150,8 @@ class LaneManager(Node):
         self.lane_change_hold = float(get("lane_change_hold_s"))
         self.max_lane_changes = int(get("max_lane_changes"))
         self.lane_changes_done = 0
+        self.obstacle_rearm = bool(get("obstacle_rearm_after_change"))
+        self.obstacle_needs_clear = False
         self.raw_left_path: Optional[Path] = None
         self.raw_right_path: Optional[Path] = None
         self.lane_y = {"LEFT": None, "RIGHT": None}   # lane centre y at ref x
@@ -759,6 +765,7 @@ class LaneManager(Node):
             self.lane_change_start_time = now
             self.last_change_path = None
             self.lane_changes_done += 1
+            self.obstacle_needs_clear = self.obstacle_rearm
         elif old_state in changing:
             self.lane_change_start_time = None
             if new_state in (self.FOLLOW_LEFT, self.FOLLOW_RIGHT):
@@ -826,6 +833,10 @@ class LaneManager(Node):
         else:
             self.obstacle_count = 0
         obstacle = self.obstacle_count >= self.obstacle_confirm_samples
+        if self.obstacle_needs_clear:
+            if not raw_obstacle:
+                self.obstacle_needs_clear = False
+            obstacle = False
         changes_left = (self.max_lane_changes <= 0 or
                         self.lane_changes_done < self.max_lane_changes)
 
