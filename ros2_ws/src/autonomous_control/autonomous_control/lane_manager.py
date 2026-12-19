@@ -100,6 +100,10 @@ class LaneManager(Node):
         self.declare_parameter("lane_width_m", 0.40)
         self.declare_parameter("initial_lane", "RIGHT")
         self.declare_parameter("virtual_lane_reference_x_m", 0.6)
+        # With virtual lanes: how long a lane change may continue on its last
+        # path while the target lane is hidden (car straddling the centre tape
+        # beside the box). <= 0: use lost_lane_stop_s.
+        self.declare_parameter("lane_change_hold_s", 0.0)
         self.declare_parameter("publish_rate_hz", 10.0)
         self.declare_parameter("minimum_path_poses", 3)
         self.declare_parameter("expected_frame", "base_link")
@@ -135,9 +139,15 @@ class LaneManager(Node):
         self.lane_width = float(get("lane_width_m"))
         self.initial_lane = str(get("initial_lane")).upper()
         self.virtual_ref_x = float(get("virtual_lane_reference_x_m"))
+        self.lane_change_hold = float(get("lane_change_hold_s"))
         self.raw_left_path: Optional[Path] = None
         self.raw_right_path: Optional[Path] = None
         self.lane_y = {"LEFT": None, "RIGHT": None}   # lane centre y at ref x
+        # Last valid lane-change path: with virtual lanes it is held for up to
+        # lost_lane_stop_s when the target lane is briefly hidden (the box
+        # covers the tapes); pure_pursuit's motion compensation moves it.
+        self.last_change_path: Optional[Path] = None
+        self.last_change_time = 0.0
         self.obstacle_confirm_samples = max(
             1, int(get("obstacle_confirm_samples"))
         )
@@ -738,6 +748,7 @@ class LaneManager(Node):
         changing = (self.CHANGE_TO_LEFT, self.CHANGE_TO_RIGHT)
         if new_state in changing:
             self.lane_change_start_time = now
+            self.last_change_path = None
         elif old_state in changing:
             self.lane_change_start_time = None
             if new_state in (self.FOLLOW_LEFT, self.FOLLOW_RIGHT):
@@ -829,6 +840,14 @@ class LaneManager(Node):
             self.lane_lost_since = None
         elif self.lane_lost_since is None:
             self.lane_lost_since = now
+        hold_limit = (self.lane_change_hold if self.lane_change_hold > 0.0
+                      else self.lost_lane_stop)
+        change_hold_ok = (
+            self.virtual_lanes
+            and hold_limit > 0.0
+            and self.last_change_path is not None
+            and now - self.last_change_time <= hold_limit
+        )
         lane_lost_too_long = (
             self.lost_lane_stop > 0.0
             and self.lane_lost_since is not None
@@ -883,12 +902,18 @@ class LaneManager(Node):
         elif self.state == self.CHANGE_TO_RIGHT:
             # The source-lane path may disappear once the vehicle approaches
             # the obstacle. Continue if the destination path remains valid.
-            if not right_ok:
+            if not right_ok and not change_hold_ok:
                 self.get_logger().error(
                     "RIGHT destination path became invalid during "
                     "LEFT -> RIGHT change."
                 )
                 self.enter_emergency_stop()
+            elif not right_ok:
+                self.get_logger().warning(
+                    "RIGHT destination path hidden; holding the last "
+                    "lane-change path.",
+                    throttle_duration_sec=0.5,
+                )
             elif (
                 self.aligned_with_lane(self.right_path)
                 or self.current_lane == "RIGHT"
@@ -932,12 +957,18 @@ class LaneManager(Node):
         elif self.state == self.CHANGE_TO_LEFT:
             # The right/source path is allowed to be missing: the visible
             # left/destination path is sufficient to construct an escape path.
-            if not left_ok:
+            if not left_ok and not change_hold_ok:
                 self.get_logger().error(
                     "LEFT destination path became invalid during "
                     "RIGHT -> LEFT change."
                 )
                 self.enter_emergency_stop()
+            elif not left_ok:
+                self.get_logger().warning(
+                    "LEFT destination path hidden; holding the last "
+                    "lane-change path.",
+                    throttle_duration_sec=0.5,
+                )
             elif (
                 self.aligned_with_lane(self.left_path)
                 or self.current_lane == "LEFT"
@@ -993,6 +1024,13 @@ class LaneManager(Node):
                 )
                 if not self.path_valid(selected):
                     selected = self.left_path if left_ok else None
+
+        if self.state in (self.CHANGE_TO_LEFT, self.CHANGE_TO_RIGHT):
+            if self.path_valid(selected):
+                self.last_change_path = selected
+                self.last_change_time = now
+            elif change_hold_ok:
+                selected = self.last_change_path
 
         # Empty path is the stop request used by the existing architecture.
         if selected is None:
