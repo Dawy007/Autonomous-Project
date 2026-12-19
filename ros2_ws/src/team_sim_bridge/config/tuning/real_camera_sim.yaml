@@ -26,7 +26,7 @@ lane_manager:
     virtual_adjacent_lane: true
     initial_lane: RIGHT
     lane_width_m: 0.40
-    lane_change_length_m: 2.0
+    lane_change_length_m: 1.8
     lane_change_hold_s: 3.0
     lost_lane_stop_s: 1.0
     publish_rate_hz: 20.0
@@ -41,4 +41,4 @@ speed_controller:
     lane_change_speed_mps: 0.3
 obstacle_detector:
   ros__parameters:
-    obstacle_threshold: 2.4
+    obstacle_threshold: 2.2
