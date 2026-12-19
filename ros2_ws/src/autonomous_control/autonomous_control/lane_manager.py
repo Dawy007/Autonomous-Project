@@ -290,6 +290,17 @@ class LaneManager(Node):
             output.poses.append(pose)
         return output
 
+    def assign_by_continuity(self, visible, lanes):
+        """Match visible lanes to the nearest previous lane position; a lane
+        far (> half a lane width) from both is ignored for this frame."""
+        for y, path in visible:
+            side = min(("LEFT", "RIGHT"),
+                       key=lambda k: abs(y - self.lane_y[k]))
+            if abs(y - self.lane_y[side]) > 0.5 * self.lane_width:
+                continue
+            if lanes[side] is None:
+                lanes[side] = path
+
     def apply_virtual_lanes(self):
         """Set self.left_path/right_path from the visible lane(s)."""
         visible = []
@@ -308,18 +319,36 @@ class LaneManager(Node):
                 pick = min if self.initial_lane == "RIGHT" else max
                 y, path = pick(visible, key=lambda item: item[0])
                 lanes[self.initial_lane] = path
+            elif self.state in (self.FOLLOW_LEFT, self.FOLLOW_RIGHT):
+                # Following: the lane the car is in is the followed lane. A
+                # second visible lane counts only on the correct side, about
+                # one lane width away. This cannot put a lane off the track.
+                followed = "LEFT" if self.state == self.FOLLOW_LEFT else "RIGHT"
+                other = "RIGHT" if followed == "LEFT" else "LEFT"
+                y0, path0 = min(visible, key=lambda item: abs(item[0]))
+                # Only when clearly inside one lane (<= 15 cm of its centre for a
+                # 40 cm lane); straddling the centre tape uses continuity.
+                if abs(y0) <= 0.375 * self.lane_width:
+                    lanes[followed] = path0
+                    sign = 1.0 if other == "LEFT" else -1.0
+                    for y, path in visible:
+                        if path is path0:
+                            continue
+                        if abs((y - y0) - sign * self.lane_width) <= 0.5 * self.lane_width:
+                            lanes[other] = path
+                else:
+                    self.assign_by_continuity(visible, lanes)
             else:
-                for y, path in visible:
-                    side = min(("LEFT", "RIGHT"),
-                               key=lambda k: abs(y - self.lane_y[k]))
-                    if lanes[side] is None:
-                        lanes[side] = path
+                self.assign_by_continuity(visible, lanes)
             if lanes["LEFT"] is None and lanes["RIGHT"] is not None:
                 lanes["LEFT"] = self.shifted_path(lanes["RIGHT"], self.lane_width)
             elif lanes["RIGHT"] is None and lanes["LEFT"] is not None:
                 lanes["RIGHT"] = self.shifted_path(lanes["LEFT"], -self.lane_width)
             for side in ("LEFT", "RIGHT"):
-                self.lane_y[side] = self.path_y_at(lanes[side], self.virtual_ref_x)
+                if lanes[side] is not None:
+                    y = self.path_y_at(lanes[side], self.virtual_ref_x)
+                    if y is not None:
+                        self.lane_y[side] = y
 
         self.left_path = lanes["LEFT"]
         self.right_path = lanes["RIGHT"]
