@@ -32,6 +32,20 @@ class ObstacleDetector(Node):
             1, int(self.get_parameter("confirm_readings").value)
         )
         self.below_count = 0
+        # Approach filter (0 = off): an obstacle ahead in the lane is first
+        # seen near the threshold and then gets closer. Accept a detection
+        # only if it starts within approach_window_m below the threshold, and
+        # keep it until no reading below the threshold for approach_hold_s.
+        # Objects that appear suddenly much closer (a box beside the car seen
+        # by the wide ultrasonic cone, people's legs) are ignored.
+        self.declare_parameter("approach_window_m", 0.0)
+        self.declare_parameter("approach_hold_s", 1.5)
+        self.approach_window = float(
+            self.get_parameter("approach_window_m").value
+        )
+        self.approach_hold = float(self.get_parameter("approach_hold_s").value)
+        self.tracking = False
+        self.last_below_time = None
         self.no_return_distance = float(
             self.get_parameter("no_return_distance_m").value
         )
@@ -108,6 +122,8 @@ class ObstacleDetector(Node):
         self.timeout_reported = False
 
         below = distance <= self.obstacle_threshold
+        if self.approach_window > 0.0:
+            below = self.approach_filter(distance, below)
         self.below_count = self.below_count + 1 if below else 0
         detected = self.below_count >= self.confirm_readings
         if below and not detected:
@@ -127,6 +143,28 @@ class ObstacleDetector(Node):
         self.get_logger().debug(
             f"Distance={distance:.3f} m, obstacle={detected}"
         )
+
+    def approach_filter(self, distance: float, below: bool) -> bool:
+        now = self.get_clock().now().nanoseconds * 1e-9
+        if below:
+            if not self.tracking:
+                if distance < self.obstacle_threshold - self.approach_window:
+                    self.get_logger().info(
+                        f"Ignored {distance:.3f} m: appeared inside the "
+                        "approach window (side object or person).",
+                        throttle_duration_sec=0.5,
+                    )
+                    return False
+                self.tracking = True
+            self.last_below_time = now
+            return True
+        # Reading above the threshold / no echo: keep a tracked obstacle for
+        # approach_hold_s (the echo from a box comes and goes).
+        if self.tracking and self.last_below_time is not None \
+                and now - self.last_below_time <= self.approach_hold:
+            return True
+        self.tracking = False
+        return False
 
     def check_sensor_timeout(self):
         # Do not manufacture an obstacle at startup. No Bool is published
