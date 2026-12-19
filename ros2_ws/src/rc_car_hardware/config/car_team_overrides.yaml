@@ -61,7 +61,7 @@ path_converter:
 
 obstacle_detector:
   ros__parameters:
-    confirm_readings: 3                   # our patch: 3 readings in a row (0.2 s); one false 0.64 m echo started a lane change
+    confirm_readings: 1                   # our patch (1 = off): the box at 2 m gives only single short readings, so 3 could miss it
     # Team default 1.5 m starts the lane change too late: in Gazebo (2026-12-19) the box then hides
     # the tapes mid-change and the left lane is lost (FAIL). 1.8 m: finishes but touches the left
     # outer tape. 2.0 m: PASS (0 touches, 13.8 / 7.5 cm from the boxes). Safe for this layout:
