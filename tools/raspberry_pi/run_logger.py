@@ -97,8 +97,11 @@ def log(path, duration):
         while time.monotonic() - t0 < duration and not os.path.exists(path + '.stop'):
             rclpy.spin_once(node, timeout_sec=0.01)
             now = time.monotonic()
-            # Once the car has moved, 1.5 s without a non-zero speed command = run over.
-            if state.get('moving') and now - state.get('last_go', now) > 1.5 \
+            # Once the car has moved: run over when zero-speed commands are still arriving (one within
+            # 0.3 s) but none non-zero for 1.5 s. Checking that commands arrive keeps a stalled logger
+            # (Pi overloaded) from ending the run while the car is still driving.
+            if state.get('moving') and now - state.get('cmd_t', 0.0) < 0.3 \
+                    and now - state.get('last_go', now) > 1.5 \
                     and not os.path.exists(path + '.stopped'):
                 open(path + '.stopped', 'w').close()
             if now >= next_t:
