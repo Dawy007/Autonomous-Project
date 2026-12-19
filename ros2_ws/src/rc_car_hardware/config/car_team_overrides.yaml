@@ -70,6 +70,15 @@ lane_manager:
     # Our lane_manager patch: stop when the followed lane is missing for 1 s (team code holds the
     # last steering at full speed; on 2026-12-19 the car drove ~0.75 m blind past the tape end).
     lost_lane_stop_s: 1.0
+    publish_rate_hz: 20.0                 # team 10: the path waited up to 100 ms here
+
+pure_pursuit:
+  ros__parameters:
+    # Our pure_pursuit patch: steer on the path moved into the car's current pose (odometry). The
+    # car wove with a growing swing at 0.8 m/s (heading +-10 deg -> 35 deg over 10 m, 2026-12-19)
+    # because it steered on a view 0.2-0.3 s old.
+    motion_compensation: true
+    path_latency_s: 0.10                  # camera frame -> path stamp (detection ~70 ms)
 
 speed_controller:
   ros__parameters:
