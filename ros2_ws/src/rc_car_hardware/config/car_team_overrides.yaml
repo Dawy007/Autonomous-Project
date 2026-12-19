@@ -25,6 +25,10 @@ lane_preprocessing:
     # bottom, beyond the team limits (start-up gap 70 %, separation 85 %), so no pair was accepted.
     max_initial_gap_ratio: 0.95           # our lane_preprocessing patch (team code: fixed 0.70)
     max_boundary_separation_ratio: 1.20
+    # Our lane_preprocessing patch: rebuild a briefly lost tape from the visible one plus the gap
+    # measured while both were seen (at 0.8 m/s one tape dropped out 11-39 % of the time and the car
+    # stopped at ~4.5 m). Both tapes lost (end of the track) still stops the car.
+    single_boundary_fallback_s: 1.5
     publish_debug_images: false           # CPU: no mask / debug images (needs team branch car-cpu-options)
 
 path_generator:
