@@ -105,12 +105,22 @@ class LanePreprocessing(Node):
             # False: skip drawing and publishing the mask / debug images (saves CPU on the
             # car's Raspberry Pi). Boundary detection and /lane_perception/boundaries are unchanged.
             'publish_debug_images': True,
+            # Tape mask: 'fixed' = lightness below dark_threshold (default). 'relative' = darker than
+            # the local floor by relative_dark_ratio, where the local floor is the lightness after a
+            # morphological closing that erases thin dark lines. Use 'relative' on glossy or bright
+            # floors, where black tape reflects light and is far brighter than dark_threshold.
+            'threshold_mode': 'fixed',
+            'relative_dark_ratio': 0.25,
+            'relative_background_kernel': [41, 9],
         }
         for name, default in parameter_defaults.items():
             self.declare_parameter(name, default)
         get = lambda name: self.get_parameter(name).value
         self.display_enabled = bool(get('display_enabled'))
         self.publish_debug_images = bool(get('publish_debug_images'))
+        self.threshold_mode = str(get('threshold_mode')).lower()
+        self.relative_dark_ratio = float(get('relative_dark_ratio'))
+        self.relative_background_kernel = tuple(int(v) for v in get('relative_background_kernel'))
 
         self.roi_top_ratio = float(get('roi_top_ratio'))
         self.roi_bottom_ratio = float(get('roi_bottom_ratio'))
@@ -475,12 +485,27 @@ class LanePreprocessing(Node):
         )
 
         # Dark pixels become white.
-        _, binary = cv2.threshold(
-            blurred,
-            self.dark_threshold,
-            255,
-            cv2.THRESH_BINARY_INV
-        )
+        if self.threshold_mode == 'relative':
+            # local floor lightness: a closing removes dark structures narrower than the kernel
+            background = cv2.morphologyEx(
+                blurred,
+                cv2.MORPH_CLOSE,
+                cv2.getStructuringElement(
+                    cv2.MORPH_RECT,
+                    self.relative_background_kernel
+                )
+            )
+            limit = background.astype(np.float32) * (1.0 - self.relative_dark_ratio)
+            binary = np.where(
+                blurred.astype(np.float32) < limit, 255, 0
+            ).astype(np.uint8)
+        else:
+            _, binary = cv2.threshold(
+                blurred,
+                self.dark_threshold,
+                255,
+                cv2.THRESH_BINARY_INV
+            )
 
         # No morphological opening:
         # it can remove thin distant tape markings.
