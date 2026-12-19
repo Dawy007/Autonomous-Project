@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 
+import time
+
 import cv2
 import numpy as np
 
@@ -95,6 +97,10 @@ class LanePreprocessing(Node):
             # Identity start-up: largest gap between neighbouring boundaries, as a fraction of the
             # image width, at 70 % of the ROI height. A narrow-lens camera sees a wider lane.
             'max_initial_gap_ratio': 0.70,
+            # Single-tape fallback: when one boundary of a neighbouring pair (B1-B2 or B2-B3) is
+            # lost, rebuild it from the visible one plus the image-space gap last measured while both
+            # were seen, for at most this many seconds. 0 = off (a lost boundary stays invalid).
+            'single_boundary_fallback_s': 0.0,
             'initial_image_width': 640,
             'initial_image_height': 480,
             'max_identity_missed_frames': 45,
@@ -203,6 +209,9 @@ class LanePreprocessing(Node):
         )
 
         self.max_initial_gap_ratio = float(get('max_initial_gap_ratio'))
+        self.single_boundary_fallback_s = float(get('single_boundary_fallback_s'))
+        self.pair_gap = [None, None, None]    # B1-B2, B2-B3, B1-B3: smoothed coefficient difference
+        self.pair_gap_time = [0.0, 0.0, 0.0]
         self.max_boundary_separation_ratio = float(
             get('max_boundary_separation_ratio')
         )
@@ -402,6 +411,11 @@ class LanePreprocessing(Node):
         # -------------------------------------------------
 
         boundaries = self.apply_temporal_smoothing(
+            boundaries
+        )
+
+        # 9b. Single-tape fallback (off unless single_boundary_fallback_s > 0).
+        boundaries = self.fill_missing_boundaries(
             boundaries
         )
 
@@ -1598,6 +1612,63 @@ class LanePreprocessing(Node):
     # =====================================================
     # 13. CALCULATE LANE CENTERS
     # =====================================================
+
+    def fill_missing_boundaries(self, boundaries):
+        """Rebuild a briefly lost boundary from a visible one.
+
+        While two boundaries are both detected, their coefficient difference
+        (image space) is smoothed and stored for that pair of slots. When one
+        of them is lost, it is rebuilt as the visible one plus/minus that gap,
+        if it was measured less than single_boundary_fallback_s ago.
+        Neighbouring pairs are preferred; rebuilt boundaries are never used to
+        measure or rebuild others.
+        """
+        if self.single_boundary_fallback_s <= 0.0:
+            return boundaries
+
+        now = time.monotonic()
+        pairs = ((0, 1), (1, 2), (0, 2))
+        real = [b['valid'] and not b.get('synthetic') for b in boundaries]
+
+        for pair, (i, j) in enumerate(pairs):
+            if real[i] and real[j]:
+                gap = (np.asarray(boundaries[j]['coefficients'], dtype=float) -
+                       np.asarray(boundaries[i]['coefficients'], dtype=float))
+                previous = self.pair_gap[pair]
+                self.pair_gap[pair] = (
+                    gap if previous is None else 0.7 * previous + 0.3 * gap
+                )
+                self.pair_gap_time[pair] = now
+
+        for missing in range(3):
+            if boundaries[missing]['valid']:
+                continue
+            for pair, (i, j) in enumerate(pairs):
+                if missing not in (i, j):
+                    continue
+                source_index = j if missing == i else i
+                if not real[source_index] or self.pair_gap[pair] is None:
+                    continue
+                if now - self.pair_gap_time[pair] > self.single_boundary_fallback_s:
+                    continue
+                source = boundaries[source_index]
+                sign = 1.0 if missing == j else -1.0      # gap = slot j - slot i
+                rebuilt = self.invalid_boundary()
+                rebuilt.update({
+                    'coefficients': (
+                        np.asarray(source['coefficients'], dtype=float) +
+                        sign * self.pair_gap[pair]
+                    ),
+                    'confidence': 0.5 * float(source['confidence']),
+                    'valid': True,
+                    'synthetic': True,
+                    'observed_y_min': source['observed_y_min'],
+                    'observed_y_max': source['observed_y_max'],
+                })
+                boundaries[missing] = rebuilt
+                break
+
+        return boundaries
 
     def calculate_lane_centers(self, boundaries):
 
