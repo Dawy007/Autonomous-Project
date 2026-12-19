@@ -60,9 +60,15 @@ def generate_launch_description():
         DeclareLaunchArgument('localization', default_value='true', description='start wheel odometry + IMU EKF'),
         DeclareLaunchArgument('odom_source', default_value='ekf', description='ekf or gazebo: odometry the pipeline uses'),
         DeclareLaunchArgument('extra_params', default_value='', description='optional YAML layered on top of the team settings'),
+        # Simulated camera; defaults = the team's level Isaac-like camera. The real car's camera:
+        # camera_hfov_deg:=47.2 camera_tilt_deg:=8.9 camera_height_offset:=-0.052 (+ real_camera_sim.yaml)
+        DeclareLaunchArgument('camera_hfov_deg', default_value='81.2'),
+        DeclareLaunchArgument('camera_tilt_deg', default_value='0.0'),
+        DeclareLaunchArgument('camera_height_offset', default_value='0.0'),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(os.path.join(car, 'launch', 'demo.launch.py')),
-            launch_arguments={'camera_tilt_deg': '0.0', 'camera_hfov_deg': '81.2', 'gazebo_gui': lc('gazebo_gui'),
+            launch_arguments={'camera_tilt_deg': lc('camera_tilt_deg'), 'camera_hfov_deg': lc('camera_hfov_deg'),
+                              'camera_height_offset': lc('camera_height_offset'), 'gazebo_gui': lc('gazebo_gui'),
                               'track': lc('track'),
                               'rviz_config': os.path.join(get_package_share_directory('team_sim_bridge'),
                                                           'config', 'autonomy.rviz')}.items()),

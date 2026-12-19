@@ -1,0 +1,48 @@
+# Gazebo with the REAL car's camera and pipeline settings (2026-12-19). Use with
+#   LAUNCH_ARGS="camera_hfov_deg:=47.2 camera_tilt_deg:=8.9 camera_height_offset:=-0.052"
+#   EXTRA_PARAMS=<this file> bash test_autonomy.sh task2 ekf
+lane_preprocessing:
+  ros__parameters:
+    roi_top_ratio: 0.40
+    min_vertical_span: 0.30
+    max_tape_width_ratio: 0.15
+    max_initial_gap_ratio: 1.30
+    max_boundary_separation_ratio: 1.60
+    single_boundary_fallback_s: 1.5
+    relabel_two_boundaries: true
+path_generator:
+  ros__parameters:
+    roi_top_ratio: 0.40
+path_converter:
+  ros__parameters:
+    roi_top_ratio: 0.40
+    focal_length_mm: 2.8
+    horizontal_aperture_mm: 2.4447
+    vertical_aperture_mm: 1.3752
+    camera_pitch_deg: 8.9
+    camera_height: 0.155            # CAD 0.207 m - 0.052 m, as on the real car
+lane_manager:
+  ros__parameters:
+    virtual_adjacent_lane: true
+    initial_lane: RIGHT
+    lane_width_m: 0.40
+    lane_change_length_m: 1.8
+    lane_change_hold_s: 3.0
+    max_lane_changes: 2
+    obstacle_rearm_after_change: true
+    lost_lane_stop_s: 1.0
+    publish_rate_hz: 20.0
+pure_pursuit:
+  ros__parameters:
+    motion_compensation: true
+    path_latency_s: 0.10
+speed_controller:
+  ros__parameters:
+    max_speed_mps: 0.3
+    min_turn_speed_mps: 0.3
+    lane_change_speed_mps: 0.3
+obstacle_detector:
+  ros__parameters:
+    obstacle_threshold: 2.2
+    approach_window_m: 0.7
+    approach_hold_s: 1.5

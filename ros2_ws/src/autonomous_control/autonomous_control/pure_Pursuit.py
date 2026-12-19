@@ -28,6 +28,7 @@ the steering command with the commanded speed into one AckermannDriveStamped
 message, avoiding competing publishers on /ackermann_cmd.
 """
 
+import collections
 import math
 from typing import List, Optional, Tuple
 
@@ -96,6 +97,13 @@ class PurePursuit(Node):
         self.declare_parameter("minimum_path_poses", 2)
         self.declare_parameter("path_timeout_s", 0.5)
         self.declare_parameter("path_hold_timeout_s", 1.0)
+        # Motion compensation: the lane path describes the road where the car
+        # was when the camera frame was taken. With this on, each path is
+        # moved into the car's current pose (from odometry) before steering,
+        # which removes the perception delay and the gap between frames.
+        # path_latency_s = time from the camera frame to the path's stamp.
+        self.declare_parameter("motion_compensation", False)
+        self.declare_parameter("path_latency_s", 0.1)
 
         get = lambda name: self.get_parameter(name).value
 
@@ -122,6 +130,11 @@ class PurePursuit(Node):
         self.last_speed_time: Optional[float] = None
         self.odom_frame_id = "odom"
         self.odom_pose: Optional[Tuple[float, float, float, float]] = None
+        self.motion_compensation = bool(get("motion_compensation"))
+        self.path_latency = max(0.0, float(get("path_latency_s")))
+        self.pose_history = collections.deque(maxlen=300)   # (t, x, y, yaw)
+        self.path_key = None
+        self.path_ref_pose: Optional[Tuple[float, float, float]] = None
         self.active_lookahead = self.lookahead_distance
         self.max_steering_angle = abs(
             float(get("max_steering_angle_rad"))
@@ -220,6 +233,42 @@ class PurePursuit(Node):
     def path_callback(self, msg: Path):
         self.path = msg
         self.last_path_time = self.get_clock().now().nanoseconds * 1e-9
+        if self.motion_compensation:
+            # lane_manager republishes the same path: keep its reference pose.
+            key = (msg.header.stamp.sec, msg.header.stamp.nanosec)
+            if key != self.path_key:
+                self.path_key = key
+                stamp = msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9
+                self.path_ref_pose = self.pose_at(stamp - self.path_latency)
+
+    def pose_at(self, t: float) -> Optional[Tuple[float, float, float]]:
+        """Odometry pose (x, y, yaw) at time t, interpolated from history."""
+        if not self.pose_history:
+            return None
+        history = self.pose_history
+        if t <= history[0][0]:
+            return history[0][1:]
+        if t >= history[-1][0]:
+            return history[-1][1:]
+        for (t0, x0, y0, a0), (t1, x1, y1, a1) in zip(history, list(history)[1:]):
+            if t0 <= t <= t1:
+                f = (t - t0) / max(t1 - t0, 1e-9)
+                da = math.atan2(math.sin(a1 - a0), math.cos(a1 - a0))
+                return (x0 + f * (x1 - x0), y0 + f * (y1 - y0), a0 + f * da)
+        return history[-1][1:]
+
+    def compensate(self, x: float, y: float) -> Point2D:
+        """Move a path point from the reference pose into the current pose."""
+        if (not self.motion_compensation or self.path_ref_pose is None
+                or self.odom_pose is None):
+            return x, y
+        rx, ry, ra = self.path_ref_pose
+        cx, cy, _, ca = self.odom_pose
+        wx = rx + x * math.cos(ra) - y * math.sin(ra)
+        wy = ry + x * math.sin(ra) + y * math.cos(ra)
+        dx, dy = wx - cx, wy - cy
+        return (dx * math.cos(ca) + dy * math.sin(ca),
+                -dx * math.sin(ca) + dy * math.cos(ca))
 
     def odom_callback(self, msg: Odometry):
         linear = msg.twist.twist.linear
@@ -248,6 +297,11 @@ class PurePursuit(Node):
             float(position.z),
             yaw,
         )
+        if self.motion_compensation:
+            t = msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9
+            if t <= 0.0:
+                t = self.last_speed_time
+            self.pose_history.append((t, float(position.x), float(position.y), yaw))
 
     def update_lookahead(self):
         """Set the lookahead distance from the measured (odometry) speed."""
@@ -296,6 +350,7 @@ class PurePursuit(Node):
 
             if not math.isfinite(x_center) or not math.isfinite(y_center):
                 continue
+            x_center, y_center = self.compensate(x_center, y_center)
 
             x_rear = x_center + self.rear_axle_offset
             y_rear = y_center

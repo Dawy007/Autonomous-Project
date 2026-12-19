@@ -8,6 +8,11 @@ mode, so frames are captured at 1280x720 and resized (1.3 ms). Raw YUYV is only 
 The camera has continuous autofocus, which is switched off here: refocusing mid-run blurs frames
 and changes the image scale the lane projection relies on.
 
+Fixed short exposure + automatic gain (auto_gain_target > 0): the camera's own auto exposure
+lengthens the exposure in dim light (~20 ms in the corridor) and the tape blurs at 0.8 m/s. With a
+fixed exposure the node instead adjusts the sensor gain every auto_gain_period_s so the median
+brightness of the lower half of the image (the floor) stays near auto_gain_target.
+
 A capture thread publishes each frame as soon as it arrives (a separate publish timer at the same
 rate would beat against the camera clock and drop about half the frames). `publish_every` = N
 publishes every N-th frame, e.g. 2 for 15 Hz.
@@ -42,10 +47,18 @@ class CameraNode(Node):
         p('focus_absolute', 0)           # used when autofocus is off (0 = far)
         p('auto_exposure', True)
         p('exposure_time', 332)          # used when auto_exposure is off (100 us units)
+        p('gain', -1)                    # sensor gain 16-255; -1 = leave the camera's value
+        p('auto_gain_target', 0)         # floor brightness 0-255 to hold with the gain; 0 = off
+        p('auto_gain_period_s', 0.3)
         g = lambda n: self.get_parameter(n).value
         self.dev, self.w, self.h = g('device'), g('width'), g('height')
         self.frame_id = g('frame_id')
-        self.set_controls(g('autofocus'), g('focus_absolute'), g('auto_exposure'), g('exposure_time'))
+        self.gain = g('gain') if g('gain') >= 0 else 32
+        self.gain_target = float(g('auto_gain_target'))
+        self.gain_period = float(g('auto_gain_period_s'))
+        self.gain_next = 0.0
+        self.gain_busy = False
+        self.set_controls(g('autofocus'), g('focus_absolute'), g('auto_exposure'), g('exposure_time'), g('gain'))
 
         self.cap = cv2.VideoCapture(self.dev, cv2.CAP_V4L2)
         self.cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*'MJPG'))
@@ -80,13 +93,15 @@ class CameraNode(Node):
                                   g('fps') / self.every, self.info.k[0],
                                   'reduced JPEG decode 1/%d' % ratio if self.decode_flag is not None else 'decode + resize'))
 
-    def set_controls(self, autofocus, focus, auto_exp, exposure):
+    def set_controls(self, autofocus, focus, auto_exp, exposure, gain=-1):
         ctrls = ['focus_automatic_continuous=%d' % int(autofocus)]
         if not autofocus:
             ctrls.append('focus_absolute=%d' % focus)
         ctrls.append('auto_exposure=%d' % (3 if auto_exp else 1))
         if not auto_exp:
             ctrls.append('exposure_time_absolute=%d' % exposure)
+        if gain >= 0:
+            ctrls.append('gain=%d' % gain)
         for c in ctrls:                  # one at a time: an unsupported control must not block the rest
             r = subprocess.run(['v4l2-ctl', '-d', self.dev, '-c', c], capture_output=True, text=True)
             if r.returncode != 0:
@@ -129,6 +144,26 @@ class CameraNode(Node):
             if f.shape[1] != self.w or f.shape[0] != self.h:
                 f = cv2.resize(f, (self.w, self.h), interpolation=cv2.INTER_AREA)
             self.publish(f)
+            if self.gain_target > 0:
+                self.update_gain(f)
+
+    def update_gain(self, f):
+        now = time.monotonic()
+        if now < self.gain_next or self.gain_busy:
+            return
+        self.gain_next = now + self.gain_period
+        floor = float(cv2.cvtColor(f[self.h // 2::4, ::4], cv2.COLOR_BGR2GRAY).mean())
+        # damped proportional step; brightness is roughly proportional to gain below saturation
+        new = self.gain * (self.gain_target / max(floor, 1.0)) ** 0.7
+        new = int(round(min(255.0, max(16.0, new))))
+        if abs(new - self.gain) < max(2, 0.04 * self.gain):
+            return
+        self.gain, self.gain_busy = new, True
+
+        def apply():
+            subprocess.run(['v4l2-ctl', '-d', self.dev, '-c', 'gain=%d' % new], capture_output=True)
+            self.gain_busy = False
+        threading.Thread(target=apply, daemon=True).start()
 
     def publish(self, f):
         stamp = self.get_clock().now().to_msg()

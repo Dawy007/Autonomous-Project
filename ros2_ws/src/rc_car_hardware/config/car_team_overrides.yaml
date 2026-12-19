@@ -8,35 +8,98 @@
 lane_preprocessing:
   ros__parameters:
     display_enabled: false                # no screen on the Pi
-    publish_debug_images: false           # CPU: no mask / debug images / Hough lines
+    # Real camera 15.5 cm above the floor, tilted 8.9 deg down: row 40 % of the image is the floor
+    # ~1.45 m ahead (the vanishing point is at row ~62 of 360).
+    roi_top_ratio: 0.40
+    # Glossy floor: black tape reads 85-150 of 255 (floor 180-210), so the fixed threshold 55 finds
+    # nothing. Relative: tape = darker than the local floor by this ratio.
+    threshold_mode: relative
+    relative_dark_ratio: 0.20             # tape 20 % darker than the local floor (0.15 picks up terrazzo speckles)
+    # A track must cover 30 % of the ROI height (team default 5 %): drops short dark blobs such as
+    # people's feet and legs and reflections, which otherwise take a boundary slot (2026-12-19).
+    min_vertical_span: 0.30
+    # Team value 0.065 suits the wide simulated camera. The real lens is narrower (47 deg), so near the
+    # bottom of the image the tape is 60-80 px wide (> 0.065 * 640 = 42 px) and those rows were dropped.
+    max_tape_width_ratio: 0.15
+    # Narrow lens: the 40 cm lane spans ~500 px (78 %) at 70 % of the ROI height and ~640 px at the
+    # bottom, beyond the team limits (start-up gap 70 %, separation 85 %), so no pair was accepted.
+    max_initial_gap_ratio: 1.30           # our lane_preprocessing patch (team code: fixed 0.70); fitted lines may run past the image edge
+    max_boundary_separation_ratio: 1.60
+    # Our lane_preprocessing patch: rebuild a briefly lost tape from the visible one plus the gap
+    # measured while both were seen (at 0.8 m/s one tape dropped out 11-39 % of the time and the car
+    # stopped at ~4.5 m). Both tapes lost (end of the track) still stops the car.
+    single_boundary_fallback_s: 1.5
+    # Our patch: two visible tapes are always published as a neighbouring pair (the 47 deg camera sees
+    # one lane at a time; lane_manager's virtual lane decides which one it is).
+    relabel_two_boundaries: true
+    publish_debug_images: false           # CPU: no mask / debug images (needs team branch car-cpu-options)
 
 path_generator:
   ros__parameters:
-    draw_path_image: false                # CPU: no path image; paths published from the boundaries
+    roi_top_ratio: 0.40                   # must match lane_preprocessing
+    draw_path_image: false                # CPU: no path image (needs team branch car-cpu-options)
 
 path_converter:
   ros__parameters:
+    roi_top_ratio: 0.40                   # must match lane_preprocessing
     show_window: false
     publish_visualization: false         # the distance-marker image costs a lot of CPU on the Pi
-    # Kisonli PC-2: 90 deg diagonal at 16:9 = 82.15 deg horizontal. The team model is a 2.8 mm lens,
-    # so the equivalent sensor is 2 * 2.8 * tan(41.075 deg) = 4.873 mm wide, 2.741 mm high (16:9).
+    # Measured 2026-12-19 (not the datasheet's 90 deg diagonal): a cross tape 1.0 m from the lens
+    # plus the vanishing point of the two lane tapes give f = 733 px at 640x360, i.e. 47.2 deg
+    # horizontal. Kept as the team's 2.8 mm lens: aperture = 2.8 * 640 / 733 = 2.445 mm wide,
+    # 2.8 * 360 / 733 = 1.375 mm high.
     focal_length_mm: 2.8
-    horizontal_aperture_mm: 4.873
-    vertical_aperture_mm: 2.741
+    horizontal_aperture_mm: 2.4447
+    vertical_aperture_mm: 1.3752
     # Camera position relative to base_link (middle of the wheelbase): from our URDF/TF.
-    # The projection assumes a LEVEL camera (no pitch). MEASURE camera_height on the car:
-    # the lens centre's height above the FLOOR, in metres.
-    camera_forward_offset: 0.220
-    camera_height: 0.176                  # placeholder from CAD - replace with the measured value
+    # camera_height: the lens centre's height above the FLOOR, in metres.
+    # camera_pitch_deg (our path_converter patch): downward tilt of the camera, 0 = level.
+    camera_forward_offset: 0.210          # camera ahead of base_link (mid-wheelbase), from the level-camera URDF
+    camera_height: 0.155                  # measured 2026-12-19: lens centre 15.5 cm above the floor
+    camera_pitch_deg: 8.9                 # re-measured on the corridor track (mount had moved from 6.35):
+                                          # vanishing point row ~62 with f = 733 px; projected gap 0.396 m
 
 obstacle_detector:
   ros__parameters:
+    confirm_readings: 1                   # our patch (1 = off): the box at 2 m gives only single short readings, so 3 could miss it
+    # Our patch: accept an obstacle only if first seen 1.5-2.2 m ahead, hold it 1.5 s through missing
+    # echoes. Ignores boxes beside the car (wide ultrasonic cone) and people near the start (run 5).
+    approach_window_m: 0.7
+    approach_hold_s: 1.5
     # Team default 1.5 m starts the lane change too late: in Gazebo (2026-12-19) the box then hides
     # the tapes mid-change and the left lane is lost (FAIL). 1.8 m: finishes but touches the left
     # outer tape. 2.0 m: PASS (0 touches, 13.8 / 7.5 cm from the boxes). Safe for this layout:
     # the other lane's box is never within 2 m ahead (boxes at 4 m right, 8 m left).
-    obstacle_threshold: 2.0
+    obstacle_threshold: 2.2               # 2026-12-19 real-camera Gazebo with the 1.8 m lane change: boxes cleared
+                                          # by 9.2 / 8.9 cm (2.0 m + 2.0 m change: only 3.6 / 2.5 cm)
     check_period_s: 0.05                  # CPU: sensor-timeout check at 20 Hz instead of 50 Hz
+
+lane_manager:
+  ros__parameters:
+    # Our lane_manager patch: stop when the followed lane is missing for 1 s (team code holds the
+    # last steering at full speed; on 2026-12-19 the car drove ~0.75 m blind past the tape end).
+    lost_lane_stop_s: 1.0
+    publish_rate_hz: 20.0                 # team 10: the path waited up to 100 ms here
+    # Our patch: the camera cannot see the neighbouring lane, so it is built 0.40 m beside the visible
+    # one. The car starts in the RIGHT lane (Task 2). Gazebo with the real camera: Task 2 PASS at 0.5 m/s.
+    virtual_adjacent_lane: true
+    initial_lane: RIGHT
+    lane_width_m: 0.40
+    # Real car: the team's 1.2 m lane change turned the car 25 deg and the narrow camera then lost the
+    # tapes. 1.8 m (max ~23 deg path, 12 deg in Gazebo) and the last lane-change path held for up to 3 s
+    # while the box hides the target lane (followed on odometry by pure_pursuit).
+    lane_change_length_m: 1.8
+    lane_change_hold_s: 3.0
+    max_lane_changes: 2                   # our patch: Task 2 has two; after that an obstacle stops the car
+    obstacle_rearm_after_change: true     # our patch: the box that caused a change counts again only after it clears
+
+pure_pursuit:
+  ros__parameters:
+    # Our pure_pursuit patch: steer on the path moved into the car's current pose (odometry). The
+    # car wove with a growing swing at 0.8 m/s (heading +-10 deg -> 35 deg over 10 m, 2026-12-19)
+    # because it steered on a view 0.2-0.3 s old.
+    motion_compensation: true
+    path_latency_s: 0.10                  # camera frame -> path stamp (detection ~70 ms)
 
 speed_controller:
   ros__parameters:

@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 
+import time
+
 import cv2
 import numpy as np
 
@@ -92,6 +94,18 @@ class LanePreprocessing(Node):
             'minimum_confidence': 0.25,
             'min_boundary_separation_ratio': 0.008,
             'max_boundary_separation_ratio': 0.85,
+            # Identity start-up: largest gap between neighbouring boundaries, as a fraction of the
+            # image width, at 70 % of the ROI height. A narrow-lens camera sees a wider lane.
+            'max_initial_gap_ratio': 0.70,
+            # Single-tape fallback: when one boundary of a neighbouring pair (B1-B2 or B2-B3) is
+            # lost, rebuild it from the visible one plus the image-space gap last measured while both
+            # were seen, for at most this many seconds. 0 = off (a lost boundary stays invalid).
+            'single_boundary_fallback_s': 0.0,
+            # When exactly two boundaries are valid, publish them as a neighbouring pair (B1-B2),
+            # ordered left to right, so path_generator always builds a lane from them. For a narrow
+            # camera that sees one lane at a time; lane_manager's virtual_adjacent_lane then decides
+            # which physical lane it is. False = publish the tracker's identities unchanged.
+            'relabel_two_boundaries': False,
             'initial_image_width': 640,
             'initial_image_height': 480,
             'max_identity_missed_frames': 45,
@@ -105,12 +119,22 @@ class LanePreprocessing(Node):
             # False: skip drawing and publishing the mask / debug images (saves CPU on the
             # car's Raspberry Pi). Boundary detection and /lane_perception/boundaries are unchanged.
             'publish_debug_images': True,
+            # Tape mask: 'fixed' = lightness below dark_threshold (default). 'relative' = darker than
+            # the local floor by relative_dark_ratio, where the local floor is the lightness after a
+            # morphological closing that erases thin dark lines. Use 'relative' on glossy or bright
+            # floors, where black tape reflects light and is far brighter than dark_threshold.
+            'threshold_mode': 'fixed',
+            'relative_dark_ratio': 0.25,
+            'relative_background_kernel': [41, 9],
         }
         for name, default in parameter_defaults.items():
             self.declare_parameter(name, default)
         get = lambda name: self.get_parameter(name).value
         self.display_enabled = bool(get('display_enabled'))
         self.publish_debug_images = bool(get('publish_debug_images'))
+        self.threshold_mode = str(get('threshold_mode')).lower()
+        self.relative_dark_ratio = float(get('relative_dark_ratio'))
+        self.relative_background_kernel = tuple(int(v) for v in get('relative_background_kernel'))
 
         self.roi_top_ratio = float(get('roi_top_ratio'))
         self.roi_bottom_ratio = float(get('roi_bottom_ratio'))
@@ -189,6 +213,11 @@ class LanePreprocessing(Node):
             get('min_boundary_separation_ratio')
         )
 
+        self.max_initial_gap_ratio = float(get('max_initial_gap_ratio'))
+        self.single_boundary_fallback_s = float(get('single_boundary_fallback_s'))
+        self.relabel_two_boundaries = bool(get('relabel_two_boundaries'))
+        self.pair_gap = [None, None, None]    # B1-B2, B2-B3, B1-B3: smoothed coefficient difference
+        self.pair_gap_time = [0.0, 0.0, 0.0]
         self.max_boundary_separation_ratio = float(
             get('max_boundary_separation_ratio')
         )
@@ -391,6 +420,15 @@ class LanePreprocessing(Node):
             boundaries
         )
 
+        # 9b. Single-tape fallback (off unless single_boundary_fallback_s > 0).
+        boundaries = self.fill_missing_boundaries(
+            boundaries
+        )
+
+        # 9c. Two visible boundaries -> neighbouring pair (off by default).
+        if self.relabel_two_boundaries:
+            boundaries = self.relabel_pair(boundaries)
+
         # -------------------------------------------------
         # 10. LANE CENTERS
         # -------------------------------------------------
@@ -475,12 +513,27 @@ class LanePreprocessing(Node):
         )
 
         # Dark pixels become white.
-        _, binary = cv2.threshold(
-            blurred,
-            self.dark_threshold,
-            255,
-            cv2.THRESH_BINARY_INV
-        )
+        if self.threshold_mode == 'relative':
+            # local floor lightness: a closing removes dark structures narrower than the kernel
+            background = cv2.morphologyEx(
+                blurred,
+                cv2.MORPH_CLOSE,
+                cv2.getStructuringElement(
+                    cv2.MORPH_RECT,
+                    self.relative_background_kernel
+                )
+            )
+            limit = background.astype(np.float32) * (1.0 - self.relative_dark_ratio)
+            binary = np.where(
+                blurred.astype(np.float32) < limit, 255, 0
+            ).astype(np.uint8)
+        else:
+            _, binary = cv2.threshold(
+                blurred,
+                self.dark_threshold,
+                255,
+                cv2.THRESH_BINARY_INV
+            )
 
         # No morphological opening:
         # it can remove thin distant tape markings.
@@ -1094,6 +1147,42 @@ class LanePreprocessing(Node):
     # 9. SELECT THREE BOUNDARIES
     # =====================================================
 
+    def best_separated_pair(self, candidates, y_ref, min_gap, max_gap):
+        """Best-scoring pair of candidates with a plausible gap, or None.
+
+        Returned as [B1, B2, invalid] or [invalid, B2, B3], depending on
+        which half of the image the pair is centred in.
+        """
+        best_pair = None
+        best_score = -float('inf')
+        for i in range(len(candidates) - 1):
+            for j in range(i + 1, len(candidates)):
+                pair = sorted(
+                    [candidates[i], candidates[j]],
+                    key=lambda item: float(np.polyval(
+                        item['coefficients'], y_ref
+                    ))
+                )
+                xs = [float(np.polyval(item['coefficients'], y_ref))
+                      for item in pair]
+                if not min_gap <= xs[1] - xs[0] <= max_gap:
+                    continue
+                score = 0.0
+                for item in pair:
+                    score += (0.50 * item['confidence'] +
+                              0.25 * min(item['inlier_count'] / 60.0, 1.0) +
+                              0.25 * min(item['vertical_span'] / 0.60, 1.0))
+                if score > best_score:
+                    best_score = score
+                    best_pair = (pair, xs)
+        if best_pair is None:
+            return None
+        pair, xs = best_pair
+        selected = [dict(item) for item in pair]
+        if sum(xs) * 0.5 < self.current_width * 0.5:
+            return [selected[0], selected[1], self.invalid_boundary()]
+        return [self.invalid_boundary(), selected[0], selected[1]]
+
     def boundary_match_cost(self, candidate, previous_coefficients):
 
         """Return the mean image-space distance to a previous boundary."""
@@ -1156,7 +1245,7 @@ class LanePreprocessing(Node):
         if not identities_initialized:
             y_ref = 0.70
             min_gap = self.current_width * 0.025
-            max_gap = self.current_width * 0.70
+            max_gap = self.current_width * self.max_initial_gap_ratio
 
             if len(candidates) < 3:
                 if len(candidates) == 2:
@@ -1231,6 +1320,14 @@ class LanePreprocessing(Node):
                             best_triple = triple
 
             if best_triple is None:
+                # No well-separated triple (for example the single-lane
+                # track plus a stray mark): fall back to the best pair, as
+                # in the two-candidate case above.
+                pair = self.best_separated_pair(
+                    candidates, y_ref, min_gap, max_gap
+                )
+                if pair is not None:
+                    return pair
                 self.get_logger().warning(
                     f'Identity initialization waiting for 3 separated '
                     f'boundaries; currently {len(candidates)} fitted tracks.'
@@ -1525,6 +1622,110 @@ class LanePreprocessing(Node):
     # =====================================================
     # 13. CALCULATE LANE CENTERS
     # =====================================================
+
+    def fill_missing_boundaries(self, boundaries):
+        """Rebuild a briefly lost boundary from a visible one.
+
+        While two boundaries are both detected, their coefficient difference
+        (image space) is smoothed and stored for that pair of slots. When one
+        of them is lost, it is rebuilt as the visible one plus/minus that gap,
+        if it was measured less than single_boundary_fallback_s ago.
+        Neighbouring pairs are preferred; rebuilt boundaries are never used to
+        measure or rebuild others.
+        """
+        if self.single_boundary_fallback_s <= 0.0:
+            return boundaries
+
+        now = time.monotonic()
+        pairs = ((0, 1), (1, 2), (0, 2))
+        real = [b['valid'] and not b.get('synthetic') for b in boundaries]
+
+        for pair, (i, j) in enumerate(pairs):
+            if real[i] and real[j]:
+                gap = (np.asarray(boundaries[j]['coefficients'], dtype=float) -
+                       np.asarray(boundaries[i]['coefficients'], dtype=float))
+                previous = self.pair_gap[pair]
+                self.pair_gap[pair] = (
+                    gap if previous is None else 0.7 * previous + 0.3 * gap
+                )
+                self.pair_gap_time[pair] = now
+
+        for missing in range(3):
+            if boundaries[missing]['valid']:
+                continue
+            for pair, (i, j) in enumerate(pairs):
+                if missing not in (i, j):
+                    continue
+                source_index = j if missing == i else i
+                if not real[source_index] or self.pair_gap[pair] is None:
+                    continue
+                if now - self.pair_gap_time[pair] > self.single_boundary_fallback_s:
+                    continue
+                source = boundaries[source_index]
+                sign = 1.0 if missing == j else -1.0      # gap = slot j - slot i
+                rebuilt = self.invalid_boundary()
+                rebuilt.update({
+                    'coefficients': (
+                        np.asarray(source['coefficients'], dtype=float) +
+                        sign * self.pair_gap[pair]
+                    ),
+                    'confidence': 0.5 * float(source['confidence']),
+                    'valid': True,
+                    'synthetic': True,
+                    'observed_y_min': source['observed_y_min'],
+                    'observed_y_max': source['observed_y_max'],
+                })
+                boundaries[missing] = rebuilt
+                break
+
+        return boundaries
+
+    def relabel_pair(self, boundaries):
+        """Publish the visible lane as B1, B2 (left to right).
+
+        Two valid boundaries: published as B1, B2, and the pair is remembered.
+        One valid boundary: it is matched to the nearer side of the last
+        published pair and the other side is rebuilt from the last gap, for
+        at most single_boundary_fallback_s. This works right after a lane
+        change, unlike the per-identity fallback.
+        """
+        mid = 0.7
+        valid = [b for b in boundaries if b['valid']]
+        now = time.monotonic()
+        if len(valid) == 2:
+            valid.sort(key=lambda b: float(np.polyval(b['coefficients'], mid)))
+            self.last_pair = (
+                np.asarray(valid[0]['coefficients'], dtype=float),
+                np.asarray(valid[1]['coefficients'], dtype=float),
+                now,
+            )
+            return [valid[0], valid[1], self.invalid_boundary()]
+        if (
+            len(valid) == 1
+            and self.single_boundary_fallback_s > 0.0
+            and getattr(self, 'last_pair', None) is not None
+            and now - self.last_pair[2] <= self.single_boundary_fallback_s
+        ):
+            left, right, _ = self.last_pair
+            seen = valid[0]
+            x = float(np.polyval(seen['coefficients'], mid))
+            gap = right - left
+            coefficients = np.asarray(seen['coefficients'], dtype=float)
+            rebuilt = self.invalid_boundary()
+            rebuilt.update({
+                'confidence': 0.5 * float(seen['confidence']),
+                'valid': True,
+                'synthetic': True,
+                'observed_y_min': seen['observed_y_min'],
+                'observed_y_max': seen['observed_y_max'],
+            })
+            if abs(x - float(np.polyval(left, mid))) <= abs(
+                    x - float(np.polyval(right, mid))):
+                rebuilt['coefficients'] = coefficients + gap
+                return [seen, rebuilt, self.invalid_boundary()]
+            rebuilt['coefficients'] = coefficients - gap
+            return [rebuilt, seen, self.invalid_boundary()]
+        return boundaries
 
     def calculate_lane_centers(self, boundaries):
 
