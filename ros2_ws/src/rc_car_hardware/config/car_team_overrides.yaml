@@ -23,12 +23,15 @@ lane_preprocessing:
     max_tape_width_ratio: 0.15
     # Narrow lens: the 40 cm lane spans ~500 px (78 %) at 70 % of the ROI height and ~640 px at the
     # bottom, beyond the team limits (start-up gap 70 %, separation 85 %), so no pair was accepted.
-    max_initial_gap_ratio: 0.95           # our lane_preprocessing patch (team code: fixed 0.70)
-    max_boundary_separation_ratio: 1.20
+    max_initial_gap_ratio: 1.30           # our lane_preprocessing patch (team code: fixed 0.70); fitted lines may run past the image edge
+    max_boundary_separation_ratio: 1.60
     # Our lane_preprocessing patch: rebuild a briefly lost tape from the visible one plus the gap
     # measured while both were seen (at 0.8 m/s one tape dropped out 11-39 % of the time and the car
     # stopped at ~4.5 m). Both tapes lost (end of the track) still stops the car.
     single_boundary_fallback_s: 1.5
+    # Our patch: two visible tapes are always published as a neighbouring pair (the 47 deg camera sees
+    # one lane at a time; lane_manager's virtual lane decides which one it is).
+    relabel_two_boundaries: true
     publish_debug_images: false           # CPU: no mask / debug images (needs team branch car-cpu-options)
 
 path_generator:
@@ -71,6 +74,11 @@ lane_manager:
     # last steering at full speed; on 2026-12-19 the car drove ~0.75 m blind past the tape end).
     lost_lane_stop_s: 1.0
     publish_rate_hz: 20.0                 # team 10: the path waited up to 100 ms here
+    # Our patch: the camera cannot see the neighbouring lane, so it is built 0.40 m beside the visible
+    # one. The car starts in the RIGHT lane (Task 2). Gazebo with the real camera: Task 2 PASS at 0.5 m/s.
+    virtual_adjacent_lane: true
+    initial_lane: RIGHT
+    lane_width_m: 0.40
 
 pure_pursuit:
   ros__parameters:
