@@ -8,13 +8,13 @@
 lane_preprocessing:
   ros__parameters:
     display_enabled: false                # no screen on the Pi
-    # Real camera 15.5 cm above the floor, tilted 6.35 deg down: row 45 % of the image is the floor
-    # ~1.8 m ahead (the vanishing point is at row ~98 of 360).
-    roi_top_ratio: 0.45
+    # Real camera 15.5 cm above the floor, tilted 8.9 deg down: row 40 % of the image is the floor
+    # ~1.45 m ahead (the vanishing point is at row ~62 of 360).
+    roi_top_ratio: 0.40
     # Glossy floor: black tape reads 85-150 of 255 (floor 180-210), so the fixed threshold 55 finds
     # nothing. Relative: tape = darker than the local floor by this ratio.
     threshold_mode: relative
-    relative_dark_ratio: 0.15             # 2026-12-19, tilted camera: tape 15 % darker than the local floor
+    relative_dark_ratio: 0.20             # tape 20 % darker than the local floor (0.15 picks up terrazzo speckles)
     # A track must cover 30 % of the ROI height (team default 5 %): drops short dark blobs such as
     # people's feet and legs and reflections, which otherwise take a boundary slot (2026-12-19).
     min_vertical_span: 0.30
@@ -29,12 +29,12 @@ lane_preprocessing:
 
 path_generator:
   ros__parameters:
-    roi_top_ratio: 0.45                   # must match lane_preprocessing
+    roi_top_ratio: 0.40                   # must match lane_preprocessing
     draw_path_image: false                # CPU: no path image (needs team branch car-cpu-options)
 
 path_converter:
   ros__parameters:
-    roi_top_ratio: 0.45                   # must match lane_preprocessing
+    roi_top_ratio: 0.40                   # must match lane_preprocessing
     show_window: false
     publish_visualization: false         # the distance-marker image costs a lot of CPU on the Pi
     # Measured 2026-12-19 (not the datasheet's 90 deg diagonal): a cross tape 1.0 m from the lens
@@ -49,8 +49,8 @@ path_converter:
     # camera_pitch_deg (our path_converter patch): downward tilt of the camera, 0 = level.
     camera_forward_offset: 0.210          # camera ahead of base_link (mid-wheelbase), from the level-camera URDF
     camera_height: 0.155                  # measured 2026-12-19: lens centre 15.5 cm above the floor
-    camera_pitch_deg: 6.35                # 2026-12-19, with f = 733 px. Check on the 40 cm lane: projected
-                                          # gap 0.395-0.397 m at 0.5-0.8 m, 0.391 at 1.0 m, 0.376 at 1.5 m
+    camera_pitch_deg: 8.9                 # re-measured on the corridor track (mount had moved from 6.35):
+                                          # vanishing point row ~62 with f = 733 px; projected gap 0.396 m
 
 obstacle_detector:
   ros__parameters:

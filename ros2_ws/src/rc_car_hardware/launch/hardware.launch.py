@@ -28,8 +28,8 @@ def generate_launch_description():
                  ' mesh_detail:=low']),
         value_type=str)
     return LaunchDescription([
-        DeclareLaunchArgument('camera_tilt_deg', default_value='6.35',
-                              description='real camera tilt, degrees down (measured 6.35 on 2026-12-19; must match camera_pitch_deg in car_team_overrides.yaml)'),
+        DeclareLaunchArgument('camera_tilt_deg', default_value='8.9',
+                              description='real camera tilt, degrees down (measured 8.9 on 2026-12-19, corridor; must match camera_pitch_deg in car_team_overrides.yaml)'),
         DeclareLaunchArgument('camera_height_offset', default_value='-0.052',
                               description='m; real lens 15.5 cm above the floor vs 20.7 cm in the CAD'),
         DeclareLaunchArgument('use_meshes', default_value='true',
@@ -46,8 +46,12 @@ def generate_launch_description():
                           'steer_backlash_deg': 5.0}]),
         Node(package='rc_car_hardware', executable='ultrasonic_node', output='screen'),
         # 15 Hz, as in the simulation: the Pi 4 cannot run the camera at 30 Hz AND the team pipeline
+        # Fixed short exposure (5 ms) + automatic gain holding the floor near 150/255: auto exposure picks
+        # ~20 ms in a dim corridor and the tape blurs at 0.8 m/s (2026-12-19: one tape lost 39 % of the
+        # time, the car stopped at 4.7 m); a fixed gain saturates in the brighter parts of the corridor.
         Node(package='rc_car_hardware', executable='camera_node', output='screen',
-             parameters=[{'publish_every': 2}]),
+             parameters=[{'publish_every': 2, 'auto_exposure': False, 'exposure_time': 50, 'gain': 64,
+                          'auto_gain_target': 150}]),
         # IMU at 50 Hz: the EKF updates at 30 Hz, so 100 Hz only cost CPU
         Node(package='rc_car_hardware', executable='imu_node', output='screen',
              parameters=[{'rate_hz': 50.0}]),

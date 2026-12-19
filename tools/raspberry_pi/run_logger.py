@@ -6,7 +6,8 @@
 
 Columns: t, x, y, yaw_deg (EKF /odometry/filtered), cmd_speed, cmd_steer_deg (/ackermann_cmd),
 lane_offset_m (sideways position of the lane centre 0.5 m ahead, from /lane_planning/selected_path;
-+ = lane centre left of the car), obstacle_m (/obstacle_distance).
++ = lane centre left of the car), obstacle_m (/obstacle_distance), boundaries (valid tape lines in the
+latest /lane_perception/boundaries message, 0-3).
 """
 import csv
 import math
@@ -35,17 +36,21 @@ def summary(path):
               % (sum(offs) / len(offs), max(abs(o) for o in offs)))
     lost = sum(1 for r in moving if not r['lane_offset_m'])
     print('samples moving without a lane path: %d' % lost)
+    nb = [r.get('boundaries') for r in moving if r.get('boundaries') not in (None, '')]
+    if nb:
+        print('valid tape lines while moving: ' + ', '.join(
+            '%s: %d%%' % (k, 100 * nb.count(k) // len(nb)) for k in sorted(set(nb))))
 
 
 def log(path, duration):
     import rclpy
     from ackermann_msgs.msg import AckermannDriveStamped
     from nav_msgs.msg import Odometry, Path
-    from std_msgs.msg import Float32
+    from std_msgs.msg import Float32, Float32MultiArray
 
     rclpy.init()
     node = rclpy.create_node('run_logger')
-    state = {'x': '', 'y': '', 'yaw': '', 'v': '', 'steer': '', 'lane': '', 'lane_t': 0.0, 'obst': ''}
+    state = {'x': '', 'y': '', 'yaw': '', 'v': '', 'steer': '', 'lane': '', 'lane_t': 0.0, 'obst': '', 'nb': ''}
 
     def on_odom(m):
         q = m.pose.pose.orientation
@@ -74,14 +79,18 @@ def log(path, duration):
     def on_obst(m):
         state['obst'] = m.data
 
+    def on_bounds(m):
+        state['nb'] = sum(1 for v in m.data[:3] if v >= 0.5)
+
     node.create_subscription(Odometry, '/odometry/filtered', on_odom, 10)
     node.create_subscription(AckermannDriveStamped, '/ackermann_cmd', on_cmd, 10)
     node.create_subscription(Path, '/lane_planning/selected_path', on_path, 10)
     node.create_subscription(Float32, '/obstacle_distance', on_obst, 10)
+    node.create_subscription(Float32MultiArray, '/lane_perception/boundaries', on_bounds, 10)
 
     with open(path, 'w', newline='') as f:
         w = csv.writer(f)
-        w.writerow(['t', 'x', 'y', 'yaw_deg', 'cmd_speed', 'cmd_steer_deg', 'lane_offset_m', 'obstacle_m'])
+        w.writerow(['t', 'x', 'y', 'yaw_deg', 'cmd_speed', 'cmd_steer_deg', 'lane_offset_m', 'obstacle_m', 'boundaries'])
         t0 = time.monotonic()
         next_t = t0
         import os
@@ -98,7 +107,7 @@ def log(path, duration):
                 fresh = now - state.get('cmd_t', -1e9) < 0.3     # no command for 0.3 s = stopped
                 w.writerow([round(now - t0, 2), state['x'], state['y'], state['yaw'],
                             state['v'] if fresh else '', state['steer'] if fresh else '',
-                            lane, state['obst']])
+                            lane, state['obst'], state['nb']])
     node.destroy_node()
     rclpy.shutdown()
 
