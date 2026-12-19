@@ -1681,13 +1681,51 @@ class LanePreprocessing(Node):
         return boundaries
 
     def relabel_pair(self, boundaries):
-        """Publish exactly two valid boundaries as B1, B2 (left to right)."""
+        """Publish the visible lane as B1, B2 (left to right).
+
+        Two valid boundaries: published as B1, B2, and the pair is remembered.
+        One valid boundary: it is matched to the nearer side of the last
+        published pair and the other side is rebuilt from the last gap, for
+        at most single_boundary_fallback_s. This works right after a lane
+        change, unlike the per-identity fallback.
+        """
+        mid = 0.7
         valid = [b for b in boundaries if b['valid']]
-        if len(valid) != 2:
-            return boundaries
-        mid = 0.5
-        valid.sort(key=lambda b: float(np.polyval(b['coefficients'], mid)))
-        return [valid[0], valid[1], self.invalid_boundary()]
+        now = time.monotonic()
+        if len(valid) == 2:
+            valid.sort(key=lambda b: float(np.polyval(b['coefficients'], mid)))
+            self.last_pair = (
+                np.asarray(valid[0]['coefficients'], dtype=float),
+                np.asarray(valid[1]['coefficients'], dtype=float),
+                now,
+            )
+            return [valid[0], valid[1], self.invalid_boundary()]
+        if (
+            len(valid) == 1
+            and self.single_boundary_fallback_s > 0.0
+            and getattr(self, 'last_pair', None) is not None
+            and now - self.last_pair[2] <= self.single_boundary_fallback_s
+        ):
+            left, right, _ = self.last_pair
+            seen = valid[0]
+            x = float(np.polyval(seen['coefficients'], mid))
+            gap = right - left
+            coefficients = np.asarray(seen['coefficients'], dtype=float)
+            rebuilt = self.invalid_boundary()
+            rebuilt.update({
+                'confidence': 0.5 * float(seen['confidence']),
+                'valid': True,
+                'synthetic': True,
+                'observed_y_min': seen['observed_y_min'],
+                'observed_y_max': seen['observed_y_max'],
+            })
+            if abs(x - float(np.polyval(left, mid))) <= abs(
+                    x - float(np.polyval(right, mid))):
+                rebuilt['coefficients'] = coefficients + gap
+                return [seen, rebuilt, self.invalid_boundary()]
+            rebuilt['coefficients'] = coefficients - gap
+            return [rebuilt, seen, self.invalid_boundary()]
+        return boundaries
 
     def calculate_lane_centers(self, boundaries):
 
