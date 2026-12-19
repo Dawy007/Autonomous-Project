@@ -66,7 +66,8 @@ obstacle_detector:
     # the tapes mid-change and the left lane is lost (FAIL). 1.8 m: finishes but touches the left
     # outer tape. 2.0 m: PASS (0 touches, 13.8 / 7.5 cm from the boxes). Safe for this layout:
     # the other lane's box is never within 2 m ahead (boxes at 4 m right, 8 m left).
-    obstacle_threshold: 2.0
+    obstacle_threshold: 2.4               # 2026-12-19 real-camera Gazebo: 2.0 m with the gentler 2 m lane change
+                                          # cleared the boxes by only 3.6 / 2.5 cm; 2.4 m: 9.2 / 8.5 cm
     check_period_s: 0.05                  # CPU: sensor-timeout check at 20 Hz instead of 50 Hz
 
 lane_manager:
@@ -80,6 +81,11 @@ lane_manager:
     virtual_adjacent_lane: true
     initial_lane: RIGHT
     lane_width_m: 0.40
+    # Real car: the team's 1.2 m lane change turned the car 25 deg and the narrow camera then lost the
+    # tapes. 2.0 m (max ~20 deg path, 11 deg in Gazebo) and the last lane-change path held for up to 3 s
+    # while the box hides the target lane (followed on odometry by pure_pursuit).
+    lane_change_length_m: 2.0
+    lane_change_hold_s: 3.0
 
 pure_pursuit:
   ros__parameters:

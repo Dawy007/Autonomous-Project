@@ -26,6 +26,8 @@ lane_manager:
     virtual_adjacent_lane: true
     initial_lane: RIGHT
     lane_width_m: 0.40
+    lane_change_length_m: 2.0
+    lane_change_hold_s: 3.0
     lost_lane_stop_s: 1.0
     publish_rate_hz: 20.0
 pure_pursuit:
@@ -34,6 +36,9 @@ pure_pursuit:
     path_latency_s: 0.10
 speed_controller:
   ros__parameters:
-    max_speed_mps: 0.5
-    min_turn_speed_mps: 0.5
-    lane_change_speed_mps: 0.5
+    max_speed_mps: 0.3
+    min_turn_speed_mps: 0.3
+    lane_change_speed_mps: 0.3
+obstacle_detector:
+  ros__parameters:
+    obstacle_threshold: 2.4
