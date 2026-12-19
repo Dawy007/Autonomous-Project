@@ -28,8 +28,8 @@ def generate_launch_description():
                  ' mesh_detail:=low']),
         value_type=str)
     return LaunchDescription([
-        DeclareLaunchArgument('camera_tilt_deg', default_value='12.3',
-                              description='real camera tilt, degrees down (measured 12.3 on 2026-12-19; must match camera_pitch_deg in car_team_overrides.yaml)'),
+        DeclareLaunchArgument('camera_tilt_deg', default_value='6.35',
+                              description='real camera tilt, degrees down (measured 6.35 on 2026-12-19; must match camera_pitch_deg in car_team_overrides.yaml)'),
         DeclareLaunchArgument('camera_height_offset', default_value='-0.052',
                               description='m; real lens 15.5 cm above the floor vs 20.7 cm in the CAD'),
         DeclareLaunchArgument('use_meshes', default_value='true',

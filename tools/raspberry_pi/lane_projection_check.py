@@ -8,7 +8,7 @@ everywhere. A gap that grows or shrinks with distance means the camera is tilted
 too large or small everywhere means the camera height is off.
 
 Run (lane_preprocessing must be running):
-  python3 lane_projection_check.py [height_m] [seconds] [roi_top] [pitch_deg_down]
+  python3 lane_projection_check.py [height_m] [seconds] [roi_top] [pitch_deg_down] [focal_px]
 """
 import math
 import sys
@@ -25,6 +25,8 @@ ROI_TOP, ROI_BOTTOM = float(sys.argv[3]) if len(sys.argv) > 3 else 0.60, 0.98   
 PITCH = math.radians(float(sys.argv[4]) if len(sys.argv) > 4 else 0.0)  # + = tilted down
 F_MM, AW_MM, AH_MM = 2.8, 4.873, 2.741                      # car_team_overrides.yaml
 FX, FY = F_MM / AW_MM * W, F_MM / AH_MM * HT
+if len(sys.argv) > 5:
+    FX = FY = float(sys.argv[5])                            # measured focal length in pixels
 CX, CY = W / 2.0, HT / 2.0
 roi_top, roi_bottom = int(HT * ROI_TOP), int(HT * ROI_BOTTOM)
 roi_h = roi_bottom - roi_top

@@ -25,7 +25,7 @@ from cv_bridge import CvBridge
 from sensor_msgs.msg import Image
 
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8080
-FY = 367.7          # focal length in pixels at 640x360
+FY = 733.0          # focal length in pixels at 640x360 (measured 2026-12-19)
 TOP_RATIO = 0.62    # rows above this are ignored when fitting the tapes
 EDGE_PX = 40        # columns at each side ignored (clutter at the frame edges)
 

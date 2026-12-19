@@ -8,37 +8,49 @@
 lane_preprocessing:
   ros__parameters:
     display_enabled: false                # no screen on the Pi
-    # Real camera, mounted level 15.5 cm above the floor: row 52 % of the image is ~8 m away (walls,
-    # furniture). 60 % = the floor up to ~1.6 m ahead, enough for the 1.0-1.4 m look-ahead.
-    roi_top_ratio: 0.60
+    # Real camera 15.5 cm above the floor, tilted 6.35 deg down: row 45 % of the image is the floor
+    # ~1.8 m ahead (the vanishing point is at row ~98 of 360).
+    roi_top_ratio: 0.45
     # Glossy floor: black tape reads 85-150 of 255 (floor 180-210), so the fixed threshold 55 finds
     # nothing. Relative: tape = darker than the local floor by this ratio.
     threshold_mode: relative
     relative_dark_ratio: 0.15             # 2026-12-19, tilted camera: tape 15 % darker than the local floor
+    # A track must cover 30 % of the ROI height (team default 5 %): drops short dark blobs such as
+    # people's feet and legs and reflections, which otherwise take a boundary slot (2026-12-19).
+    min_vertical_span: 0.30
+    # Team value 0.065 suits the wide simulated camera. The real lens is narrower (47 deg), so near the
+    # bottom of the image the tape is 60-80 px wide (> 0.065 * 640 = 42 px) and those rows were dropped.
+    max_tape_width_ratio: 0.15
+    # Narrow lens: the 40 cm lane spans ~500 px (78 %) at 70 % of the ROI height and ~640 px at the
+    # bottom, beyond the team limits (start-up gap 70 %, separation 85 %), so no pair was accepted.
+    max_initial_gap_ratio: 0.95           # our lane_preprocessing patch (team code: fixed 0.70)
+    max_boundary_separation_ratio: 1.20
     publish_debug_images: false           # CPU: no mask / debug images (needs team branch car-cpu-options)
 
 path_generator:
   ros__parameters:
-    roi_top_ratio: 0.60                   # must match lane_preprocessing
+    roi_top_ratio: 0.45                   # must match lane_preprocessing
     draw_path_image: false                # CPU: no path image (needs team branch car-cpu-options)
 
 path_converter:
   ros__parameters:
-    roi_top_ratio: 0.60                   # must match lane_preprocessing
+    roi_top_ratio: 0.45                   # must match lane_preprocessing
     show_window: false
     publish_visualization: false         # the distance-marker image costs a lot of CPU on the Pi
-    # Kisonli PC-2: 90 deg diagonal at 16:9 = 82.15 deg horizontal. The team model is a 2.8 mm lens,
-    # so the equivalent sensor is 2 * 2.8 * tan(41.075 deg) = 4.873 mm wide, 2.741 mm high (16:9).
+    # Measured 2026-12-19 (not the datasheet's 90 deg diagonal): a cross tape 1.0 m from the lens
+    # plus the vanishing point of the two lane tapes give f = 733 px at 640x360, i.e. 47.2 deg
+    # horizontal. Kept as the team's 2.8 mm lens: aperture = 2.8 * 640 / 733 = 2.445 mm wide,
+    # 2.8 * 360 / 733 = 1.375 mm high.
     focal_length_mm: 2.8
-    horizontal_aperture_mm: 4.873
-    vertical_aperture_mm: 2.741
+    horizontal_aperture_mm: 2.4447
+    vertical_aperture_mm: 1.3752
     # Camera position relative to base_link (middle of the wheelbase): from our URDF/TF.
     # camera_height: the lens centre's height above the FLOOR, in metres.
     # camera_pitch_deg (our path_converter patch): downward tilt of the camera, 0 = level.
     camera_forward_offset: 0.210          # camera ahead of base_link (mid-wheelbase), from the level-camera URDF
     camera_height: 0.155                  # measured 2026-12-19: lens centre 15.5 cm above the floor
-    camera_pitch_deg: 12.3                # 2026-12-19: from the vanishing point of two parallel tapes 40 cm
-                                          # apart; with it the projected gap is 0.399 m at 0.2-0.6 m
+    camera_pitch_deg: 6.35                # 2026-12-19, with f = 733 px. Check on the 40 cm lane: projected
+                                          # gap 0.395-0.397 m at 0.5-0.8 m, 0.391 at 1.0 m, 0.376 at 1.5 m
 
 obstacle_detector:
   ros__parameters:
