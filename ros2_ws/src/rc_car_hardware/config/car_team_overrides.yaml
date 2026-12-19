@@ -91,6 +91,7 @@ lane_manager:
     lane_change_length_m: 1.8
     lane_change_hold_s: 3.0
     max_lane_changes: 2                   # our patch: Task 2 has two; after that an obstacle stops the car
+    obstacle_rearm_after_change: true     # our patch: the box that caused a change counts again only after it clears
 
 pure_pursuit:
   ros__parameters:

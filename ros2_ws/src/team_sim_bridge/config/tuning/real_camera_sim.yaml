@@ -29,6 +29,7 @@ lane_manager:
     lane_change_length_m: 1.8
     lane_change_hold_s: 3.0
     max_lane_changes: 2
+    obstacle_rearm_after_change: true
     lost_lane_stop_s: 1.0
     publish_rate_hz: 20.0
 pure_pursuit:
