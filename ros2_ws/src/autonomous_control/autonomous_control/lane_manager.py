@@ -88,7 +88,8 @@ class LaneManager(Node):
         self.declare_parameter("completion_max_forward_m", 2.0)
         self.declare_parameter("obstacle_timeout_s", 0.6)
         # Stop (EMERGENCY_STOP) when the followed lane's path has been missing for this long, in
-        # seconds; it resumes once the path is valid again. 0 = off: hold the last steering.
+        # seconds. The stop is latched: the car stays stopped until the node is restarted, so it
+        # cannot drive off when it is picked up and set down on tape. 0 = off: hold the steering.
         self.declare_parameter("lost_lane_stop_s", 0.0)
         self.declare_parameter("publish_rate_hz", 10.0)
         self.declare_parameter("minimum_path_poses", 3)
@@ -120,6 +121,7 @@ class LaneManager(Node):
         self.obstacle_timeout = float(get("obstacle_timeout_s"))
         self.lost_lane_stop = float(get("lost_lane_stop_s"))
         self.lane_lost_since: Optional[float] = None
+        self.lost_lane_latched = False
         self.obstacle_confirm_samples = max(
             1, int(get("obstacle_confirm_samples"))
         )
@@ -766,8 +768,9 @@ class LaneManager(Node):
             self.enter_emergency_stop()
 
         elif self.state == self.EMERGENCY_STOP:
-            # Recover only after fresh sensor data says the road is clear.
-            if sensor_fresh and not obstacle:
+            # Recover only after fresh sensor data says the road is clear,
+            # and never after a lost-lane stop (latched).
+            if sensor_fresh and not obstacle and not self.lost_lane_latched:
                 self.resume_previous_state()
 
         elif self.state == self.FOLLOW_LEFT:
@@ -786,8 +789,9 @@ class LaneManager(Node):
             elif not left_ok and lane_lost_too_long:
                 self.get_logger().error(
                     "LEFT lane path missing for more than "
-                    f"{self.lost_lane_stop:.1f} s. Stopping."
+                    f"{self.lost_lane_stop:.1f} s. Stopping until restart."
                 )
+                self.lost_lane_latched = True
                 self.enter_emergency_stop()
             elif not left_ok:
                 self.get_logger().warning(
@@ -834,8 +838,9 @@ class LaneManager(Node):
             elif not right_ok and lane_lost_too_long:
                 self.get_logger().error(
                     "RIGHT lane path missing for more than "
-                    f"{self.lost_lane_stop:.1f} s. Stopping."
+                    f"{self.lost_lane_stop:.1f} s. Stopping until restart."
                 )
+                self.lost_lane_latched = True
                 self.enter_emergency_stop()
             elif not right_ok:
                 self.get_logger().warning(

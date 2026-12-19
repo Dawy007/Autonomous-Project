@@ -56,6 +56,8 @@ def log(path, duration):
     def on_cmd(m):
         state['v'], state['steer'] = m.drive.speed, math.degrees(m.drive.steering_angle)
         state['cmd_t'] = time.monotonic()
+        if m.drive.speed > 0.01:
+            state['last_go'] = time.monotonic()
         if m.drive.speed > 0.01 and not state.get('moving'):
             state['moving'] = True
             open(path + '.moving', 'w').close()      # task_run.sh starts its drive timer on this
@@ -86,6 +88,10 @@ def log(path, duration):
         while time.monotonic() - t0 < duration and not os.path.exists(path + '.stop'):
             rclpy.spin_once(node, timeout_sec=0.01)
             now = time.monotonic()
+            # Once the car has moved, 1.5 s without a non-zero speed command = run over.
+            if state.get('moving') and now - state.get('last_go', now) > 1.5 \
+                    and not os.path.exists(path + '.stopped'):
+                open(path + '.stopped', 'w').close()
             if now >= next_t:
                 next_t += 0.05
                 lane = state['lane'] if now - state['lane_t'] < 0.5 else ''
