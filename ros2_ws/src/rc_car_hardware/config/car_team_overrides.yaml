@@ -62,6 +62,10 @@ path_converter:
 obstacle_detector:
   ros__parameters:
     confirm_readings: 1                   # our patch (1 = off): the box at 2 m gives only single short readings, so 3 could miss it
+    # Our patch: accept an obstacle only if first seen 1.5-2.2 m ahead, hold it 1.5 s through missing
+    # echoes. Ignores boxes beside the car (wide ultrasonic cone) and people near the start (run 5).
+    approach_window_m: 0.7
+    approach_hold_s: 1.5
     # Team default 1.5 m starts the lane change too late: in Gazebo (2026-12-19) the box then hides
     # the tapes mid-change and the left lane is lost (FAIL). 1.8 m: finishes but touches the left
     # outer tape. 2.0 m: PASS (0 touches, 13.8 / 7.5 cm from the boxes). Safe for this layout:
@@ -86,6 +90,7 @@ lane_manager:
     # while the box hides the target lane (followed on odometry by pure_pursuit).
     lane_change_length_m: 1.8
     lane_change_hold_s: 3.0
+    max_lane_changes: 2                   # our patch: Task 2 has two; after that an obstacle stops the car
 
 pure_pursuit:
   ros__parameters:

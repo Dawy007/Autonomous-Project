@@ -28,6 +28,7 @@ lane_manager:
     lane_width_m: 0.40
     lane_change_length_m: 1.8
     lane_change_hold_s: 3.0
+    max_lane_changes: 2
     lost_lane_stop_s: 1.0
     publish_rate_hz: 20.0
 pure_pursuit:
@@ -42,3 +43,5 @@ speed_controller:
 obstacle_detector:
   ros__parameters:
     obstacle_threshold: 2.2
+    approach_window_m: 0.7
+    approach_hold_s: 1.5
