@@ -87,6 +87,9 @@ class LaneManager(Node):
         self.declare_parameter("completion_lateral_tolerance_m", 0.25)
         self.declare_parameter("completion_max_forward_m", 2.0)
         self.declare_parameter("obstacle_timeout_s", 0.6)
+        # Stop (EMERGENCY_STOP) when the followed lane's path has been missing for this long, in
+        # seconds; it resumes once the path is valid again. 0 = off: hold the last steering.
+        self.declare_parameter("lost_lane_stop_s", 0.0)
         self.declare_parameter("publish_rate_hz", 10.0)
         self.declare_parameter("minimum_path_poses", 3)
         self.declare_parameter("expected_frame", "base_link")
@@ -115,6 +118,8 @@ class LaneManager(Node):
             get("completion_max_forward_m")
         )
         self.obstacle_timeout = float(get("obstacle_timeout_s"))
+        self.lost_lane_stop = float(get("lost_lane_stop_s"))
+        self.lane_lost_since: Optional[float] = None
         self.obstacle_confirm_samples = max(
             1, int(get("obstacle_confirm_samples"))
         )
@@ -733,6 +738,20 @@ class LaneManager(Node):
         left_ok = self.path_valid(self.left_path)
         right_ok = self.path_valid(self.right_path)
 
+        # How long has the lane being followed been missing?
+        followed_ok = {
+            self.FOLLOW_LEFT: left_ok, self.FOLLOW_RIGHT: right_ok,
+        }.get(self.state, True)
+        if followed_ok:
+            self.lane_lost_since = None
+        elif self.lane_lost_since is None:
+            self.lane_lost_since = now
+        lane_lost_too_long = (
+            self.lost_lane_stop > 0.0
+            and self.lane_lost_since is not None
+            and now - self.lane_lost_since > self.lost_lane_stop
+        )
+
         # Update the physical lane estimate independently of the behavior
         # state. It is derived continuously from the forward lane paths.
         self.update_current_lane_from_paths()
@@ -762,6 +781,12 @@ class LaneManager(Node):
                 self.get_logger().error(
                     "Obstacle in LEFT lane and RIGHT target path is invalid. "
                     "Stopping."
+                )
+                self.enter_emergency_stop()
+            elif not left_ok and lane_lost_too_long:
+                self.get_logger().error(
+                    "LEFT lane path missing for more than "
+                    f"{self.lost_lane_stop:.1f} s. Stopping."
                 )
                 self.enter_emergency_stop()
             elif not left_ok:
@@ -804,6 +829,12 @@ class LaneManager(Node):
                 self.get_logger().error(
                     "Obstacle in RIGHT lane and LEFT target path is invalid. "
                     "Stopping."
+                )
+                self.enter_emergency_stop()
+            elif not right_ok and lane_lost_too_long:
+                self.get_logger().error(
+                    "RIGHT lane path missing for more than "
+                    f"{self.lost_lane_stop:.1f} s. Stopping."
                 )
                 self.enter_emergency_stop()
             elif not right_ok:
