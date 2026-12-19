@@ -104,6 +104,10 @@ class LaneManager(Node):
         # path while the target lane is hidden (car straddling the centre tape
         # beside the box). <= 0: use lost_lane_stop_s.
         self.declare_parameter("lane_change_hold_s", 0.0)
+        # Lane changes allowed in one run (0 = unlimited). After the last one,
+        # an obstacle stops the car (EMERGENCY_STOP, resumes when clear)
+        # instead of starting another lane change. Task 2: 2.
+        self.declare_parameter("max_lane_changes", 0)
         self.declare_parameter("publish_rate_hz", 10.0)
         self.declare_parameter("minimum_path_poses", 3)
         self.declare_parameter("expected_frame", "base_link")
@@ -140,6 +144,8 @@ class LaneManager(Node):
         self.initial_lane = str(get("initial_lane")).upper()
         self.virtual_ref_x = float(get("virtual_lane_reference_x_m"))
         self.lane_change_hold = float(get("lane_change_hold_s"))
+        self.max_lane_changes = int(get("max_lane_changes"))
+        self.lane_changes_done = 0
         self.raw_left_path: Optional[Path] = None
         self.raw_right_path: Optional[Path] = None
         self.lane_y = {"LEFT": None, "RIGHT": None}   # lane centre y at ref x
@@ -752,6 +758,7 @@ class LaneManager(Node):
         if new_state in changing:
             self.lane_change_start_time = now
             self.last_change_path = None
+            self.lane_changes_done += 1
         elif old_state in changing:
             self.lane_change_start_time = None
             if new_state in (self.FOLLOW_LEFT, self.FOLLOW_RIGHT):
@@ -819,6 +826,8 @@ class LaneManager(Node):
         else:
             self.obstacle_count = 0
         obstacle = self.obstacle_count >= self.obstacle_confirm_samples
+        changes_left = (self.max_lane_changes <= 0 or
+                        self.lane_changes_done < self.max_lane_changes)
 
         now = self.get_clock().now().nanoseconds * 1e-9
         in_cooldown = (
@@ -877,7 +886,13 @@ class LaneManager(Node):
                 self.resume_previous_state()
 
         elif self.state == self.FOLLOW_LEFT:
-            if obstacle and right_ok and not in_cooldown:
+            if obstacle and not changes_left:
+                self.get_logger().error(
+                    "Obstacle after the last allowed lane change "
+                    f"({self.max_lane_changes}). Stopping until it clears."
+                )
+                self.enter_emergency_stop()
+            elif obstacle and right_ok and not in_cooldown:
                 self.get_logger().warn(
                     "Obstacle detected while following LEFT lane. "
                     "Starting lane change LEFT -> RIGHT."
@@ -932,7 +947,13 @@ class LaneManager(Node):
             # Give obstacle avoidance priority over loss of the current-lane
             # path. If the left lane is visible, start moving toward it even
             # when perception has lost the right-lane centerline.
-            if obstacle and left_ok and not in_cooldown:
+            if obstacle and not changes_left:
+                self.get_logger().error(
+                    "Obstacle after the last allowed lane change "
+                    f"({self.max_lane_changes}). Stopping until it clears."
+                )
+                self.enter_emergency_stop()
+            elif obstacle and left_ok and not in_cooldown:
                 self.get_logger().warn(
                     "Obstacle detected in RIGHT lane. Starting "
                     "RIGHT -> LEFT using the available LEFT path."
