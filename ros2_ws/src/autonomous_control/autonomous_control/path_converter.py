@@ -40,7 +40,8 @@ class PathConverter(Node):
       base_link +X forward, +Y left, +Z up
       camera optical axis points forward (+X)
       image right corresponds to vehicle right (-Y)
-      camera has zero pitch/roll and zero lateral offset
+      camera has zero roll; pitch is set by camera_pitch_deg
+      (0 = level, positive = optical axis tilted down)
     """
 
     def __init__(self):
@@ -65,6 +66,8 @@ class PathConverter(Node):
         self.declare_parameter('camera_forward_offset', 0.20752)
         self.declare_parameter('camera_lateral_offset', 0.0)
         self.declare_parameter('camera_height', 0.2)
+        # Downward tilt of the optical axis, degrees (0 = level).
+        self.declare_parameter('camera_pitch_deg', 0.0)
 
         self.declare_parameter('minimum_forward_distance', 0.05)
         self.declare_parameter('maximum_forward_distance', 15.0)
@@ -149,6 +152,11 @@ class PathConverter(Node):
         self.camera_height = float(
             self.get_parameter('camera_height').value
         )
+        self.camera_pitch = math.radians(float(
+            self.get_parameter('camera_pitch_deg').value
+        ))
+        self.cos_pitch = math.cos(self.camera_pitch)
+        self.sin_pitch = math.sin(self.camera_pitch)
         self.min_forward = float(
             self.get_parameter('minimum_forward_distance').value
         )
@@ -257,7 +265,8 @@ class PathConverter(Node):
         self.get_logger().info('Path Converter initialized.')
         self.get_logger().info(
             f'Camera offset: X={self.camera_x:.3f}m, '
-            f'Y={self.camera_y:.3f}m, height={self.camera_height:.3f}m'
+            f'Y={self.camera_y:.3f}m, height={self.camera_height:.3f}m, '
+            f'pitch={math.degrees(self.camera_pitch):.1f} deg down'
         )
         self.get_logger().info(
             f'Distance markers every {self.sample_spacing:.2f} m.'
@@ -379,13 +388,18 @@ class PathConverter(Node):
         """Project a ground pixel into the vehicle frame."""
         v = self.roi_top + y_normalized * (self.roi_height - 1)
 
-        # The ground plane is below the horizon for a level camera.
-        vertical_offset = v - self.cy
-        if vertical_offset <= 0.0:
+        # Normalised ray (x right, y down, z along the optical axis),
+        # rotated into a level frame by the camera pitch.
+        ray_x = (u - self.cx) / self.fx
+        ray_y = (v - self.cy) / self.fy
+        ray_down = ray_y * self.cos_pitch + self.sin_pitch
+        # The ray must point below the horizon to hit the ground.
+        if ray_down <= 1e-6:
             return None
 
-        forward_from_camera = (
-            self.camera_height * self.fy / vertical_offset
+        scale = self.camera_height / ray_down
+        forward_from_camera = scale * (
+            self.cos_pitch - ray_y * self.sin_pitch
         )
         forward_vehicle = self.camera_x + forward_from_camera
 
@@ -395,9 +409,7 @@ class PathConverter(Node):
             return None
 
         # Image right maps to vehicle -Y.
-        lateral_from_camera = (
-            -(u - self.cx) * forward_from_camera / self.fx
-        )
+        lateral_from_camera = -ray_x * scale
         lateral_vehicle = self.camera_y + lateral_from_camera
 
         if not math.isfinite(lateral_vehicle):
@@ -410,11 +422,20 @@ class PathConverter(Node):
         forward_from_camera = forward - self.camera_x
         lateral_from_camera = lateral - self.camera_y
 
-        if forward_from_camera <= 0.001:
+        # Ground point in camera coordinates (z along the tilted axis).
+        depth = (
+            forward_from_camera * self.cos_pitch
+            + self.camera_height * self.sin_pitch
+        )
+        if depth <= 0.001:
             return None
+        down = (
+            self.camera_height * self.cos_pitch
+            - forward_from_camera * self.sin_pitch
+        )
 
-        u = self.cx - self.fx * lateral_from_camera / forward_from_camera
-        v = self.cy + self.fy * self.camera_height / forward_from_camera
+        u = self.cx - self.fx * lateral_from_camera / depth
+        v = self.cy + self.fy * down / depth
 
         if not (math.isfinite(u) and math.isfinite(v)):
             return None
