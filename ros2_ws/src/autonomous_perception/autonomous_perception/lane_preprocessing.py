@@ -101,6 +101,11 @@ class LanePreprocessing(Node):
             # lost, rebuild it from the visible one plus the image-space gap last measured while both
             # were seen, for at most this many seconds. 0 = off (a lost boundary stays invalid).
             'single_boundary_fallback_s': 0.0,
+            # When exactly two boundaries are valid, publish them as a neighbouring pair (B1-B2),
+            # ordered left to right, so path_generator always builds a lane from them. For a narrow
+            # camera that sees one lane at a time; lane_manager's virtual_adjacent_lane then decides
+            # which physical lane it is. False = publish the tracker's identities unchanged.
+            'relabel_two_boundaries': False,
             'initial_image_width': 640,
             'initial_image_height': 480,
             'max_identity_missed_frames': 45,
@@ -210,6 +215,7 @@ class LanePreprocessing(Node):
 
         self.max_initial_gap_ratio = float(get('max_initial_gap_ratio'))
         self.single_boundary_fallback_s = float(get('single_boundary_fallback_s'))
+        self.relabel_two_boundaries = bool(get('relabel_two_boundaries'))
         self.pair_gap = [None, None, None]    # B1-B2, B2-B3, B1-B3: smoothed coefficient difference
         self.pair_gap_time = [0.0, 0.0, 0.0]
         self.max_boundary_separation_ratio = float(
@@ -418,6 +424,10 @@ class LanePreprocessing(Node):
         boundaries = self.fill_missing_boundaries(
             boundaries
         )
+
+        # 9c. Two visible boundaries -> neighbouring pair (off by default).
+        if self.relabel_two_boundaries:
+            boundaries = self.relabel_pair(boundaries)
 
         # -------------------------------------------------
         # 10. LANE CENTERS
@@ -1669,6 +1679,15 @@ class LanePreprocessing(Node):
                 break
 
         return boundaries
+
+    def relabel_pair(self, boundaries):
+        """Publish exactly two valid boundaries as B1, B2 (left to right)."""
+        valid = [b for b in boundaries if b['valid']]
+        if len(valid) != 2:
+            return boundaries
+        mid = 0.5
+        valid.sort(key=lambda b: float(np.polyval(b['coefficients'], mid)))
+        return [valid[0], valid[1], self.invalid_boundary()]
 
     def calculate_lane_centers(self, boundaries):
 
