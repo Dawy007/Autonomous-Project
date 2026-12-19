@@ -91,6 +91,15 @@ class LaneManager(Node):
         # seconds. The stop is latched: the car stays stopped until the node is restarted, so it
         # cannot drive off when it is picked up and set down on tape. 0 = off: hold the steering.
         self.declare_parameter("lost_lane_stop_s", 0.0)
+        # Virtual adjacent lane: a narrow camera sees only the lane the car is
+        # in. The other lane (parallel, lane_width_m away) is then built by
+        # shifting the visible lane sideways. Visible lane paths are assigned
+        # to the physical LEFT/RIGHT lane by continuity, starting from
+        # initial_lane. False = use only the lanes perception reports.
+        self.declare_parameter("virtual_adjacent_lane", False)
+        self.declare_parameter("lane_width_m", 0.40)
+        self.declare_parameter("initial_lane", "RIGHT")
+        self.declare_parameter("virtual_lane_reference_x_m", 0.6)
         self.declare_parameter("publish_rate_hz", 10.0)
         self.declare_parameter("minimum_path_poses", 3)
         self.declare_parameter("expected_frame", "base_link")
@@ -122,6 +131,13 @@ class LaneManager(Node):
         self.lost_lane_stop = float(get("lost_lane_stop_s"))
         self.lane_lost_since: Optional[float] = None
         self.lost_lane_latched = False
+        self.virtual_lanes = bool(get("virtual_adjacent_lane"))
+        self.lane_width = float(get("lane_width_m"))
+        self.initial_lane = str(get("initial_lane")).upper()
+        self.virtual_ref_x = float(get("virtual_lane_reference_x_m"))
+        self.raw_left_path: Optional[Path] = None
+        self.raw_right_path: Optional[Path] = None
+        self.lane_y = {"LEFT": None, "RIGHT": None}   # lane centre y at ref x
         self.obstacle_confirm_samples = max(
             1, int(get("obstacle_confirm_samples"))
         )
@@ -215,10 +231,73 @@ class LaneManager(Node):
     # ------------------------------------------------------------------
 
     def left_path_callback(self, msg: Path):
-        self.left_path = msg
+        self.raw_left_path = msg
+        if not self.virtual_lanes:
+            self.left_path = msg
 
     def right_path_callback(self, msg: Path):
-        self.right_path = msg
+        self.raw_right_path = msg
+        if not self.virtual_lanes:
+            self.right_path = msg
+
+    # ------------------------------------------------------------------
+    # Virtual adjacent lane
+    # ------------------------------------------------------------------
+
+    def path_y_at(self, path: Path, x: float) -> Optional[float]:
+        points = self.sorted_points(path)
+        if len(points) < 2:
+            return None
+        return self.interpolate_yz(points, x)[0]
+
+    def shifted_path(self, path: Path, offset: float) -> Path:
+        """Copy of a path moved sideways by offset (+ = left) along its normal."""
+        points = self.sorted_points(path)
+        output = Path()
+        output.header = copy.deepcopy(path.header)
+        for i, (x, y, z) in enumerate(points):
+            j0, j1 = max(i - 1, 0), min(i + 1, len(points) - 1)
+            heading = math.atan2(points[j1][1] - points[j0][1],
+                                 points[j1][0] - points[j0][0])
+            pose = PoseStamped()
+            pose.header = copy.deepcopy(output.header)
+            pose.pose.position.x = x - offset * math.sin(heading)
+            pose.pose.position.y = y + offset * math.cos(heading)
+            pose.pose.position.z = z
+            pose.pose.orientation = quaternion_from_yaw(heading)
+            output.poses.append(pose)
+        return output
+
+    def apply_virtual_lanes(self):
+        """Set self.left_path/right_path from the visible lane(s)."""
+        visible = []
+        for path in (self.raw_left_path, self.raw_right_path):
+            if self.path_valid(path):
+                y = self.path_y_at(path, self.virtual_ref_x)
+                if y is not None:
+                    visible.append((y, path))
+
+        lanes = {"LEFT": None, "RIGHT": None}
+        if visible:
+            if self.lane_y["LEFT"] is None:
+                # Start: the lane nearest the car is initial_lane.
+                y, path = min(visible, key=lambda item: abs(item[0]))
+                lanes[self.initial_lane] = path
+            else:
+                for y, path in visible:
+                    side = min(("LEFT", "RIGHT"),
+                               key=lambda k: abs(y - self.lane_y[k]))
+                    if lanes[side] is None:
+                        lanes[side] = path
+            if lanes["LEFT"] is None and lanes["RIGHT"] is not None:
+                lanes["LEFT"] = self.shifted_path(lanes["RIGHT"], self.lane_width)
+            elif lanes["RIGHT"] is None and lanes["LEFT"] is not None:
+                lanes["RIGHT"] = self.shifted_path(lanes["LEFT"], -self.lane_width)
+            for side in ("LEFT", "RIGHT"):
+                self.lane_y[side] = self.path_y_at(lanes[side], self.virtual_ref_x)
+
+        self.left_path = lanes["LEFT"]
+        self.right_path = lanes["RIGHT"]
 
     def obstacle_callback(self, msg: Bool):
         self.obstacle_detected = bool(msg.data)
@@ -715,6 +794,8 @@ class LaneManager(Node):
     # ------------------------------------------------------------------
 
     def update(self):
+        if self.virtual_lanes:
+            self.apply_virtual_lanes()
         sensor_fresh = self.obstacle_is_fresh()
         raw_obstacle = self.obstacle_detected if sensor_fresh else False
 
