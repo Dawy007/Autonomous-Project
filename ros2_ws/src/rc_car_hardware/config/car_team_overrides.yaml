@@ -61,6 +61,12 @@ obstacle_detector:
     obstacle_threshold: 2.0
     check_period_s: 0.05                  # CPU: sensor-timeout check at 20 Hz instead of 50 Hz
 
+lane_manager:
+  ros__parameters:
+    # Our lane_manager patch: stop when the followed lane is missing for 1 s (team code holds the
+    # last steering at full speed; on 2026-12-19 the car drove ~0.75 m blind past the tape end).
+    lost_lane_stop_s: 1.0
+
 speed_controller:
   ros__parameters:
     # first real-car runs: slow. Raise towards 0.8 once Task 1 works at this speed.
