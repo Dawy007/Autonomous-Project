@@ -290,8 +290,11 @@ class LaneManager(Node):
         lanes = {"LEFT": None, "RIGHT": None}
         if visible:
             if self.lane_y["LEFT"] is None:
-                # Start: the lane nearest the car is initial_lane.
-                y, path = min(visible, key=lambda item: abs(item[0]))
+                # Start: the car is in initial_lane. If both lanes are visible,
+                # that is the right-most (RIGHT) or left-most (LEFT) one, even
+                # when the car does not sit centred in it.
+                pick = min if self.initial_lane == "RIGHT" else max
+                y, path = pick(visible, key=lambda item: item[0])
                 lanes[self.initial_lane] = path
             else:
                 for y, path in visible:
