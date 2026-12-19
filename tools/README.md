@@ -19,6 +19,8 @@ powershell -ExecutionPolicy Bypass -File tools\find-pi.ps1     # add -Scan to sk
 | `servo_manual.py` | set the steering servo angle by hand (hardware PWM, GPIO12) |
 | `ultrasonic_test.py` | HC-SR04 bench test: median, spread, missed echoes |
 | `imu_axis_guided.py` | guided IMU axis test (nose up, right side down, turn left/right) |
+| `camera_live_view.py` | live camera view in a browser (`http://<pi>:8080`) with a tilt guide: tape mask, tape lines, vanishing point, pitch in degrees |
+| `lane_projection_check.py` | projects the detected boundaries onto the floor and prints the gaps (0.40 m expected on a 40 cm lane); args: height, seconds, roi_top, pitch |
 
 Lessons from bring-up:
 - On a fresh PWM channel write `period` first: this kernel rejects `duty_cycle`/`enable` while it is 0.
