@@ -92,6 +92,9 @@ class LanePreprocessing(Node):
             'minimum_confidence': 0.25,
             'min_boundary_separation_ratio': 0.008,
             'max_boundary_separation_ratio': 0.85,
+            # Identity start-up: largest gap between neighbouring boundaries, as a fraction of the
+            # image width, at 70 % of the ROI height. A narrow-lens camera sees a wider lane.
+            'max_initial_gap_ratio': 0.70,
             'initial_image_width': 640,
             'initial_image_height': 480,
             'max_identity_missed_frames': 45,
@@ -199,6 +202,7 @@ class LanePreprocessing(Node):
             get('min_boundary_separation_ratio')
         )
 
+        self.max_initial_gap_ratio = float(get('max_initial_gap_ratio'))
         self.max_boundary_separation_ratio = float(
             get('max_boundary_separation_ratio')
         )
@@ -1119,6 +1123,42 @@ class LanePreprocessing(Node):
     # 9. SELECT THREE BOUNDARIES
     # =====================================================
 
+    def best_separated_pair(self, candidates, y_ref, min_gap, max_gap):
+        """Best-scoring pair of candidates with a plausible gap, or None.
+
+        Returned as [B1, B2, invalid] or [invalid, B2, B3], depending on
+        which half of the image the pair is centred in.
+        """
+        best_pair = None
+        best_score = -float('inf')
+        for i in range(len(candidates) - 1):
+            for j in range(i + 1, len(candidates)):
+                pair = sorted(
+                    [candidates[i], candidates[j]],
+                    key=lambda item: float(np.polyval(
+                        item['coefficients'], y_ref
+                    ))
+                )
+                xs = [float(np.polyval(item['coefficients'], y_ref))
+                      for item in pair]
+                if not min_gap <= xs[1] - xs[0] <= max_gap:
+                    continue
+                score = 0.0
+                for item in pair:
+                    score += (0.50 * item['confidence'] +
+                              0.25 * min(item['inlier_count'] / 60.0, 1.0) +
+                              0.25 * min(item['vertical_span'] / 0.60, 1.0))
+                if score > best_score:
+                    best_score = score
+                    best_pair = (pair, xs)
+        if best_pair is None:
+            return None
+        pair, xs = best_pair
+        selected = [dict(item) for item in pair]
+        if sum(xs) * 0.5 < self.current_width * 0.5:
+            return [selected[0], selected[1], self.invalid_boundary()]
+        return [self.invalid_boundary(), selected[0], selected[1]]
+
     def boundary_match_cost(self, candidate, previous_coefficients):
 
         """Return the mean image-space distance to a previous boundary."""
@@ -1181,7 +1221,7 @@ class LanePreprocessing(Node):
         if not identities_initialized:
             y_ref = 0.70
             min_gap = self.current_width * 0.025
-            max_gap = self.current_width * 0.70
+            max_gap = self.current_width * self.max_initial_gap_ratio
 
             if len(candidates) < 3:
                 if len(candidates) == 2:
@@ -1256,6 +1296,14 @@ class LanePreprocessing(Node):
                             best_triple = triple
 
             if best_triple is None:
+                # No well-separated triple (for example the single-lane
+                # track plus a stray mark): fall back to the best pair, as
+                # in the two-candidate case above.
+                pair = self.best_separated_pair(
+                    candidates, y_ref, min_gap, max_gap
+                )
+                if pair is not None:
+                    return pair
                 self.get_logger().warning(
                     f'Identity initialization waiting for 3 separated '
                     f'boundaries; currently {len(candidates)} fitted tracks.'
