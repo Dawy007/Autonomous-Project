@@ -24,6 +24,14 @@ class ObstacleDetector(Node):
         self.declare_parameter("obstacle_topic", "/obstacle_detected")
         self.declare_parameter("check_period_s", 0.02)
         self.declare_parameter("no_return_distance_m", 0.02)
+        # Readings in a row below the threshold before an obstacle is reported
+        # (1 = every single reading counts, the previous behaviour). A real
+        # ultrasonic sensor gives occasional short false echoes.
+        self.declare_parameter("confirm_readings", 1)
+        self.confirm_readings = max(
+            1, int(self.get_parameter("confirm_readings").value)
+        )
+        self.below_count = 0
         self.no_return_distance = float(
             self.get_parameter("no_return_distance_m").value
         )
@@ -99,7 +107,15 @@ class ObstacleDetector(Node):
         self.has_valid_measurement = True
         self.timeout_reported = False
 
-        detected = distance <= self.obstacle_threshold
+        below = distance <= self.obstacle_threshold
+        self.below_count = self.below_count + 1 if below else 0
+        detected = self.below_count >= self.confirm_readings
+        if below and not detected:
+            self.get_logger().info(
+                f"Reading {distance:.3f} m below the threshold "
+                f"({self.below_count}/{self.confirm_readings}).",
+                throttle_duration_sec=0.5,
+            )
         if detected:
             self.get_logger().info(
                 f"Obstacle at {distance:.3f} m "
