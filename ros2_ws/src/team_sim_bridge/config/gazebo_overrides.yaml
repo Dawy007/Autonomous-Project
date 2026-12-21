@@ -6,8 +6,19 @@
 lane_preprocessing:
   ros__parameters:
     display_enabled: false      # OpenCV windows off: saves CPU (debug image still published)
+    image_queue_size: 1         # only the newest picture: on a slow computer a queue of 10 made the car steer on old ones
 
 path_converter:
   ros__parameters:
     show_window: false
     camera_height: 0.207        # above the ground: 0.200 above base_link + 0.007 (wheel radius 32.5 mm)
+
+# As on the real car. On a laptop at half speed Task 2 passed 1 of 4 runs without these settings.
+pure_pursuit:
+  ros__parameters:
+    motion_compensation: true   # move the path by the distance driven since the picture was taken
+    path_latency_s: 0.1
+
+obstacle_detector:
+  ros__parameters:
+    obstacle_threshold: 2.2     # 2.0 m left only 3-5 cm to the boxes

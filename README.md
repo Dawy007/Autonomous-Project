@@ -52,8 +52,7 @@ To get a score (tape touches, lane error, distance to the boxes, PASS or FAIL) w
 bash src/team_sim_bridge/scripts/test_autonomy.sh task2         # or task1; takes a few minutes
 ```
 
-If the computer is overloaded, the simulated camera falls behind and Task 2 can touch a tape. Close other programs
-and try again.
+The simulation needs a lot of processor time. On a laptop, plug in the charger and close other programs.
 
 ## Run the real car
 
@@ -89,7 +88,7 @@ IMU (turn rate) ────────────────────┘ 
 ```
 
 - **Lane detection** uses only the camera. If one tape is hidden, it is rebuilt from the other one and the lane width.
-- **Lane changes** are triggered only by the ultrasonic sensor: on the real car, when a box is closer than 2.2 m.
+- **Lane changes** are triggered only by the ultrasonic sensor, when a box is closer than 2.2 m.
 - **Position** comes from an extended Kalman filter that combines the wheel speed with the gyroscope's turn rate.
 
 More detail: [perception and lane processing](docs/perception_and_lane_processing.md).
