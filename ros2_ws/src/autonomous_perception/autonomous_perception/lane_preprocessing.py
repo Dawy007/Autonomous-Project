@@ -30,6 +30,15 @@ class LanePreprocessing(Node):
         self.declare_parameter('debug_image_topic', '/lane_perception/debug_image')
         self.declare_parameter('boundaries_topic', '/lane_perception/boundaries')
         self.image_topic = str(self.get_parameter('image_topic').value)
+        # Pictures waiting for detection. With 10, a short overload (start-up) fills the queue and it never
+        # empties again when detection just keeps up with the camera: every lane is then based on a picture
+        # 10 frames old (0.6 s measured on the car, which wove more and more at 0.8 m/s). 1 = always the
+        # newest picture.
+        self.declare_parameter('image_queue_size', 10)
+        self.image_queue_size = max(1, int(self.get_parameter('image_queue_size').value))
+        # Warn when a picture is older than this before detection starts (0 = off; needs capture stamps).
+        self.declare_parameter('warn_picture_age_s', 0.0)
+        self.warn_picture_age = float(self.get_parameter('warn_picture_age_s').value)
         self.binary_mask_topic = str(
             self.get_parameter('binary_mask_topic').value
         )
@@ -44,7 +53,7 @@ class LanePreprocessing(Node):
             Image,
             self.image_topic,
             self.image_callback,
-            10
+            self.image_queue_size
         )
 
         self.mask_pub = self.create_publisher(
@@ -79,6 +88,10 @@ class LanePreprocessing(Node):
             'number_of_scanlines': 160,
             'min_tape_width': 1,
             'max_tape_width_ratio': 0.12,
+            # Widest tape at the top of the ROI (far away); grows linearly to max_tape_width_ratio at the
+            # bottom, as the width of a tape on the floor does. Rejects wide reflections far ahead.
+            # Negative = off (max_tape_width_ratio everywhere).
+            'max_tape_width_far_ratio': -1.0,
             'max_candidates_per_row': 80,
             'minimum_tracking_distance': 22.0,
             'max_tracking_distance_ratio': 0.045,
@@ -126,6 +139,19 @@ class LanePreprocessing(Node):
             'threshold_mode': 'fixed',
             'relative_dark_ratio': 0.25,
             'relative_background_kernel': [41, 9],
+            # Ratio at the top of the ROI (far away); it changes linearly to relative_dark_ratio at the
+            # bottom. A thin tape fades with distance while floor speckles are strongest close to the
+            # car, so one ratio cannot suit both. Negative = off (relative_dark_ratio everywhere).
+            'relative_dark_ratio_far': -1.0,
+            # Remove dark blobs lower than this many rows before tracking (0 = off). Tapes are long;
+            # floor speckles are small, cost tracking time and can take a boundary slot.
+            'min_blob_height_px': 0,
+            # Parallel check (0 = off): lane lines are parallel on the floor, so they all point at one spot
+            # on the horizon. Lines missing the spot most of the others share by more than this fraction of
+            # the image width are dropped (reflections of lamps and doors on a glossy floor).
+            # horizon_row_ratio = horizon row / image height; needs a camera with a known, fixed tilt.
+            'max_vanishing_offset_ratio': 0.0,
+            'horizon_row_ratio': 0.0,
         }
         for name, default in parameter_defaults.items():
             self.declare_parameter(name, default)
@@ -134,6 +160,10 @@ class LanePreprocessing(Node):
         self.publish_debug_images = bool(get('publish_debug_images'))
         self.threshold_mode = str(get('threshold_mode')).lower()
         self.relative_dark_ratio = float(get('relative_dark_ratio'))
+        self.max_vanishing_offset_ratio = float(get('max_vanishing_offset_ratio'))
+        self.horizon_row_ratio = float(get('horizon_row_ratio'))
+        self.min_blob_height_px = int(get('min_blob_height_px'))
+        self.relative_dark_ratio_far = float(get('relative_dark_ratio_far'))
         self.relative_background_kernel = tuple(int(v) for v in get('relative_background_kernel'))
 
         self.roi_top_ratio = float(get('roi_top_ratio'))
@@ -164,6 +194,7 @@ class LanePreprocessing(Node):
 
         # Maximum candidate width.
         self.max_tape_width_ratio = float(get('max_tape_width_ratio'))
+        self.max_tape_width_far_ratio = float(get('max_tape_width_far_ratio'))
 
         self.max_candidates_per_row = int(get('max_candidates_per_row'))
 
@@ -310,6 +341,16 @@ class LanePreprocessing(Node):
     # =====================================================
 
     def image_callback(self, msg):
+        if self.warn_picture_age > 0.0:
+            age = (
+                self.get_clock().now().nanoseconds * 1e-9
+                - msg.header.stamp.sec - msg.header.stamp.nanosec * 1e-9
+            )
+            if age > self.warn_picture_age:
+                self.get_logger().warning(
+                    f'Picture is {age:.2f} s old before lane detection.',
+                    throttle_duration_sec=2.0
+                )
 
         try:
 
@@ -523,10 +564,19 @@ class LanePreprocessing(Node):
                     self.relative_background_kernel
                 )
             )
-            limit = background.astype(np.float32) * (1.0 - self.relative_dark_ratio)
-            binary = np.where(
-                blurred.astype(np.float32) < limit, 255, 0
-            ).astype(np.uint8)
+            near = self.relative_dark_ratio
+            far = self.relative_dark_ratio_far
+            keep = 1.0 - np.linspace(
+                far if far >= 0.0 else near, near,
+                background.shape[0], dtype=np.float32
+            )[:, None]
+            limit = cv2.multiply(
+                background, np.repeat(keep, background.shape[1], axis=1),
+                dtype=cv2.CV_32F
+            )
+            binary = cv2.compare(
+                blurred.astype(np.float32), limit, cv2.CMP_LT
+            )
         else:
             _, binary = cv2.threshold(
                 blurred,
@@ -549,6 +599,14 @@ class LanePreprocessing(Node):
             cv2.MORPH_CLOSE,
             kernel_close
         )
+
+        if self.min_blob_height_px > 0:
+            _, labels, stats, _ = cv2.connectedComponentsWithStats(binary)
+            keep = np.where(
+                stats[:, cv2.CC_STAT_HEIGHT] >= self.min_blob_height_px, 255, 0
+            ).astype(np.uint8)
+            keep[0] = 0                                   # label 0 is the floor
+            binary = keep[labels]
 
         return binary, blurred
 
@@ -605,84 +663,6 @@ class LanePreprocessing(Node):
     # 3. SCANLINE CANDIDATE EXTRACTION
     # =====================================================
 
-    def get_scanline_candidates(
-        self,
-        binary_row,
-        lightness_row
-    ):
-
-        mask = binary_row > 0
-
-        transitions = np.diff(
-            np.concatenate((
-                [False],
-                mask,
-                [False]
-            )).astype(np.int8)
-        )
-
-        starts = np.where(
-            transitions == 1
-        )[0]
-
-        ends = np.where(
-            transitions == -1
-        )[0]
-
-        candidates = []
-
-        max_width = max(
-            self.min_tape_width + 1,
-            int(
-                self.current_width *
-                self.max_tape_width_ratio
-            )
-        )
-
-        for start, end in zip(starts, ends):
-
-            width = end - start
-
-            if width < self.min_tape_width:
-                continue
-
-            # Reject very broad dark regions.
-            if width > max_width:
-                continue
-
-            mean_lightness = float(
-                np.mean(
-                    lightness_row[start:end]
-                )
-            )
-
-            center = (
-                float(start) +
-                float(end)
-            ) / 2.0
-
-            candidates.append({
-
-                'x': center,
-
-                'width': float(width),
-
-                'lightness': mean_lightness
-
-            })
-
-        # Do not discard thin candidates just because
-        # they are slightly brighter than other regions.
-
-        candidates.sort(
-            key=lambda item: (
-                item['lightness'] +
-                0.10 * item['width']
-            )
-        )
-
-        return candidates[:self.max_candidates_per_row]
-
     # =====================================================
     # 4. GENERATE SCANLINES
     # =====================================================
@@ -701,22 +681,43 @@ class LanePreprocessing(Node):
             self.number_of_scanlines
         ).astype(int)
 
-        results = []
+        rows = (binary[scan_y_values] > 0).astype(np.int8)
+        edges = np.diff(rows, axis=1, prepend=0, append=0)
+        run_row, start = np.nonzero(edges == 1)
+        _, end = np.nonzero(edges == -1)
+        width = end - start
 
-        for y in scan_y_values:
+        # Widest dark run that can still be a tape, per scanline.
+        ratio = np.full(len(scan_y_values), self.max_tape_width_ratio)
+        if self.max_tape_width_far_ratio >= 0.0:
+            ratio = self.max_tape_width_far_ratio + (
+                self.max_tape_width_ratio - self.max_tape_width_far_ratio
+            ) * scan_y_values / max(height - 1, 1)
+        max_width = np.maximum(
+            self.min_tape_width + 1,
+            (self.current_width * ratio).astype(int)
+        )
+        ok = (width >= self.min_tape_width) & (width <= max_width[run_row])
+        run_row, start, end, width = run_row[ok], start[ok], end[ok], width[ok]
 
-            candidates = self.get_scanline_candidates(
-                binary[y, :],
-                lightness[y, :]
+        total = np.zeros((len(scan_y_values), binary.shape[1] + 1))
+        np.cumsum(lightness[scan_y_values], axis=1, out=total[:, 1:])
+        light = (total[run_row, end] - total[run_row, start]) / np.maximum(width, 1)
+
+        results = [{'y': int(y), 'candidates': []} for y in scan_y_values]
+        for r, x, w, l in zip(
+            run_row.tolist(), ((start + end) / 2.0).tolist(),
+            width.tolist(), light.tolist()
+        ):
+            results[r]['candidates'].append(
+                {'x': x, 'width': float(w), 'lightness': l}
             )
-
-            results.append({
-
-                'y': int(y),
-
-                'candidates': candidates
-
-            })
+        # Darkest (and thinnest) first; the rest is dropped.
+        for result in results:
+            result['candidates'].sort(
+                key=lambda item: item['lightness'] + 0.10 * item['width']
+            )
+            del result['candidates'][self.max_candidates_per_row:]
 
         return results
 
@@ -745,13 +746,7 @@ class LanePreprocessing(Node):
             last_x - previous_x
         ) / dy
 
-        slope = float(
-            np.clip(
-                slope,
-                -5.0,
-                5.0
-            )
-        )
+        slope = max(-5.0, min(5.0, float(slope)))
 
         return (
             last_x +
@@ -1141,7 +1136,36 @@ class LanePreprocessing(Node):
 
             })
 
-        return fitted
+        return self.keep_parallel(fitted)
+
+    def keep_parallel(self, fitted):
+        """Drop lines that do not aim at the common point on the horizon."""
+        if self.max_vanishing_offset_ratio <= 0.0 or len(fitted) < 2:
+            return fitted
+        horizon = (
+            (self.horizon_row_ratio - self.roi_top_ratio) /
+            (self.roi_bottom_ratio - self.roi_top_ratio)
+        )
+        aim = []
+        for item in fitted:
+            y0, y1 = item['observed_y_min'], item['observed_y_max']
+            x0, x1 = np.polyval(item['coefficients'], [y0, y1])
+            aim.append(x0 + (x1 - x0) * (horizon - y0) / max(y1 - y0, 1e-3))
+        aim = np.array(aim)
+        weight = np.array([
+            item['inlier_count'] * item['vertical_span'] for item in fitted
+        ])
+        limit = self.max_vanishing_offset_ratio * self.current_width
+        # The spot backed by the longest, best-supported lines wins, but only if at least two lines
+        # share it: with no agreement there is no telling which line is the wrong one.
+        near = np.abs(aim[:, None] - aim[None, :]) <= limit
+        support = (near * weight).sum(axis=1) * (near.sum(axis=1) >= 2)
+        if support.max() <= 0.0:
+            return fitted
+        best = aim[int(np.argmax(support))]
+        return [
+            item for item, a in zip(fitted, aim) if abs(a - best) <= limit
+        ]
 
     # =====================================================
     # 9. SELECT THREE BOUNDARIES
