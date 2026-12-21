@@ -100,10 +100,11 @@ lane_manager:
     virtual_adjacent_lane: true
     initial_lane: RIGHT
     lane_width_m: 0.43                    # tape centres, measured with the CSI camera: right 0.445, left 0.42
-    # Real car: the team's 1.2 m lane change turned the car 25 deg and the narrow camera then lost the
-    # tapes. 1.8 m (max ~23 deg path, 12 deg in Gazebo) and the last lane-change path held for up to 3 s
-    # while the box hides the target lane (followed on odometry by pure_pursuit).
-    lane_change_length_m: 1.8
+    # 1.8 m was for the old narrow webcam, which lost the tapes at 25 deg. The wide CSI camera keeps them.
+    # Model fitted to a real run (2026-12-21): 1.2 m puts the car 10 cm further over at box 1 (heading
+    # 14 deg instead of 10); shorter gains nothing. The last path is held for up to 3 s while the box
+    # hides the target lane (followed on odometry by pure_pursuit).
+    lane_change_length_m: 1.2
     lane_change_hold_s: 3.0
     max_lane_changes: 2                   # our patch: Task 2 has two; after that an obstacle stops the car
     obstacle_rearm_after_change: true     # our patch: the box that caused a change counts again only after it clears
