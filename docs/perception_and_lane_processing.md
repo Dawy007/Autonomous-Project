@@ -2,23 +2,28 @@
 
 This guide describes the implemented camera-to-steering pipeline in this repository. It follows the live ROS 2 configuration in `ros2_ws/src/autonomous_control/config/autonomous_params.yaml`; parameter-file values override node defaults when the pipeline launch file starts the nodes.
 
+> **Which values apply?** The numbers here are the shared defaults. Gazebo changes a few of them in
+> `team_sim_bridge/config/gazebo_overrides.yaml`, and the real car changes many in
+> `rc_car_hardware/config/car_team_overrides.yaml` (search area, tape threshold relative to the floor, camera tilt and
+> calibration, lane width, obstacle distance). In both, position and speed come from the Kalman filter on
+> `/odometry/filtered`; `odom_pose_estimator` is used only with Isaac Sim.
+
 ## Pipeline at a Glance
 
 ```mermaid
 flowchart LR
-    CAM[Isaac Sim camera<br/>/camera/image_raw] --> PRE[lane_preprocessing<br/>segment, track, fit B1/B2/B3]
+    CAM[Camera<br/>/camera/image_raw] --> PRE[lane_preprocessing<br/>segment, track, fit B1/B2/B3]
     PRE -->|21-value boundary array| GEN[path_generator<br/>average adjacent boundaries]
     GEN -->|image-space lane centers| CONV[path_converter<br/>project to base_link]
     CONV -->|left/right Path| LM[lane_manager<br/>validate and select]
     LM -->|selected_path| PP[pure_pursuit<br/>lookahead steering]
-    ODOM[Isaac Sim raw /odom] --> EST[odom_pose_estimator]
-    EST -->|/estimated_odom| PP
-    EST -->|/estimated_odom| SPEED
+    ODOM[Wheel encoders + IMU] --> EST[Kalman filter]
+    EST -->|/odometry/filtered| PP
+    EST -->|/odometry/filtered| SPEED
     DIST[Obstacle range<br/>/obstacle_distance] --> OBS[obstacle_detector]
     OBS -->|/obstacle_detected| LM
     PP --> SPEED[speed_controller]
     LM -->|behavior state| SPEED
-    ODOM --> SPEED
     SPEED --> CMD[/ackermann_cmd]
 ```
 
@@ -57,7 +62,7 @@ Thus processing ignores the top 52% of the image and the bottommost 2%. The ROI 
 
 The current reference camera calibration is 1920 x 1080 with a 2.8 mm focal length, 4.8 mm horizontal aperture, and 2.7 mm vertical aperture. The configured pose relative to `base_link` is X=0.20752 m, Y=0 m, Z=0.2 m. These values are used by `path_converter`; they do not dynamically read camera intrinsics or orientation from Isaac Sim.
 
-## Isaac Odometry Pose Estimation
+## Isaac Odometry Pose Estimation (Isaac Sim only)
 
 `odom_pose_estimator` consumes raw Isaac Sim `/odom` and publishes `/estimated_odom`. All downstream consumers use `/estimated_odom`; the raw topic is reserved as the estimator input.
 
@@ -228,7 +233,7 @@ y_base_link = camera_lateral_offset
 
 Pixels at or above the horizon (`vertical_offset <= 0`), non-finite projections, and points outside the 0.05 m to 15 m forward range are discarded. The resulting `nav_msgs/Path` uses `frame_id: base_link` and is ordered near-to-far. Its near end is extended backward by 0.45 m along the tangent from the first two path points, using 0.05 m samples.
 
-This is a pinhole ground-plane projection, not a homography learned from calibration points. It assumes zero camera pitch/roll and uses the configured camera height and offsets; if the Isaac camera pose changes, these assumptions and parameters must be checked.
+This is a pinhole ground-plane projection, not a homography learned from calibration points. It uses the configured camera height, offsets and downward tilt (`camera_pitch_deg`, 0 = level) and assumes no sideways lean; if the camera moves, these values must be checked. On the real car, the camera driver straightens the picture first.
 
 ## 9. Lane Selection, Obstacle Response, and Steering
 

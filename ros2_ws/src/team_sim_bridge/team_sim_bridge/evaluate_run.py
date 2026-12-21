@@ -118,7 +118,7 @@ class Evaluator(Node):
         bad = sum(self.touch.values())
         print('=' * 64)
         print(f'result            : {self.done}')
-        print(f'states            : ' + ' -> '.join(f'{s}@{x}' for x, s in self.states))
+        print('states            : ' + ' -> '.join(f'{s}@{x}' for x, s in self.states))
         centre = f', centre outside a lane change {self.touch["centre"]}' if 'centre' in self.touch else ''
         print(f'tape touches      : outer right {self.touch["right edge"]}, outer left {self.touch["left edge"]}'
               f'{centre}  (samples with contact)')

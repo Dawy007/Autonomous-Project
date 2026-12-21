@@ -31,7 +31,7 @@ powershell -ExecutionPolicy Bypass -File tools\find-pi.ps1     # add -Scan to sk
 CSI camera calibration (page: `chessboard_A4_25mm.pdf`, print at 100 %): run `csi_calib_capture.py` on the Pi, copy
 `~/hw_tests/calib_floor` to `tools/`, run `python3 tools/calibrate_floor.py` (lens, tilt, lean, height). If only the
 mount moved: `csi_calib_capture.py --mount`, copy `calib_mount`, `calibrate_floor.py --mount`. Rebuild `rc_car_hardware`.
-`tests/`: lane_manager start-up and virtual-lane checks (`python3 <test> <path to lane_manager.py>`, ROS sourced).
+`tests/`: lane_manager start-up, virtual-lane and lane-change checks (`python3 <test> <path to lane_manager.py>`, ROS sourced).
 
 Lessons from bring-up:
 - On a fresh PWM channel write `period` first: this kernel rejects `duty_cycle`/`enable` while it is 0.

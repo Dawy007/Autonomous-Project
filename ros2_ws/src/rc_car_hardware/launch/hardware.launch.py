@@ -1,6 +1,6 @@
 """Car hardware drivers on the Raspberry Pi, plus the robot model (TF frames).
 
-    ros2 launch rc_car_hardware hardware.launch.py [camera:=csi|usb] [camera_tilt_deg:=8.9] [use_meshes:=false]
+    ros2 launch rc_car_hardware hardware.launch.py [camera:=csi|usb] [camera_tilt_deg:=28.5] [use_meshes:=false]
 
 Starts: motor_servo_driver, ultrasonic_node, camera_node, imu_node, and robot_state_publisher with
 rc_car_description's URDF, so base_footprint, base_link, camera_link, camera_optical_frame, imu_link,

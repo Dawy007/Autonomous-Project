@@ -12,7 +12,6 @@ import os
 import signal
 import sys
 import threading
-import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 sys.path.insert(0, os.path.expanduser('~/ros2_ws/src/rc_car_hardware'))
