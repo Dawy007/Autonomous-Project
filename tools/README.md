@@ -23,6 +23,15 @@ powershell -ExecutionPolicy Bypass -File tools\find-pi.ps1     # add -Scan to sk
 | `lane_projection_check.py` | projects the detected boundaries onto the floor and prints the gaps (0.40 m expected on a 40 cm lane); args: height, seconds, roi_top, pitch, focal_px |
 | `task_run.sh` | timed autonomous run: `bash task_run.sh <seconds> [speed] [obstacle_threshold] [label]`; the timer starts when the car starts moving, the run is logged to `~/hw_tests/runs/<label>.csv` |
 | `run_logger.py` | logger used by `task_run.sh` (EKF pose, commands, lane offset 0.5 m ahead, obstacle distance); `--summary <csv>` prints the run summary |
+| `car_start.sh` | clean start of drivers + localization: clears leftover ROS shared memory and checks that all data arrives (`data_check.py`) |
+| `csi_live_view.py` | plain browser view of the CSI camera, no ROS (`:8080`) |
+| `csi_aim_view.py` | aim the CSI camera sideways: stand the car centred and straight in a lane, the text says which way to turn |
+| `csi_calib_capture.py` | photos of the chessboard page lying on the floor; `--mount` = only 3, after the mount was moved |
+
+CSI camera calibration (page: `chessboard_A4_25mm.pdf`, print at 100 %): run `csi_calib_capture.py` on the Pi, copy
+`~/hw_tests/calib_floor` to `tools/`, run `python3 tools/calibrate_floor.py` (lens, tilt, lean, height). If only the
+mount moved: `csi_calib_capture.py --mount`, copy `calib_mount`, `calibrate_floor.py --mount`. Rebuild `rc_car_hardware`.
+`tests/`: lane_manager start-up and virtual-lane checks (`python3 <test> <path to lane_manager.py>`, ROS sourced).
 
 Lessons from bring-up:
 - On a fresh PWM channel write `period` first: this kernel rejects `duty_cycle`/`enable` while it is 0.

@@ -1,6 +1,6 @@
 """Car hardware drivers on the Raspberry Pi, plus the robot model (TF frames).
 
-    ros2 launch rc_car_hardware hardware.launch.py [camera_tilt_deg:=20.0] [use_meshes:=false]
+    ros2 launch rc_car_hardware hardware.launch.py [camera:=csi|usb] [camera_tilt_deg:=8.9] [use_meshes:=false]
 
 Starts: motor_servo_driver, ultrasonic_node, camera_node, imu_node, and robot_state_publisher with
 rc_car_description's URDF, so base_footprint, base_link, camera_link, camera_optical_frame, imu_link,
@@ -12,6 +12,7 @@ import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
+from launch.conditions import LaunchConfigurationEquals
 from launch.substitutions import Command, LaunchConfiguration
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
@@ -28,10 +29,12 @@ def generate_launch_description():
                  ' mesh_detail:=low']),
         value_type=str)
     return LaunchDescription([
-        DeclareLaunchArgument('camera_tilt_deg', default_value='8.9',
-                              description='real camera tilt, degrees down (measured 8.9 on 2026-12-19, corridor; must match camera_pitch_deg in car_team_overrides.yaml)'),
-        DeclareLaunchArgument('camera_height_offset', default_value='-0.052',
-                              description='m; real lens 15.5 cm above the floor vs 20.7 cm in the CAD'),
+        DeclareLaunchArgument('camera', default_value='csi',
+                              description='csi: OV5647 wide camera (since 2026-12-21); usb: the old Kisonli webcam'),
+        DeclareLaunchArgument('camera_tilt_deg', default_value='28.5',
+                              description='real camera tilt, degrees down (CSI camera, calibrate_floor.py 2026-12-21; only for the RViz model, the driver corrects the picture itself)'),
+        DeclareLaunchArgument('camera_height_offset', default_value='-0.024',
+                              description='m; real lens 18.3 cm above the floor vs 20.7 cm in the CAD'),
         DeclareLaunchArgument('use_meshes', default_value='true',
                               description='meshes only matter for drawing the car in RViz'),
         Node(package='robot_state_publisher', executable='robot_state_publisher', output='screen',
@@ -49,7 +52,12 @@ def generate_launch_description():
         # Fixed short exposure (5 ms) + automatic gain holding the floor near 150/255: auto exposure picks
         # ~20 ms in a dim corridor and the tape blurs at 0.8 m/s (2026-12-19: one tape lost 39 % of the
         # time, the car stopped at 4.7 m); a fixed gain saturates in the brighter parts of the corridor.
+        Node(package='rc_car_hardware', executable='csi_camera_node', output='screen',
+             prefix='python3 -m rc_car_hardware.run_node',
+             condition=LaunchConfigurationEquals('camera', 'csi')),
+        # Old USB webcam:
         Node(package='rc_car_hardware', executable='camera_node', output='screen',
+             condition=LaunchConfigurationEquals('camera', 'usb'),
              parameters=[{'publish_every': 2, 'auto_exposure': False, 'exposure_time': 50, 'gain': 64,
                           'auto_gain_target': 150}]),
         # IMU at 50 Hz: the EKF updates at 30 Hz, so 100 Hz only cost CPU

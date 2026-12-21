@@ -50,7 +50,7 @@ def log(path, duration):
 
     rclpy.init()
     node = rclpy.create_node('run_logger')
-    state = {'x': '', 'y': '', 'yaw': '', 'v': '', 'steer': '', 'lane': '', 'lane_t': 0.0, 'obst': '', 'nb': ''}
+    state = {'x': '', 'y': '', 'yaw': '', 'v': '', 'steer': '', 'lane': '', 'lane_t': 0.0, 'obst': '', 'nb': '', 'dir': ''}
 
     def on_odom(m):
         q = m.pose.pose.orientation
@@ -73,6 +73,11 @@ def log(path, duration):
             d = abs(p.pose.position.x - 0.5)
             if best is None or d < best[0]:
                 best = (d, p.pose.position.y)
+        pts = [(p.pose.position.x, p.pose.position.y) for p in m.poses if 0.35 <= p.pose.position.x <= 1.2]
+        if len(pts) >= 5:                    # lane direction seen by the camera, + = lane runs to the left
+            mx, my = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
+            state['dir'] = math.degrees(math.atan2(sum((p[0] - mx) * (p[1] - my) for p in pts),
+                                                   sum((p[0] - mx) ** 2 for p in pts)))
         if best is not None and best[0] < 0.15:
             state['lane'], state['lane_t'] = best[1], time.monotonic()
 
@@ -90,7 +95,7 @@ def log(path, duration):
 
     with open(path, 'w', newline='') as f:
         w = csv.writer(f)
-        w.writerow(['t', 'x', 'y', 'yaw_deg', 'cmd_speed', 'cmd_steer_deg', 'lane_offset_m', 'obstacle_m', 'boundaries'])
+        w.writerow(['t', 'x', 'y', 'yaw_deg', 'cmd_speed', 'cmd_steer_deg', 'lane_offset_m', 'obstacle_m', 'boundaries', 'lane_dir_deg'])
         t0 = time.monotonic()
         next_t = t0
         import os
@@ -110,7 +115,7 @@ def log(path, duration):
                 fresh = now - state.get('cmd_t', -1e9) < 0.3     # no command for 0.3 s = stopped
                 w.writerow([round(now - t0, 2), state['x'], state['y'], state['yaw'],
                             state['v'] if fresh else '', state['steer'] if fresh else '',
-                            lane, state['obst'], state['nb']])
+                            lane, state['obst'], state['nb'], state['dir'] if lane != '' else ''])
     node.destroy_node()
     rclpy.shutdown()
 

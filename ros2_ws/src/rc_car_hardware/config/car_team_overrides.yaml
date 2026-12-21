@@ -8,56 +8,71 @@
 lane_preprocessing:
   ros__parameters:
     display_enabled: false                # no screen on the Pi
-    # Real camera 15.5 cm above the floor, tilted 8.9 deg down: row 40 % of the image is the floor
-    # ~1.45 m ahead (the vanishing point is at row ~62 of 360).
-    roi_top_ratio: 0.40
+    image_queue_size: 1                   # our patch: always the newest picture (with 10: 0.6 s old, growing weave)
+    warn_picture_age_s: 0.25              # our patch: say so if pictures get old anyway
+    # CSI camera (since 2026-12-21; the USB webcam's values are in the git history). The driver's picture
+    # always looks 20 deg down: row 33 % is the floor ~1.5 m ahead, the horizon is at row 85 of 360.
+    roi_top_ratio: 0.33
     # Glossy floor: black tape reads 85-150 of 255 (floor 180-210), so the fixed threshold 55 finds
     # nothing. Relative: tape = darker than the local floor by this ratio.
     threshold_mode: relative
-    relative_dark_ratio: 0.20             # tape 20 % darker than the local floor (0.15 picks up terrazzo speckles)
-    # A track must cover 30 % of the ROI height (team default 5 %): drops short dark blobs such as
-    # people's feet and legs and reflections, which otherwise take a boundary slot (2026-12-19).
+    # CSI camera on the terrazzo: own-lane tapes 45-60 % darker than the floor at 0.4 m, 10-20 % at 1.2 m;
+    # speckles are strongest close by. So the limit goes from 8 % far to 38 % near (our patch) after a
+    # 5 px blur: both tapes in 100 % of the rows up to 0.8 m, 3 % speckle pixels (2026-12-21).
+    relative_dark_ratio: 0.38
+    relative_dark_ratio_far: 0.08
+    blur_kernel: [5, 5]
+    # Our patches: drop blobs lower than 14 rows (speckles; 185 -> 60 ms per frame on the Pi), and lines that
+    # do not aim at the point on the horizon the tapes share (lamps and doors mirrored in the floor).
+    min_blob_height_px: 14
+    max_vanishing_offset_ratio: 0.06
+    horizon_row_ratio: 0.237              # row 85.4 of 360: 20 deg down, focal 260 px
+    number_of_scanlines: 60
+    min_boundary_points: 25               # real tapes 47-59 of 60 lines, false ones up to 19 (2026-12-21)
+    # A track must cover 30 % of the ROI height (team default 5 %): drops feet and reflections. The
+    # neighbouring lane's far tape is too faint for this camera anyway (5-10 % darker than the floor).
     min_vertical_span: 0.30
-    # Team value 0.065 suits the wide simulated camera. The real lens is narrower (47 deg), so near the
-    # bottom of the image the tape is 60-80 px wide (> 0.065 * 640 = 42 px) and those rows were dropped.
-    max_tape_width_ratio: 0.15
-    # Narrow lens: the 40 cm lane spans ~500 px (78 %) at 70 % of the ROI height and ~640 px at the
-    # bottom, beyond the team limits (start-up gap 70 %, separation 85 %), so no pair was accepted.
+    # Tape 20 mm wide: 22 px at the bottom of the ROI, 4 px at the top. About twice that is allowed; wider
+    # things (door mirrored in the floor, 15-20 px far away) pulled the left tape's fit off (2026-12-21).
+    max_tape_width_ratio: 0.075
+    max_tape_width_far_ratio: 0.019
+    # The lane spans ~90 % of the picture width at the bottom, beyond the team limits (70 / 85 %).
     max_initial_gap_ratio: 1.30           # our lane_preprocessing patch (team code: fixed 0.70); fitted lines may run past the image edge
     max_boundary_separation_ratio: 1.60
+    # Lines closer than this anywhere: the weaker one goes. The left tape was once split into two lines on top
+    # of each other (2026-12-21). A real lane is 74 px wide at the far end of the ROI, 51 px is the limit.
+    min_boundary_separation_ratio: 0.08
     # Our lane_preprocessing patch: rebuild a briefly lost tape from the visible one plus the gap
     # measured while both were seen (at 0.8 m/s one tape dropped out 11-39 % of the time and the car
     # stopped at ~4.5 m). Both tapes lost (end of the track) still stops the car.
     single_boundary_fallback_s: 1.5
-    # Our patch: two visible tapes are always published as a neighbouring pair (the 47 deg camera sees
-    # one lane at a time; lane_manager's virtual lane decides which one it is).
+    # Our patch: two visible tapes are always published as a neighbouring pair (backup for when only
+    # one lane is seen; lane_manager's virtual lane decides which one it is).
     relabel_two_boundaries: true
     publish_debug_images: false           # CPU: no mask / debug images (needs team branch car-cpu-options)
 
 path_generator:
   ros__parameters:
-    roi_top_ratio: 0.40                   # must match lane_preprocessing
+    roi_top_ratio: 0.33                   # must match lane_preprocessing
     draw_path_image: false                # CPU: no path image (needs team branch car-cpu-options)
 
 path_converter:
   ros__parameters:
-    roi_top_ratio: 0.40                   # must match lane_preprocessing
+    roi_top_ratio: 0.33                   # must match lane_preprocessing
     show_window: false
     publish_visualization: false         # the distance-marker image costs a lot of CPU on the Pi
-    # Measured 2026-12-19 (not the datasheet's 90 deg diagonal): a cross tape 1.0 m from the lens
-    # plus the vanishing point of the two lane tapes give f = 733 px at 640x360, i.e. 47.2 deg
-    # horizontal. Kept as the team's 2.8 mm lens: aperture = 2.8 * 640 / 733 = 2.445 mm wide,
-    # 2.8 * 360 / 733 = 1.375 mm high.
+    camera_info_topic: /camera/camera_info    # our patch: picture size without receiving the pictures
+    # csi_camera_node publishes a straightened picture with focal length 260 px, 20 deg down and upright,
+    # whatever the mount does. As the team's 2.8 mm lens: 2.8 * 640 / 260 wide, 2.8 * 360 / 260 high.
     focal_length_mm: 2.8
-    horizontal_aperture_mm: 2.4447
-    vertical_aperture_mm: 1.3752
+    horizontal_aperture_mm: 6.8923
+    vertical_aperture_mm: 3.8769
     # Camera position relative to base_link (middle of the wheelbase): from our URDF/TF.
     # camera_height: the lens centre's height above the FLOOR, in metres.
     # camera_pitch_deg (our path_converter patch): downward tilt of the camera, 0 = level.
-    camera_forward_offset: 0.210          # camera ahead of base_link (mid-wheelbase), from the level-camera URDF
-    camera_height: 0.155                  # measured 2026-12-19: lens centre 15.5 cm above the floor
-    camera_pitch_deg: 8.9                 # re-measured on the corridor track (mount had moved from 6.35):
-                                          # vanishing point row ~62 with f = 733 px; projected gap 0.396 m
+    camera_forward_offset: 0.118          # front of the car is 0.148 ahead of base_link; lens 3 cm behind it
+    camera_height: 0.183                  # calibrate_floor.py, 2026-12-21 (ruler: 18 cm)
+    camera_pitch_deg: 20.0                # = virtual_tilt_deg of csi_camera_node, NOT the mount's 28.5 deg
 
 obstacle_detector:
   ros__parameters:
@@ -80,11 +95,11 @@ lane_manager:
     # last steering at full speed; on 2026-12-19 the car drove ~0.75 m blind past the tape end).
     lost_lane_stop_s: 1.0
     publish_rate_hz: 20.0                 # team 10: the path waited up to 100 ms here
-    # Our patch: the camera cannot see the neighbouring lane, so it is built 0.40 m beside the visible
-    # one. The car starts in the RIGHT lane (Task 2). Gazebo with the real camera: Task 2 PASS at 0.5 m/s.
+    # Our patch: backup for when the neighbouring lane is hidden: it is then built one lane width beside
+    # the visible one (on the corridor track the far tape is too faint to detect). The car starts in the RIGHT lane (Task 2). Gazebo with the real camera: Task 2 PASS at 0.5 m/s.
     virtual_adjacent_lane: true
     initial_lane: RIGHT
-    lane_width_m: 0.40
+    lane_width_m: 0.43                    # tape centres, measured with the CSI camera: right 0.445, left 0.42
     # Real car: the team's 1.2 m lane change turned the car 25 deg and the narrow camera then lost the
     # tapes. 1.8 m (max ~23 deg path, 12 deg in Gazebo) and the last lane-change path held for up to 3 s
     # while the box hides the target lane (followed on odometry by pure_pursuit).
@@ -99,7 +114,7 @@ pure_pursuit:
     # car wove with a growing swing at 0.8 m/s (heading +-10 deg -> 35 deg over 10 m, 2026-12-19)
     # because it steered on a view 0.2-0.3 s old.
     motion_compensation: true
-    path_latency_s: 0.10                  # camera frame -> path stamp (detection ~70 ms)
+    path_latency_s: 0.14                  # capture -> path stamp: picture 0.09 s old + detection 0.05 s (2026-12-21)
 
 speed_controller:
   ros__parameters:
