@@ -100,7 +100,7 @@ CTRIG, CECHO = "#f59f00", "#e67700"
 add(f'<svg xmlns="http://www.w3.org/2000/svg" class="wd" viewBox="0 0 {W} {H}" role="img" '
     'aria-label="Illustrated wiring diagram of the RC car: 3S battery, 20 A BMS, main switch and fuse feed a 5.1 V buck converter and, through an emergency stop, the motor driver; '
     'the buck powers the Raspberry Pi 4 by USB-C and the steering servo; MPU6050 and the motor driver share I2C on header pins 3 and 5; '
-    '3.3 V HC-SR04 on GPIO23 and GPIO24; servo signal on GPIO12; two encoder motors on driver ports M1 and M2; USB camera; laptop over Wi-Fi.">')
+    '3.3 V HC-SR04 on GPIO23 and GPIO24; servo signal on GPIO12; two encoder motors on driver ports M1 and M2; CSI ribbon camera; laptop over Wi-Fi.">')
 add("""<defs>
 <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f3f5"/><stop offset="0.45" stop-color="#b8bec5"/><stop offset="0.55" stop-color="#a7aeb6"/><stop offset="1" stop-color="#e9ecef"/></linearGradient>
 <linearGradient id="metalh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#dfe3e8"/><stop offset="0.5" stop-color="#a3abb4"/><stop offset="1" stop-color="#dfe3e8"/></linearGradient>
@@ -116,7 +116,7 @@ add("""<defs>
 rect(0, 0, W, H, BG, 0)
 text(40, 54, "RC car: wiring", 30, "#212529", "700")
 text(40, 82, "Raspberry Pi 4 · Hiwonder 4-ch encoder driver (I2C) · 2 × JGA25-370 encoder motors · MG996R servo · "
-     "MPU6050 · HC-SR04 · Kisonli PC-2 camera · XL4016 buck · 3S 18650", 14, "#495057")
+     "MPU6050 · HC-SR04 · OV5647 CSI camera · XL4016 buck · 3S 18650", 14, "#495057")
 
 # ================================================================ battery
 bx, by = 40, 150
@@ -225,7 +225,10 @@ rect(px + pw - 32, py + 250, 54, 16, "#212529", 2)
 rect(px + pw - 32, py + 286, 54, 16, "#212529", 2)
 text(px + pw - 50, py + 186, "USB 3", 10.5, "#ffffff", "700", "end")
 text(px + pw - 50, py + 280, "USB 2", 10.5, "#ffffff", "700", "end")
-USB2 = (px + pw + 36, py + 294)
+rect(px + 249, py + ph - 60, 16, 42, "#e9ecef", 2, "#868e96")       # camera (CSI) connector
+rect(px + 249, py + ph - 60, 6, 42, "#343a40", 2)
+text(px + 274, py + ph - 36, "CAMERA (CSI)", 10, "#ffffff", "600")
+CSI = (px + 260, py + ph - 38)
 rect(px + 50, py + ph - 14, 40, 22, "url(#metal)", 6, "#868e96")   # USB-C
 rect(px + 140, py + ph - 12, 30, 18, "url(#metal)", 3, "#868e96")  # micro HDMI
 rect(px + 200, py + ph - 12, 30, 18, "url(#metal)", 3, "#868e96")
@@ -235,9 +238,9 @@ text(px + 185, py + ph - 20, "micro HDMI", 10, "#ffffff", "600", "middle")
 USBC = (px + 70, py + ph + 8)
 pin_note = [("1", "3V3"), ("3", "SDA"), ("5", "SCL"), ("9", "GND"), ("17", "3V3"),
             ("16", "GPIO23"), ("18", "GPIO24"), ("20", "GND"), ("32", "GPIO12")]
-text(px + 40, py + 262, "Pins used:", 12, "#ffffff", "700")
+text(px + 40, py + 256, "Pins used:", 12, "#ffffff", "700")
 for i, (n, f) in enumerate(pin_note):
-    text(px + 40 + (i % 3) * 110, py + 282 + (i // 3) * 17, f"{n} · {f}", 11.5, "#e9ecef", "500")
+    text(px + 40 + (i % 3) * 110, py + 274 + (i // 3) * 16, f"{n} · {f}", 11.5, "#e9ecef", "500")
 
 # ================================================================ MPU6050 (GY-521)
 gx, gy, gw, gh = 400, 390, 160, 100
@@ -353,12 +356,14 @@ text(800, 1400, "Motor cables, driver port order GND · A · B · VCC · M+ · M
 
 # ================================================================ camera
 cx_, cy_ = 1440, 720
-label(cx_, cy_ - 24, "Camera: Kisonli PC-2", "1080p 30 fps · 90° diagonal · USB 2.0 UVC")
-rect(cx_, cy_, 150, 56, "url(#black)", 22)
-circle(cx_ + 75, cy_ + 28, 22, "#343a40")
-circle(cx_ + 75, cy_ + 28, 15, "url(#lens)")
-circle(cx_ + 69, cy_ + 22, 4, "#ffffff")
-rect(cx_ + 55, cy_ + 56, 40, 34, "#2b2f33", 4)
+label(cx_, cy_ - 24, "Camera: OV5647, wide lens (CSI)", "5 MP · power and data over the ribbon")
+rect(cx_ + 25, cy_, 100, 90, "#2b8a3e", 6, "#1b5e20", 1.5)
+for hx, hy in ((cx_ + 35, cy_ + 10), (cx_ + 115, cy_ + 10), (cx_ + 35, cy_ + 68), (cx_ + 115, cy_ + 68)):
+    circle(hx, hy, 4, "#f1f3f5", "#e3b341", 1.5)
+circle(cx_ + 75, cy_ + 38, 28, "#212529", "#495057", 2)
+circle(cx_ + 75, cy_ + 38, 19, "url(#lens)")
+circle(cx_ + 67, cy_ + 30, 5, "#ffffff")
+rect(cx_ + 47, cy_ + 76, 56, 12, "#e9ecef", 2, "#868e96")
 CAM = (cx_ + 75, cy_ + 90)
 
 # ================================================================ laptop
@@ -452,10 +457,10 @@ x32, y32 = pin_xy(32)
 wire([SRV_SIG, (1386, SRV_SIG[1]), (1386, 560), (x32, 560), (x32, y32)], CPWM, 3.5)
 pill(1300, 560, "PWM · GPIO12 · pin 32", CPWM, 10)
 
-# -- camera USB
-wire([CAM, (CAM[0], 870), (USB2[0] + 10, 870), (USB2[0] + 10, USB2[1]), USB2], "#495057", 6)
-rect(USB2[0] - 6, USB2[1] - 9, 22, 18, "url(#metal)", 3, "#868e96")
-pill(CAM[0], 860 - 24, "USB 2.0", "#495057", 10)
+# -- camera ribbon (CSI)
+wire([CAM, (CAM[0], 870), (1345, 870), (1345, 1000), (CSI[0], 1000), CSI], "#e9ecef", 11)
+wire([CAM, (CAM[0], 870), (1345, 870), (1345, 1000), (CSI[0], 1000), CSI], "#74c0fc", 2, halo=False)
+pill(1430, 870, "CSI ribbon", "#495057", 10)
 
 # -- Wi-Fi link (dashed)
 wire([(lx + 150, ly - 20), (lx + 150, 1060), (px + pw - 40, 1060), (px + pw - 40, py + ph + 6)], "#1c7ed6", 3, dash=True, halo=False)
