@@ -17,7 +17,7 @@ for n in ("path_valid", "finite_xy_points", "path_y_at", "sorted_points", "inter
     raw = inspect.getattr_static(M, n)
     setattr(o, n, raw.__func__ if isinstance(raw, staticmethod) else getattr(M, n).__get__(o))
 def run(state, lane_y, raw):
-    o.virtual_done = None; o.INITIALIZING = 'INITIALIZING'; o.state = state; o.lane_y = dict(lane_y); o.raw_left_path, o.raw_right_path = raw
+    o.virtual_done = None; o.follow_settled = True; o.INITIALIZING = 'INITIALIZING'; o.state = state; o.lane_y = dict(lane_y); o.raw_left_path, o.raw_right_path = raw
     o.apply_virtual_lanes()
     return round(o.path_y_at(o.left_path, 0.6), 2), round(o.path_y_at(o.right_path, 0.6), 2)
 print("follow RIGHT, own lane y=0 + junk lane y=-0.40 ->", run("FOLLOW_RIGHT", {"LEFT": 0.4, "RIGHT": 0.0}, (path(0.0), path(-0.40))), "(want L 0.40, R 0.00)")

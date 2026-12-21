@@ -152,6 +152,8 @@ class LaneManager(Node):
         self.lane_changes_done = 0
         self.obstacle_rearm = bool(get("obstacle_rearm_after_change"))
         self.obstacle_needs_clear = False
+        # False after a lane change until the car is really inside the new lane.
+        self.follow_settled = True
         self.virtual_done = None              # inputs already used by apply_virtual_lanes
         self.raw_left_path: Optional[Path] = None
         self.raw_right_path: Optional[Path] = None
@@ -330,7 +332,8 @@ class LaneManager(Node):
                 pick = min if self.initial_lane == "RIGHT" else max
                 y, path = pick(visible, key=lambda item: item[0])
                 lanes[self.initial_lane] = path
-            elif self.state in (self.FOLLOW_LEFT, self.FOLLOW_RIGHT):
+            elif (self.state in (self.FOLLOW_LEFT, self.FOLLOW_RIGHT)
+                    and self.follow_settled):
                 # Following: the lane the car is in is the followed lane. A
                 # second visible lane counts only on the correct side, about
                 # one lane width away. This cannot put a lane off the track.
@@ -355,6 +358,14 @@ class LaneManager(Node):
                 lanes["LEFT"] = self.shifted_path(lanes["RIGHT"], self.lane_width)
             elif lanes["RIGHT"] is None and lanes["LEFT"] is not None:
                 lanes["RIGHT"] = self.shifted_path(lanes["LEFT"], -self.lane_width)
+            # A lane change is declared finished while the car is still half-way,
+            # with the OLD lane nearest to it. "The lane under the car is the
+            # followed one" holds only once the car is inside the new lane.
+            if self.state in (self.FOLLOW_LEFT, self.FOLLOW_RIGHT):
+                target = lanes["LEFT" if self.state == self.FOLLOW_LEFT else "RIGHT"]
+                here = None if target is None else self.path_y_at(target, 0.0)
+                if here is not None and abs(here) <= 0.25 * self.lane_width:
+                    self.follow_settled = True
             for side in ("LEFT", "RIGHT"):
                 if lanes[side] is not None:
                     y = self.path_y_at(lanes[side], self.virtual_ref_x)
@@ -805,6 +816,7 @@ class LaneManager(Node):
             self.lane_change_start_time = now
             self.last_change_path = None
             self.lane_changes_done += 1
+            self.follow_settled = False
             self.obstacle_needs_clear = self.obstacle_rearm
         elif old_state in changing:
             self.lane_change_start_time = None

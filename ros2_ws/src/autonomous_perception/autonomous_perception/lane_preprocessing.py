@@ -461,10 +461,12 @@ class LanePreprocessing(Node):
             boundaries
         )
 
-        # 9b. Single-tape fallback (off unless single_boundary_fallback_s > 0).
-        boundaries = self.fill_missing_boundaries(
-            boundaries
-        )
+        # 9b. Single-tape fallback (off unless single_boundary_fallback_s > 0). relabel_pair does it
+        # itself, by position; the identity-based one could add a line on top of a visible tape.
+        if not self.relabel_two_boundaries:
+            boundaries = self.fill_missing_boundaries(
+                boundaries
+            )
 
         # 9c. Two visible boundaries -> neighbouring pair (off by default).
         if self.relabel_two_boundaries:
@@ -1712,9 +1714,25 @@ class LanePreprocessing(Node):
         published pair and the other side is rebuilt from the last gap, for
         at most single_boundary_fallback_s. This works right after a lane
         change, unlike the per-identity fallback.
+
+        First, lines closer together than half a lane (at one image row) are
+        pieces of the same tape: only the most confident one is kept. The
+        check in validate_boundaries misses a near and a far piece, because
+        they share no image rows.
         """
         mid = 0.7
-        valid = [b for b in boundaries if b['valid']]
+        last = getattr(self, 'last_pair', None)
+        min_gap = 0.15 * self.current_width if last is None else 0.5 * abs(
+            float(np.polyval(last[1] - last[0], mid)))
+        valid = []
+        for b in sorted((b for b in boundaries if b['valid']),
+                        key=lambda b: -float(b['confidence'])):
+            x = float(np.polyval(b['coefficients'], mid))
+            if all(abs(x - float(np.polyval(k['coefficients'], mid))) >= min_gap
+                   for k in valid):
+                valid.append(b)
+            else:
+                b['valid'] = False
         now = time.monotonic()
         if len(valid) == 2:
             valid.sort(key=lambda b: float(np.polyval(b['coefficients'], mid)))
