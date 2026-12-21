@@ -7,7 +7,7 @@ and accept the same topics as the simulation, so the team's pipeline runs on the
 |---|---|---|
 | `motor_servo_driver` | Hiwonder 4-channel encoder motor driver (I2C 0x34), steering servo (GPIO12, hardware PWM) | in: `/ackermann_cmd`; out: `/joint_states`, `/battery` |
 | `ultrasonic_node` | HC-SR04 3.3 V (TRIG GPIO23, ECHO GPIO24) | `/obstacle_distance` (m, +inf = no echo), `/ultrasonic/range` |
-| `camera_node` | Kisonli PC-2 USB camera | `/camera/image_raw` (640x360, 15 Hz), `/camera/camera_info` |
+| `csi_camera_node` | OV5647 wide camera on the CSI ribbon (`camera:=usb`: old USB webcam, `camera_node`) | `/camera/image_raw` (640x360, 15 Hz), `/camera/camera_info` |
 | `imu_node` | MPU6050 (I2C 0x68), mounted x backward, y right, z up | `/imu` (50 Hz) |
 
 ## Run

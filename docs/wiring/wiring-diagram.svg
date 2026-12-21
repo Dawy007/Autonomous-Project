@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="wd" viewBox="0 0 1800 1640" role="img" aria-label="Illustrated wiring diagram of the RC car: 3S battery, 20 A BMS, main switch and fuse feed a 5.1 V buck converter and, through an emergency stop, the motor driver; the buck powers the Raspberry Pi 4 by USB-C and the steering servo; MPU6050 and the motor driver share I2C on header pins 3 and 5; 3.3 V HC-SR04 on GPIO23 and GPIO24; servo signal on GPIO12; two encoder motors on driver ports M1 and M2; USB camera; laptop over Wi-Fi.">
+<svg xmlns="http://www.w3.org/2000/svg" class="wd" viewBox="0 0 1800 1640" role="img" aria-label="Illustrated wiring diagram of the RC car: 3S battery, 20 A BMS, main switch and fuse feed a 5.1 V buck converter and, through an emergency stop, the motor driver; the buck powers the Raspberry Pi 4 by USB-C and the steering servo; MPU6050 and the motor driver share I2C on header pins 3 and 5; 3.3 V HC-SR04 on GPIO23 and GPIO24; servo signal on GPIO12; two encoder motors on driver ports M1 and M2; CSI ribbon camera; laptop over Wi-Fi.">
 <defs>
 <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f3f5"/><stop offset="0.45" stop-color="#b8bec5"/><stop offset="0.55" stop-color="#a7aeb6"/><stop offset="1" stop-color="#e9ecef"/></linearGradient>
 <linearGradient id="metalh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#dfe3e8"/><stop offset="0.5" stop-color="#a3abb4"/><stop offset="1" stop-color="#dfe3e8"/></linearGradient>
@@ -13,7 +13,7 @@
 </defs>
 <rect x="0" y="0" width="1800" height="1640" rx="0" fill="#f8f9fb" stroke="none" stroke-width="1"/>
 <text x="40" y="54" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30" fill="#212529" text-anchor="start" font-weight="700">RC car: wiring</text>
-<text x="40" y="82" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#495057" text-anchor="start" font-weight="normal">Raspberry Pi 4 · Hiwonder 4-ch encoder driver (I2C) · 2 × JGA25-370 encoder motors · MG996R servo · MPU6050 · HC-SR04 · Kisonli PC-2 camera · XL4016 buck · 3S 18650</text>
+<text x="40" y="82" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#495057" text-anchor="start" font-weight="normal">Raspberry Pi 4 · Hiwonder 4-ch encoder driver (I2C) · 2 × JGA25-370 encoder motors · MG996R servo · MPU6050 · HC-SR04 · OV5647 CSI camera · XL4016 buck · 3S 18650</text>
 <text x="40" y="128" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#212529" text-anchor="start" font-weight="700">3S battery pack</text>
 <text x="40" y="146" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#495057" text-anchor="start" font-weight="normal">3 × Samsung INR18650-30Q · 11.1 V nom, 12.6 V full</text>
 <rect x="40" y="150" width="300" height="125" rx="10" fill="url(#black)" stroke="none" stroke-width="1"/>
@@ -160,22 +160,25 @@
 <rect x="1243" y="876" width="54" height="16" rx="2" fill="#212529" stroke="none" stroke-width="1"/>
 <text x="1225" y="776" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" fill="#ffffff" text-anchor="end" font-weight="700">USB 3</text>
 <text x="1225" y="870" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" fill="#ffffff" text-anchor="end" font-weight="700">USB 2</text>
+<rect x="964" y="910" width="16" height="42" rx="2" fill="#e9ecef" stroke="#868e96" stroke-width="1"/>
+<rect x="964" y="910" width="6" height="42" rx="2" fill="#343a40" stroke="none" stroke-width="1"/>
+<text x="989" y="934" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="start" font-weight="600">CAMERA (CSI)</text>
 <rect x="765" y="956" width="40" height="22" rx="6" fill="url(#metal)" stroke="#868e96" stroke-width="1"/>
 <rect x="855" y="958" width="30" height="18" rx="3" fill="url(#metal)" stroke="#868e96" stroke-width="1"/>
 <rect x="915" y="958" width="30" height="18" rx="3" fill="url(#metal)" stroke="#868e96" stroke-width="1"/>
 <circle cx="995" cy="966" r="11" fill="#1e2125" stroke="none" stroke-width="1"/>
 <text x="785" y="948" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" fill="#ffffff" text-anchor="middle" font-weight="700">USB-C</text>
 <text x="900" y="950" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="600">micro HDMI</text>
-<text x="755" y="852" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="start" font-weight="700">Pins used:</text>
-<text x="755" y="872" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#e9ecef" text-anchor="start" font-weight="500">1 · 3V3</text>
-<text x="865" y="872" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#e9ecef" text-anchor="start" font-weight="500">3 · SDA</text>
-<text x="975" y="872" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#e9ecef" text-anchor="start" font-weight="500">5 · SCL</text>
-<text x="755" y="889" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#e9ecef" text-anchor="start" font-weight="500">9 · GND</text>
-<text x="865" y="889" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#e9ecef" text-anchor="start" font-weight="500">17 · 3V3</text>
-<text x="975" y="889" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#e9ecef" text-anchor="start" font-weight="500">16 · GPIO23</text>
-<text x="755" y="906" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#e9ecef" text-anchor="start" font-weight="500">18 · GPIO24</text>
-<text x="865" y="906" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#e9ecef" text-anchor="start" font-weight="500">20 · GND</text>
-<text x="975" y="906" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#e9ecef" text-anchor="start" font-weight="500">32 · GPIO12</text>
+<text x="755" y="846" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="start" font-weight="700">Pins used:</text>
+<text x="755" y="864" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#e9ecef" text-anchor="start" font-weight="500">1 · 3V3</text>
+<text x="865" y="864" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#e9ecef" text-anchor="start" font-weight="500">3 · SDA</text>
+<text x="975" y="864" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#e9ecef" text-anchor="start" font-weight="500">5 · SCL</text>
+<text x="755" y="880" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#e9ecef" text-anchor="start" font-weight="500">9 · GND</text>
+<text x="865" y="880" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#e9ecef" text-anchor="start" font-weight="500">17 · 3V3</text>
+<text x="975" y="880" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#e9ecef" text-anchor="start" font-weight="500">16 · GPIO23</text>
+<text x="755" y="896" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#e9ecef" text-anchor="start" font-weight="500">18 · GPIO24</text>
+<text x="865" y="896" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#e9ecef" text-anchor="start" font-weight="500">20 · GND</text>
+<text x="975" y="896" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#e9ecef" text-anchor="start" font-weight="500">32 · GPIO12</text>
 <text x="400" y="366" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#212529" text-anchor="start" font-weight="700">MPU6050 IMU (GY-521)</text>
 <text x="400" y="384" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#495057" text-anchor="start" font-weight="normal">I2C 0x68 · centre, 20 mm up</text>
 <rect x="400" y="390" width="160" height="100" rx="6" fill="#1864ab" stroke="#0b4f8a" stroke-width="1"/>
@@ -363,13 +366,17 @@
 <path d="M243.0,1340 L243.0,1378 L456,1378 L456,1440" fill="none" stroke="#e03131" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M253.5,1340 L253.5,1381 L461,1381 L461,1440" fill="none" stroke="#f1f3f5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="800" y="1400" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#495057" text-anchor="start" font-weight="normal">Motor cables, driver port order GND · A · B · VCC · M+ · M− = black · yellow · green · blue · red · white</text>
-<text x="1440" y="696" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#212529" text-anchor="start" font-weight="700">Camera: Kisonli PC-2</text>
-<text x="1440" y="714" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#495057" text-anchor="start" font-weight="normal">1080p 30 fps · 90° diagonal · USB 2.0 UVC</text>
-<rect x="1440" y="720" width="150" height="56" rx="22" fill="url(#black)" stroke="none" stroke-width="1"/>
-<circle cx="1515" cy="748" r="22" fill="#343a40" stroke="none" stroke-width="1"/>
-<circle cx="1515" cy="748" r="15" fill="url(#lens)" stroke="none" stroke-width="1"/>
-<circle cx="1509" cy="742" r="4" fill="#ffffff" stroke="none" stroke-width="1"/>
-<rect x="1495" y="776" width="40" height="34" rx="4" fill="#2b2f33" stroke="none" stroke-width="1"/>
+<text x="1440" y="696" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#212529" text-anchor="start" font-weight="700">Camera: OV5647, wide lens (CSI)</text>
+<text x="1440" y="714" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#495057" text-anchor="start" font-weight="normal">5 MP · power and data over the ribbon</text>
+<rect x="1465" y="720" width="100" height="90" rx="6" fill="#2b8a3e" stroke="#1b5e20" stroke-width="1.5"/>
+<circle cx="1475" cy="730" r="4" fill="#f1f3f5" stroke="#e3b341" stroke-width="1.5"/>
+<circle cx="1555" cy="730" r="4" fill="#f1f3f5" stroke="#e3b341" stroke-width="1.5"/>
+<circle cx="1475" cy="788" r="4" fill="#f1f3f5" stroke="#e3b341" stroke-width="1.5"/>
+<circle cx="1555" cy="788" r="4" fill="#f1f3f5" stroke="#e3b341" stroke-width="1.5"/>
+<circle cx="1515" cy="758" r="28" fill="#212529" stroke="#495057" stroke-width="2"/>
+<circle cx="1515" cy="758" r="19" fill="url(#lens)" stroke="none" stroke-width="1"/>
+<circle cx="1507" cy="750" r="5" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="1487" y="796" width="56" height="12" rx="2" fill="#e9ecef" stroke="#868e96" stroke-width="1"/>
 <text x="1590" y="1356" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#212529" text-anchor="middle" font-weight="700">Laptop: ROS 2 Jazzy, RViz</text>
 <text x="1590" y="1374" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#495057" text-anchor="middle" font-weight="normal">talks to the Pi over Wi-Fi · same ROS_DOMAIN_ID</text>
 <rect x="1460" y="1120" width="260" height="170" rx="10" fill="url(#black)" stroke="none" stroke-width="1"/>
@@ -482,12 +489,12 @@
 <path d="M1444,432 L1386,432 L1386,560 L1100,560 L1100,604" fill="none" stroke="#2f9e44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="1237.7" y="552" width="124.6" height="16" rx="8" fill="#ffffff" stroke="#2f9e44" stroke-width="1.6"/>
 <text x="1300" y="564" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" fill="#212529" text-anchor="middle" font-weight="500">PWM · GPIO12 · pin 32</text>
-<path d="M1515,810 L1515,870 L1321,870 L1321,884 L1311,884" fill="none" stroke="#f8f9fb" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M1515,810 L1515,870 L1321,870 L1321,884 L1311,884" fill="none" stroke="#1b1f24" stroke-opacity="0.55" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M1515,810 L1515,870 L1321,870 L1321,884 L1311,884" fill="none" stroke="#495057" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="1305" y="875" width="22" height="18" rx="3" fill="url(#metal)" stroke="#868e96" stroke-width="1"/>
-<rect x="1491.9" y="828" width="46.2" height="16" rx="8" fill="#ffffff" stroke="#495057" stroke-width="1.6"/>
-<text x="1515" y="840" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" fill="#212529" text-anchor="middle" font-weight="500">USB 2.0</text>
+<path d="M1515,810 L1515,870 L1345,870 L1345,1000 L975,1000 L975,932" fill="none" stroke="#f8f9fb" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1515,810 L1515,870 L1345,870 L1345,1000 L975,1000 L975,932" fill="none" stroke="#1b1f24" stroke-opacity="0.55" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1515,810 L1515,870 L1345,870 L1345,1000 L975,1000 L975,932" fill="none" stroke="#e9ecef" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1515,810 L1515,870 L1345,870 L1345,1000 L975,1000 L975,932" fill="none" stroke="#74c0fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1398.5" y="862" width="63.0" height="16" rx="8" fill="#ffffff" stroke="#495057" stroke-width="1.6"/>
+<text x="1430" y="874" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" fill="#212529" text-anchor="middle" font-weight="500">CSI ribbon</text>
 <path d="M1590,1100 L1590,1060 L1235,1060 L1235,976" fill="none" stroke="#1c7ed6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"/>
 <rect x="1420.5" y="1052" width="119.0" height="16" rx="8" fill="#ffffff" stroke="#1c7ed6" stroke-width="1.6"/>
 <text x="1480" y="1064" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" fill="#212529" text-anchor="middle" font-weight="500">Wi-Fi · ROS 2 topics</text>

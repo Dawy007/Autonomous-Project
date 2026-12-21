@@ -41,10 +41,12 @@ def nodes(context):
         ('autonomous_control', 'pure_pursuit'),
         ('autonomous_control', 'speed_control'),
     ]
+    one_thread = 'python3 -m rc_car_hardware.run_node'      # one OpenCV thread, see run_node.py
     out = []
     for p, e in pipeline:
         remap = [('/ackermann_cmd', '/ackermann_cmd_dryrun')] if (dry and e == 'speed_control') else []
-        out.append(Node(package=p, executable=e, parameters=params, remappings=remap, output='screen'))
+        out.append(Node(package=p, executable=e, parameters=params, remappings=remap, output='screen',
+                        prefix=one_thread if e == 'lane_preprocessing' else ''))
     return out
 
 

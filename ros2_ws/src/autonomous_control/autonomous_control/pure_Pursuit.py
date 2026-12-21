@@ -250,25 +250,27 @@ class PurePursuit(Node):
             return history[0][1:]
         if t >= history[-1][0]:
             return history[-1][1:]
-        for (t0, x0, y0, a0), (t1, x1, y1, a1) in zip(history, list(history)[1:]):
-            if t0 <= t <= t1:
+        # Newest first: the wanted moment is only a few samples back.
+        later = history[-1]
+        for earlier in reversed(history):
+            if earlier[0] <= t:
+                (t0, x0, y0, a0), (t1, x1, y1, a1) = earlier, later
                 f = (t - t0) / max(t1 - t0, 1e-9)
                 da = math.atan2(math.sin(a1 - a0), math.cos(a1 - a0))
                 return (x0 + f * (x1 - x0), y0 + f * (y1 - y0), a0 + f * da)
-        return history[-1][1:]
+            later = earlier
+        return history[0][1:]
 
-    def compensate(self, x: float, y: float) -> Point2D:
-        """Move a path point from the reference pose into the current pose."""
+    def compensation(self) -> Optional[Tuple[float, float, float, float]]:
+        """Reference pose seen from the current pose: (x, y, cos, sin) or None."""
         if (not self.motion_compensation or self.path_ref_pose is None
                 or self.odom_pose is None):
-            return x, y
+            return None
         rx, ry, ra = self.path_ref_pose
         cx, cy, _, ca = self.odom_pose
-        wx = rx + x * math.cos(ra) - y * math.sin(ra)
-        wy = ry + x * math.sin(ra) + y * math.cos(ra)
-        dx, dy = wx - cx, wy - cy
-        return (dx * math.cos(ca) + dy * math.sin(ca),
-                -dx * math.sin(ca) + dy * math.cos(ca))
+        dx, dy, c, s = rx - cx, ry - cy, math.cos(ca), math.sin(ca)
+        return (dx * c + dy * s, -dx * s + dy * c,
+                math.cos(ra - ca), math.sin(ra - ca))
 
     def odom_callback(self, msg: Odometry):
         linear = msg.twist.twist.linear
@@ -344,13 +346,17 @@ class PurePursuit(Node):
         if self.path is None:
             return points
 
+        move = self.compensation()            # same for every point of the path
         for pose_stamped in self.path.poses:
             x_center = float(pose_stamped.pose.position.x)
             y_center = float(pose_stamped.pose.position.y)
 
             if not math.isfinite(x_center) or not math.isfinite(y_center):
                 continue
-            x_center, y_center = self.compensate(x_center, y_center)
+            if move is not None:
+                mx, my, mc, ms = move
+                x_center, y_center = (mx + x_center * mc - y_center * ms,
+                                      my + x_center * ms + y_center * mc)
 
             x_rear = x_center + self.rear_axle_offset
             y_rear = y_center
@@ -510,6 +516,9 @@ class PurePursuit(Node):
         self.target_pub.publish(msg)
 
     def publish_lookahead_circle(self):
+        # Only RViz uses it: skip 97 points at 20 Hz when nobody is watching.
+        if self.lookahead_marker_pub.get_subscription_count() == 0:
+            return
         marker = Marker()
         marker.header.frame_id = (
             self.odom_frame_id

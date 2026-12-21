@@ -10,7 +10,6 @@ import math
 
 import rclpy
 from ackermann_msgs.msg import AckermannDriveStamped
-from geometry_msgs.msg import Point
 from rclpy.node import Node
 from std_msgs.msg import Bool, ColorRGBA, Float32, String
 from visualization_msgs.msg import Marker, MarkerArray

@@ -11,7 +11,7 @@ echo "--- lane_manager / lane_preprocessing messages (count):"
 grep -E "\[(lane_manager|lane_preprocessing)" /tmp/auto.log | grep -vE "process (started|has died)|sending signal" \
   | sed -E 's/\[[0-9.]+\] //' | cut -c1-190 | sort | uniq -c | sort -rn | head -12
 echo "--- 'lane path temporarily unavailable' episodes (sim-time stamps of the warnings):"
-python3 "$HERE/warn_timing.py;" grep -E "temporarily unavailable" /tmp/auto.log | grep -oE "\[[0-9]+\.[0-9]+\]" | tr -d '[]' | python3 -c "
+grep -E "temporarily unavailable" /tmp/auto.log | grep -oE "\[[0-9]+\.[0-9]+\]" | tr -d '[]' | python3 -c "
 import sys
 t = [float(x) for x in sys.stdin.read().split()]
 if not t: print('  none'); sys.exit()

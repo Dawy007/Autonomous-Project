@@ -7,7 +7,7 @@ of the camera, and the gap between neighbouring boundaries: on a 40 cm lane it s
 everywhere. A gap that grows or shrinks with distance means the camera is tilted; a gap that is
 too large or small everywhere means the camera height is off.
 
-Run (lane_preprocessing must be running):
+Run (lane_preprocessing must be running); without arguments: the values of the CSI camera:
   python3 lane_projection_check.py [height_m] [seconds] [roi_top] [pitch_deg_down] [focal_px]
 """
 import math
@@ -18,12 +18,12 @@ import numpy as np
 import rclpy
 from std_msgs.msg import Float32MultiArray
 
-H = float(sys.argv[1]) if len(sys.argv) > 1 else 0.155      # lens height above the floor
+H = float(sys.argv[1]) if len(sys.argv) > 1 else 0.183      # lens height above the floor
 DUR = float(sys.argv[2]) if len(sys.argv) > 2 else 4.0
 W, HT = 640, 360                                            # published image size
-ROI_TOP, ROI_BOTTOM = float(sys.argv[3]) if len(sys.argv) > 3 else 0.60, 0.98   # must match lane_preprocessing
-PITCH = math.radians(float(sys.argv[4]) if len(sys.argv) > 4 else 0.0)  # + = tilted down
-F_MM, AW_MM, AH_MM = 2.8, 4.873, 2.741                      # car_team_overrides.yaml
+ROI_TOP, ROI_BOTTOM = float(sys.argv[3]) if len(sys.argv) > 3 else 0.33, 0.98   # must match lane_preprocessing
+PITCH = math.radians(float(sys.argv[4]) if len(sys.argv) > 4 else 20.0)  # + = tilted down
+F_MM, AW_MM, AH_MM = 2.8, 6.8923, 3.8769                    # car_team_overrides.yaml
 FX, FY = F_MM / AW_MM * W, F_MM / AH_MM * HT
 if len(sys.argv) > 5:
     FX = FY = float(sys.argv[5])                            # measured focal length in pixels

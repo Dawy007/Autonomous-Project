@@ -33,7 +33,11 @@ LOGGER=$!
 for i in $(seq 1 400); do [ -f "$CSV.moving" ] && break; sleep 0.1; done
 if [ -f "$CSV.moving" ]; then
   echo "car moving: up to $DUR s"
-  for i in $(seq 1 $((DUR * 10))); do [ -f "$CSV.stopped" ] && { echo "car stopped by itself after $((i / 10)) s"; break; }; sleep 0.1; done
+  T0=$(date +%s%N); MS=0           # real clock: counting sleeps ran 40 % long on the busy Pi
+  while [ $MS -lt $((DUR * 1000)) ]; do
+    [ -f "$CSV.stopped" ] && { echo "car stopped by itself after $((MS / 1000)) s"; break; }
+    sleep 0.1; MS=$((($(date +%s%N) - T0) / 1000000))
+  done
 else echo "car did not start within 40 s: stopping"; fi
 bash ~/hw_tests/stop_pipeline.sh
 sleep 2; touch "$CSV.stop"           # log the stop, then end the logger

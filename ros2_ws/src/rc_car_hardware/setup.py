@@ -20,6 +20,7 @@ setup(
         'motor_servo_driver = rc_car_hardware.motor_servo_driver:main',
         'ultrasonic_node = rc_car_hardware.ultrasonic_node:main',
         'camera_node = rc_car_hardware.camera_node:main',
+        'csi_camera_node = rc_car_hardware.csi_camera_node:main',
         'imu_node = rc_car_hardware.imu_node:main',
     ]},
 )
