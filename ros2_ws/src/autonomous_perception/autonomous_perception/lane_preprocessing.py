@@ -119,6 +119,7 @@ class LanePreprocessing(Node):
             # camera that sees one lane at a time; lane_manager's virtual_adjacent_lane then decides
             # which physical lane it is. False = publish the tracker's identities unchanged.
             'relabel_two_boundaries': False,
+            'single_tape_max_s': 0.0,
             'initial_image_width': 640,
             'initial_image_height': 480,
             'max_identity_missed_frames': 45,
@@ -247,6 +248,7 @@ class LanePreprocessing(Node):
         self.max_initial_gap_ratio = float(get('max_initial_gap_ratio'))
         self.single_boundary_fallback_s = float(get('single_boundary_fallback_s'))
         self.relabel_two_boundaries = bool(get('relabel_two_boundaries'))
+        self.single_tape_max_s = float(get('single_tape_max_s'))
         self.pair_gap = [None, None, None]    # B1-B2, B2-B3, B1-B3: smoothed coefficient difference
         self.pair_gap_time = [0.0, 0.0, 0.0]
         self.max_boundary_separation_ratio = float(
@@ -1508,6 +1510,21 @@ class LanePreprocessing(Node):
             ):
                 selected[slot] = dict(candidates[candidate_index])
 
+        if self.relabel_two_boundaries:
+            # After a stretch with one tape, a tape that comes back on the
+            # right can land in a slot left of the visible one. The order
+            # check would then reject it in every picture. Start the slots
+            # again from left to right; relabel_pair does not need identities.
+            found = [b for b in selected if b['valid']]
+            order = sorted(found, key=lambda b: float(
+                np.polyval(b['coefficients'], 0.70)))
+            if any(x is not y for x, y in zip(found, order)):
+                selected = order + [
+                    self.invalid_boundary() for _ in range(3 - len(order))]
+                self.identity_curves = [None, None, None]
+                self.identity_missed_frames = [0, 0, 0]
+                self.previous_valid = [False, False, False]
+
         return selected
 
     # =====================================================
@@ -1714,6 +1731,9 @@ class LanePreprocessing(Node):
         published pair and the other side is rebuilt from the last gap, for
         at most single_boundary_fallback_s. This works right after a lane
         change, unlike the per-identity fallback.
+        After that, up to single_tape_max_s: the remembered positions are too
+        old, but the gap (the lane width) is not. A tape left of the picture
+        centre is then the lane's left tape, one right of it the right tape.
 
         First, lines closer together than half a lane (at one image row) are
         pieces of the same tape: only the most confident one is kept. The
@@ -1745,8 +1765,9 @@ class LanePreprocessing(Node):
         if (
             len(valid) == 1
             and self.single_boundary_fallback_s > 0.0
-            and getattr(self, 'last_pair', None) is not None
-            and now - self.last_pair[2] <= self.single_boundary_fallback_s
+            and last is not None
+            and now - last[2] <= max(
+                self.single_boundary_fallback_s, self.single_tape_max_s)
         ):
             left, right, _ = self.last_pair
             seen = valid[0]
@@ -1761,8 +1782,12 @@ class LanePreprocessing(Node):
                 'observed_y_min': seen['observed_y_min'],
                 'observed_y_max': seen['observed_y_max'],
             })
-            if abs(x - float(np.polyval(left, mid))) <= abs(
-                    x - float(np.polyval(right, mid))):
+            if now - last[2] <= self.single_boundary_fallback_s:
+                is_left = abs(x - float(np.polyval(left, mid))) <= abs(
+                    x - float(np.polyval(right, mid)))
+            else:
+                is_left = x < 0.5 * self.current_width
+            if is_left:
                 rebuilt['coefficients'] = coefficients + gap
                 return [seen, rebuilt, self.invalid_boundary()]
             rebuilt['coefficients'] = coefficients - gap

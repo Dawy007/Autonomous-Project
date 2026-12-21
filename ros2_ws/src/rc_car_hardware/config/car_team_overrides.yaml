@@ -46,6 +46,10 @@ lane_preprocessing:
     # measured while both were seen (at 0.8 m/s one tape dropped out 11-39 % of the time and the car
     # stopped at ~4.5 m). Both tapes lost (end of the track) still stops the car.
     single_boundary_fallback_s: 1.5
+    # Our patch: with one tape in view, keep building the other from the known lane width for this long. At
+    # 0.8 m/s the faint far-left tape was not seen in the left lane and the car stopped (2026-12-21). At
+    # 0.3 m/s that part takes ~14 s. No tape in view (end of the track) still stops the car.
+    single_tape_max_s: 25.0
     # Our patch: two visible tapes are always published as a neighbouring pair (backup for when only
     # one lane is seen; lane_manager's virtual lane decides which one it is).
     relabel_two_boundaries: true
