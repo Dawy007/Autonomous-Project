@@ -9,7 +9,7 @@ from rclpy.node import Node
 from cv_bridge import CvBridge
 
 from std_msgs.msg import Float32MultiArray
-from sensor_msgs.msg import Image
+from sensor_msgs.msg import CameraInfo, Image
 from nav_msgs.msg import Path
 from geometry_msgs.msg import Point, PoseStamped
 from visualization_msgs.msg import Marker, MarkerArray
@@ -83,6 +83,9 @@ class PathConverter(Node):
             'image_paths_topic', '/lane_planning/image_paths'
         )
         self.declare_parameter('camera_image_topic', '/camera/image_raw')
+        # Without visualization: read the picture size here instead ('' = from the pictures).
+        self.declare_parameter('camera_info_topic', '')
+        self.camera_info_topic = str(self.get_parameter('camera_info_topic').value)
         self.declare_parameter('left_path_topic', '/lane_planning/left_path')
         self.declare_parameter('right_path_topic', '/lane_planning/right_path')
         self.declare_parameter(
@@ -236,12 +239,19 @@ class PathConverter(Node):
             self.image_paths_callback,
             10
         )
-        self.camera_sub = self.create_subscription(
-            Image,
-            self.camera_image_topic,
-            self.camera_callback,
-            5
-        )
+        if self.camera_info_topic and not (self.publish_visualization or self.show_window):
+            # Only the picture size is needed: take it from the small CameraInfo message, not from
+            # every full picture (0.7 MB each). camera_callback reads just width and height then.
+            self.camera_sub = self.create_subscription(
+                CameraInfo, self.camera_info_topic, self.camera_callback, 10
+            )
+        else:
+            self.camera_sub = self.create_subscription(
+                Image,
+                self.camera_image_topic,
+                self.camera_callback,
+                5
+            )
 
         self.left_pub = self.create_publisher(
             Path, self.left_path_topic, 10
