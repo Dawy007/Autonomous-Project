@@ -1,200 +1,125 @@
-# Autonomous-Project
+# Autonomous RC Car
 
-ROS 2 software and simulation assets for an autonomous Leatherback vehicle. The driving pipeline uses camera images to detect lane boundaries, builds candidate lane paths, reacts to obstacle-distance readings, and publishes steering and speed commands. The repository also contains an Isaac Sim environment and the visual assets used by the project.
+A small ROS 2 car that follows a lane of black tape and avoids boxes by changing lanes. It uses one camera, an
+ultrasonic sensor, wheel encoders and an IMU, and all computing runs on the car's Raspberry Pi 4. The same code
+drives the real car and its Gazebo model. Course project for MCT443 Design of Autonomous Systems.
 
-## How the pipeline works
+| Task | What the car does |
+|---|---|
+| 1 | follows the centre of a 40 cm lane for 10 m |
+| 2 | starts in the right lane, changes to the left lane before a box at 4 m, and back before a box at 8 m |
 
-```text
-Isaac Sim camera
-      │ /camera/image_raw
-      ▼
-lane_preprocessing ──► path_generator ──► path_converter
-                                              │ left/right paths
-Obstacle sensor ──► obstacle_detector ──► lane_manager
-                                              │ selected path
-                                              ▼
-Isaac Sim /odom ──► odom_pose_estimator ──► /estimated_odom ──► pure_pursuit
-                                  │
-                                  ▼
-                              speed_controller
-                                                               │
-                                                               ▼
-                                                        /ackermann_cmd
+**Run it:** [in simulation](#run-the-simulation) · [on the real car](#run-the-real-car)
+
+## Results
+
+| Real car | Speed setting | Distance | Time | Result |
+|---|---|---|---|---|
+| Task 1 | 0.8 m/s | 9.69 m | 13.3 s | stayed inside the tapes |
+| Task 2 | 0.3 m/s | 10.01 m | about 35 s | both lane changes, no touches |
+| Task 2 | 0.8 m/s | 10.75 m | 14.3 s | both lane changes |
+
+## Install
+
+You need Ubuntu 24.04 (WSL works), [ROS 2 Jazzy](https://docs.ros.org/en/jazzy/Installation.html) and `rosdep`
+(run `sudo rosdep init` once if you never used it).
+
+```bash
+git clone https://github.com/Dawy007/Autonomous-Project.git
+cd Autonomous-Project/ros2_ws
+source /opt/ros/jazzy/setup.bash
+rosdep update
+rosdep install --from-paths src --ignore-src -r -y
+colcon build --symlink-install
+source install/setup.bash
 ```
 
-- `lane_preprocessing` segments dark lane markings, tracks and labels boundaries, and publishes lane-boundary data and debug images.
-- `path_generator` creates left- and right-lane center paths from the detected boundaries.
-- `path_converter` projects those image-space paths onto the ground plane and publishes them in the vehicle's `base_link` frame.
-- `obstacle_detector` turns distance readings into an obstacle state. `lane_manager` uses that state and the candidate paths to select a lane, manage lane changes, or request an emergency stop.
-- `odom_pose_estimator` seeds from Isaac Sim's raw `/odom`, integrates its body-frame velocity and yaw rate into `/estimated_odom`, and re-anchors from Isaac's pose if source timestamps jump. Pure Pursuit and speed control use the estimated topic.
-- `pure_pursuit` follows the selected path and calculates steering. `speed_controller` combines steering, estimated odometry, and behavior state to publish Ackermann drive commands.
-- `topic_csv_logger` records discovered ROS 2 topics for later analysis.
+In every new terminal, run `source /opt/ros/jazzy/setup.bash` and `source install/setup.bash` again.
 
-For a detailed explanation of camera segmentation, boundary tracking, lane-center construction, ground projection, lane selection, and troubleshooting, see [Perception and Lane Processing](docs/perception_and_lane_processing.md).
+## Run the simulation
 
-## Planar Odometry Pose Estimator
+```bash
+ros2 launch team_sim_bridge autonomy.launch.py                  # Task 2
+ros2 launch team_sim_bridge autonomy.launch.py track:=task1     # Task 1
+```
 
-`odom_pose_estimator` replaces raw Isaac Sim odometry as the odometry source used by the controllers and visualizer. It subscribes to Isaac's `/odom` and publishes `/estimated_odom`. The shared `odom_topic` parameter is set to `/estimated_odom`; only the estimator's `input_odom_topic` remains `/odom`.
+Gazebo and RViz open, and the car starts after about 15 seconds. On a slow computer, add `gazebo_gui:=false`.
 
-This is planar dead reckoning from odometry twist, not IMU fusion. It assumes `linear.x` and `linear.y` are expressed in the vehicle child frame and `angular.z` is yaw rate. There is no IMU in the current setup, so integration error can accumulate.
+To get a score (tape touches, lane error, distance to the boxes, PASS or FAIL) without the Gazebo window, run this from
+`ros2_ws`:
 
-### Initialization
+```bash
+bash src/team_sim_bridge/scripts/test_autonomy.sh task2         # or task1; takes a few minutes
+```
 
-The first valid Isaac message seeds the estimate:
+If the computer is overloaded, the simulated camera falls behind and Task 2 can touch a tape. Close other programs
+and try again.
 
-$$
-x_0 = x_{Isaac},\qquad y_0 = y_{Isaac},\qquad z_0 = z_{Isaac}
-$$
+## Run the real car
 
-Yaw is extracted from the source quaternion $(q_x,q_y,q_z,q_w)$:
+Set up the Raspberry Pi once with the [Raspberry Pi guide](docs/hardware/raspberry-pi-guide.md), and connect the parts as in
+the [wiring diagram](docs/wiring/wiring-diagram.png). Run each command in its own terminal on the Pi:
 
-$$
-\psi_0 = \operatorname{atan2}\left(2(q_wq_z + q_xq_y),\; 1 - 2(q_y^2 + q_z^2)\right)
-$$
+```bash
+ros2 launch rc_car_hardware hardware.launch.py                  # 1. drivers; keep the car still for 15 s
+ros2 launch rc_car_localization localization.launch.py use_sim_time:=false publish_tf:=true     # 2. position
+ros2 launch rc_car_hardware autonomy.launch.py                  # 3. dry run: the car does not move
+```
 
-### Integration
+If the dry run finds the lane, stop command 3 and start it with `dry_run:=false`. **The car then drives**, at 0.3 m/s by
+default. Clear the track, and be ready to pick the car up or press the emergency stop. For timed and logged runs, use
+`task_run.sh` from [tools/](tools/README.md).
 
-For each later message, elapsed time is calculated from the source header timestamps, not the computer wall clock:
+The car stops by itself when it loses the lane for 1 s, when sensor data gets too old, or when an obstacle appears after
+the second lane change.
 
-$$
-t_k = \text{stamp.sec}_k + 10^{-9}\,\text{stamp.nanosec}_k,\qquad
-\Delta t = t_k - t_{k-1}
-$$
+## How it works
 
-For a valid interval $0 < \Delta t \leq 0.25\,\text{s}$, yaw change and midpoint heading are:
+```text
+camera ──► lane_preprocessing ──► path_generator ──► path_converter
+           find the tapes         lane centres       pixels to metres
+                                                          │
+ultrasonic ──► obstacle_detector ───────────────────► lane_manager      choose the lane, plan the change
+                                                          │
+wheel encoders ──► wheel_odometry ──┐                     ▼
+                                    ├──► EKF ────────► pure_pursuit     steering
+IMU (turn rate) ────────────────────┘                     │
+                                                          ▼
+                                                   speed_controller ──► /ackermann_cmd ──► motors, servo
+```
 
-$$
-\Delta\psi = \omega_z\Delta t,\qquad
-\psi_{mid} = \psi_{k-1} + \frac{\Delta\psi}{2}
-$$
+- **Lane detection** uses only the camera. If one tape is hidden, it is rebuilt from the other one and the lane width.
+- **Lane changes** are triggered only by the ultrasonic sensor: on the real car, when a box is closer than 2.2 m.
+- **Position** comes from an extended Kalman filter that combines the wheel speed with the gyroscope's turn rate.
 
-The body-frame velocities are rotated into the world/odometry frame at the midpoint heading:
+More detail: [perception and lane processing](docs/perception_and_lane_processing.md).
 
-$$
-\begin{aligned}
-\Delta x &= (v_x\cos\psi_{mid} - v_y\sin\psi_{mid})\Delta t\\
-\Delta y &= (v_x\sin\psi_{mid} + v_y\cos\psi_{mid})\Delta t\\
-x_k &= x_{k-1} + \Delta x\\
-y_k &= y_{k-1} + \Delta y\\
-\psi_k &= \operatorname{atan2}(\sin(\psi_{k-1}+\Delta\psi),\;\cos(\psi_{k-1}+\Delta\psi))
-\end{aligned}
-$$
+## Settings
 
-The vertical position $z_k$ is copied from Isaac Sim because this estimator only integrates planar motion. The output orientation is a yaw-only quaternion:
+| File | Used for |
+|---|---|
+| `autonomous_control/config/autonomous_params.yaml` | all pipeline settings (defaults) |
+| `team_sim_bridge/config/gazebo_overrides.yaml` | changes for Gazebo |
+| `rc_car_hardware/config/car_team_overrides.yaml` | changes for the real car: camera, thresholds, speed |
+| `rc_car_hardware/config/csi_camera.yaml` | camera calibration; repeat it if the camera mount moves ([how](tools/README.md)) |
 
-$$
-q_x = q_y = 0,\qquad q_z = \sin(\psi_k/2),\qquad q_w = \cos(\psi_k/2)
-$$
-
-The output preserves Isaac's timestamp, frame IDs, twist, and covariance fields, but replaces its pose with the integrated estimate.
-
-### Timestamp Discontinuities
-
-If timestamps repeat, move backward, or have a gap greater than `maximum_integration_dt_s` (`0.25 s`), the estimator does not integrate across that interval. It re-seeds X, Y, Z, and yaw from the current Isaac pose, updates its timestamp, and continues. This prevents a large one-step jump but does not remove ordinary integration drift between re-anchors.
-
-To launch, build and source `ros2_ws`, then run `ros2 launch autonomous_control autonomous_lane_pipeline.launch.py`. The estimator starts with the pipeline; `/odom` must be published by Isaac Sim before `/estimated_odom` can be produced.
-
-The launch file expects the simulator or another ROS 2 source to provide camera images on `/camera/image_raw`, raw Isaac odometry on `/odom`, and obstacle distance readings on `/obstacle_distance`. Controllers consume the pose estimate on `/estimated_odom`.
+The paths start at `ros2_ws/src/`. After changing a file on the car, build again.
 
 ## Repository layout
 
-```text
-Autonomous-Project/
-├── README.md
-├── Assets/
-│   ├── Floor/
-│   │   ├── beige-limestone-tiles-4k.jpg
-│   │   └── brown_floor_tiles_4k.blend/
-│   │       ├── brown_floor_tiles_4k.blend
-│   │       └── textures/
-│   └── Lighting /
-│       └── wide_street_02_4k.hdr
-├── Issac_Sim_Env/
-│   └── Isaac_Sim_Env.usd
-└── ros2_ws/
-    ├── src/
-    │   ├── autonomous_control/
-    │   │   ├── autonomous_control/   # ROS 2 control and planning nodes
-    │   │   ├── config/               # Shared node parameters
-    │   │   ├── launch/               # Pipeline launch description
-    │   │   ├── resource/             # ROS 2 package marker
-    │   │   ├── test/                 # Package lint tests
-    │   │   ├── package.xml
-    │   │   ├── setup.cfg
-    │   │   └── setup.py
-    │   └── autonomous_perception/
-    │       ├── autonomous_perception/ # Camera and lane perception nodes
-    │       ├── resource/
-    │       ├── test/
-    │       ├── package.xml
-    │       ├── setup.cfg
-    │       └── setup.py
-    ├── build/                        # Generated by colcon
-    ├── install/                      # Generated by colcon
-    ├── log/                          # Generated by colcon
-    └── data/                          # Runtime data, such as topic logs
-```
-
-### Main ROS 2 files
-
-**`autonomous_perception`**
-
-- `lane_preprocessing.py` detects and tracks lane boundaries in camera frames.
-- `camera_viewer.py` displays a camera topic in an OpenCV window for inspection.
-- `backup.py` contains a backup lane-preprocessing implementation.
-
-**`autonomous_control`**
-
-- `path_generator.py` builds image-space paths for the left and right lanes.
-- `path_converter.py` converts image-space paths into ground-plane `nav_msgs/Path` messages.
-- `obstacle_detector.py` detects obstacles from a distance sensor topic.
-- `lane_manager.py` selects lanes and handles lane-change behavior.
-- `pure_Pursuit.py` calculates steering to follow the selected path.
-- `speed_control.py` calculates speed and publishes `/ackermann_cmd`.
-- `leatherback_teleop_pygame.py` provides keyboard teleoperation through Pygame.
-- `topic_csv_logger.py` records discovered ROS 2 topics to a CSV file.
-- `config/autonomous_params.yaml` contains the shared topics and tuning parameters.
-- `launch/autonomous_lane_pipeline.launch.py` starts the autonomous pipeline.
-
-## Build and launch
-
-From a shell with ROS 2 and `colcon` installed, replace `<ros_distro>` with the installed ROS 2 distribution:
-
-```bash
-source /opt/ros/<ros_distro>/setup.bash
-cd ros2_ws
-colcon build --symlink-install
-source install/setup.bash
-ros2 launch autonomous_control autonomous_lane_pipeline.launch.py
-```
-
-Start Isaac Sim and publish the required camera, odometry, and obstacle-distance topics before expecting the vehicle pipeline to operate. Tune topics and controller/perception settings in `src/autonomous_control/config/autonomous_params.yaml`.
-
-## Real car and Gazebo model
-
-The same pipeline also runs on the real car (Raspberry Pi 4B) and on a Gazebo model of it.
-
-| Package / folder | Contents |
+| Folder | Contents |
 |---|---|
-| `ros2_ws/src/rc_car_hardware` | Pi drivers (motors + encoders, steering servo, ultrasonic, camera, IMU) and `autonomy.launch.py` for the team pipeline on the car |
-| `ros2_ws/src/rc_car_localization` | wheel odometry + MPU6050 gyro fused by an EKF (`robot_localization`) -> `/odometry/filtered`; `ISAAC_SIM_IMU.md` for adding the IMU in Isaac Sim |
-| `ros2_ws/src/rc_car_description` | URDF of the real car from the CAD (sensors at their mounting points), Gazebo worlds for Task 1 and Task 2 |
-| `ros2_ws/src/team_sim_bridge` | runs this pipeline on the Gazebo model, scores runs (tape contact, lane error, box clearance), test scripts |
-| `tools/` | Pi setup and bench-test scripts, Arduino IMU test, `find-pi.ps1` |
-| `docs/wiring/`, `docs/hardware/` | wiring diagram, Raspberry Pi guide |
-
-```bash
-# Gazebo (laptop):
-ros2 launch team_sim_bridge autonomy.launch.py [track:=task1]
-# Real car (Pi):
-ros2 launch rc_car_hardware hardware.launch.py
-ros2 launch rc_car_localization localization.launch.py use_sim_time:=false publish_tf:=true
-ros2 launch rc_car_hardware autonomy.launch.py            # dry run; dry_run:=false to drive
-```
-
-Settings added for the car (defaults keep the previous behaviour): `lane_preprocessing.publish_debug_images`,
-`path_generator.draw_path_image`; `path_converter` skips its visualization work when `publish_visualization`
-is false. `obstacle_detector.obstacle_threshold` is now 2.0 m (Gazebo: 1.5 m fails Task 2, 2.0 m passes).
+| `ros2_ws/src/autonomous_perception` | lane detection |
+| `ros2_ws/src/autonomous_control` | paths, obstacle detection, lane manager, steering and speed control |
+| [`ros2_ws/src/rc_car_hardware`](ros2_ws/src/rc_car_hardware/README.md) | drivers for the motors, servo, camera, ultrasonic sensor and IMU |
+| [`ros2_ws/src/rc_car_localization`](ros2_ws/src/rc_car_localization/README.md) | wheel odometry and Kalman filter |
+| [`ros2_ws/src/rc_car_description`](ros2_ws/src/rc_car_description/README.md) | robot model from the CAD, Gazebo worlds for both tasks |
+| [`ros2_ws/src/team_sim_bridge`](ros2_ws/src/team_sim_bridge/README.md) | runs the pipeline in Gazebo and scores it |
+| [`tools`](tools/README.md) | camera calibration, bench tests, run scripts, small tests |
+| `docs` | wiring, Raspberry Pi guide, perception details |
+| `matlab_bonus` | MATLAB simulation: `run_autonomous(1)` or `run_autonomous(2)` |
+| `RC_Car_Assembly_ultrasonic_camera_URDF` | robot model exports |
+| `Issac_Sim_Env`, `Assets` | first simulation, in Isaac Sim ([notes](docs/isaac_sim.md)); no longer used |
 
 ## ROS bags and large files
 
